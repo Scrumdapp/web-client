@@ -22,24 +22,31 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/luc-van-ogtrop"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Luc van Ogtrop
                 </Link>{" "}
                 <Link
                   to="https://www.linkedin.com/in/luc-van-ogtrop"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="underline"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Luc van Ogtrop" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
                 </Link>
                 <br />
-                <Link to="https://daan.meijneken.nl/" target="_blank">
+                <Link
+                  to="https://daan.meijneken.nl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Daan Meijneken
                 </Link>{" "}
                 <Link
                   to="https://daan.meijneken.nl/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.website", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
@@ -47,6 +54,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/daan-meijneken"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -55,6 +63,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/never-gonna-give-you-up-never-gonna-let-you-down/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Steven Hoekstra" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Steven Hoekstra
@@ -62,6 +71,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/never-gonna-give-you-up-never-gonna-let-you-down/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Steven Hoekstra" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -70,6 +80,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ian-vd-werf/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ian van der Werf" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Ian van der Werf
@@ -77,6 +88,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ian-vd-werf/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ian van der Werf" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -85,6 +97,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/thomas-middelbos/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Thomas Middelbos" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Thomas Middelbos
@@ -92,17 +105,23 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/thomas-middelbos/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Thomas Middelbos" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
                 </Link>
                 <br />
-                <Link to="https://www.jeroenvdg.com/" target="_blank">
+                <Link
+                  to="https://www.jeroenvdg.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Jeroen van de Geest{" "}
                 </Link>
                 <Link
                   to="https://www.jeroenvdg.com"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.website", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
@@ -110,6 +129,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jeroen-van-de-geest"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -117,6 +137,7 @@ export default function About() {
                 <Link
                   to="https://github.com/JeroenoBoy"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="underline"
                   aria-label={`${t("a11y.contributor.github", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
@@ -126,6 +147,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/nick-veltheer/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Nick Veltheer" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Nick Veltheer
@@ -133,6 +155,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/nick-veltheer/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Nick Veltheer" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -141,6 +164,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jisse-brus/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jisse Brus" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Jisse Brus
@@ -148,6 +172,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jisse-brus/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jisse Brus" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -156,6 +181,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jaymohabier/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jay Mohabier" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Jay Mohabier
@@ -163,6 +189,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jaymohabier/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jay Mohabier" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -171,6 +198,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/lilyleewis/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Lily Leewis" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Lily Leewis
@@ -178,6 +206,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/lilyleewis/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Lily Leewis" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -186,6 +215,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ashraf-vanrooijen/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ashraf van Rooijen" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Ashraf van Rooijen
@@ -193,6 +223,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ashraf-vanrooijen/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ashraf van Rooijen" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -231,12 +262,14 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/luc-van-ogtrop"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Luc van Ogtrop
                 </Link>{" "}
                 <Link
                   to="https://www.linkedin.com/in/luc-van-ogtrop"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="underline"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Luc van Ogtrop" })} ${t("a11y.opensInNewTab")}`}
                 >
@@ -246,16 +279,22 @@ export default function About() {
                 <Link
                   to="https://daan.meijneken.nl/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.website", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Daan Meijneken
                 </Link>{" "}
-                <Link to="https://daan.meijneken.nl/" target="_blank">
+                <Link
+                  to="https://daan.meijneken.nl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                 </Link>{" "}
                 <Link
                   to="https://www.linkedin.com/in/daan-meijneken"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -264,6 +303,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/never-gonna-give-you-up-never-gonna-let-you-down/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Steven Hoekstra" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Steven Hoekstra
@@ -271,6 +311,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/never-gonna-give-you-up-never-gonna-let-you-down/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Steven Hoekstra" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -279,6 +320,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ian-vd-werf/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ian van der Werf" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Ian van der Werf
@@ -286,6 +328,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ian-vd-werf/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ian van der Werf" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -294,6 +337,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/thomas-middelbos/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Thomas Middelbos" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Thomas Middelbos
@@ -301,17 +345,23 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/thomas-middelbos/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Thomas Middelbos" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
                 </Link>
                 <br />
-                <Link to="https://www.jeroenvdg.com/" target="_blank">
+                <Link
+                  to="https://www.jeroenvdg.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Jeroen van de Geest{" "}
                 </Link>
                 <Link
                   to="https://www.jeroenvdg.com"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.website", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
@@ -319,6 +369,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jeroen-van-de-geest"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -326,6 +377,7 @@ export default function About() {
                 <Link
                   to="https://github.com/JeroenoBoy"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="underline"
                   aria-label={`${t("a11y.contributor.github", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
@@ -335,6 +387,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/nick-veltheer/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Nick Veltheer" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Nick Veltheer
@@ -342,6 +395,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/nick-veltheer/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Nick Veltheer" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -350,6 +404,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jisse-brus/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jisse Brus" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Jisse Brus
@@ -357,6 +412,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jisse-brus/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jisse Brus" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -365,6 +421,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jaymohabier/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jay Mohabier" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Jay Mohabier
@@ -372,6 +429,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/jaymohabier/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Jay Mohabier" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -380,6 +438,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/lilyleewis/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Lily Leewis" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Lily Leewis
@@ -387,6 +446,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/lilyleewis/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Lily Leewis" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
@@ -395,6 +455,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ashraf-vanrooijen/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ashraf van Rooijen" })} ${t("a11y.opensInNewTab")}`}
                 >
                   Ashraf van Rooijen
@@ -402,6 +463,7 @@ export default function About() {
                 <Link
                   to="https://www.linkedin.com/in/ashraf-vanrooijen/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${t("a11y.contributor.linkedin", { name: "Ashraf van Rooijen" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />

@@ -3,7 +3,8 @@
 }
 
 .btn-secondary {
-  @apply bg-blue-dim text-bg_h hover:bg-blue;
+  /* black on blue-dim/blue keeps >=4.5:1 (WCAG 1.4.3); bg_h would be 3.88:1 */
+  @apply bg-blue-dim text-black hover:bg-blue;
 }
 
 .btn-text {

@@ -95,6 +95,7 @@ function NavbarLink({
       to={to}
       className="btn justify-start"
       target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
       onClick={onClick}
     >
       {t(translationKey)}

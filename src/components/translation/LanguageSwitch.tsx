@@ -23,10 +23,9 @@ function LanguageSwitch() {
             key={lng}
             lang={lng}
             aria-pressed={isActive}
-            className={`hover:cursor-pointer min-w-6 min-h-6 px-1 rounded border-b-2 ${
+            className={`hover:cursor-pointer p-2 rounded border-b-2 ${
               isActive ? "border-fg" : "border-transparent"
             }`}
-            style={{ opacity: isActive ? 1 : 0.6 }}
             type="button"
             aria-label={lngs[lng].nativeName}
             title={lngs[lng].nativeName}

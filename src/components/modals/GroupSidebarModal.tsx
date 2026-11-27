@@ -28,7 +28,7 @@ export default function GroupSidebarModal({
             <h1 className="pl-2 p-1 text-xl md:text-2xl">{groupName}</h1>
             <button
               type="button"
-              className="pr-2 p-1 min-w-6 min-h-6"
+              className="p-2 min-w-6 min-h-6"
               onClick={modal.close}
               aria-label={t("checkpoint.modal.menuClose")}
             >

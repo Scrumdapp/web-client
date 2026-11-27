@@ -321,7 +321,7 @@ function Checkpoint({
                     <div className="vertical md:horizontal gap-1 md:gap-2">
                       <button
                         type="button"
-                        className="btn min-w-6 min-h-6 p-1 md:p-2 border aspect-square ml-auto mr-0 mt-0"
+                        className="btn min-w-6 min-h-6 p-2 border aspect-square ml-auto mr-0 mt-0"
                         onClick={() => openReadOnly(item)}
                         aria-label={t("a11y.checkpoint.view", {
                           name: `${item.first_name} ${item.last_name}`,
@@ -335,7 +335,7 @@ function Checkpoint({
                       {canEdit(item) && (
                         <button
                           type="button"
-                          className="btn min-w-6 min-h-6 p-1 md:p-2 border aspect-square ml-auto mr-0 mt-0"
+                          className="btn min-w-6 min-h-6 p-2 border aspect-square ml-auto mr-0 mt-0"
                           onClick={() => openEdit(item)}
                           aria-label={t("a11y.checkpoint.edit", {
                             name: `${item.first_name} ${item.last_name}`,

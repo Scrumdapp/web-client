@@ -21,7 +21,7 @@ import {
 import { parseLocalYearMonth } from "../../js/utils/analyticsUtils.ts";
 
 const monthNavBtn =
-  "btn flex-none bg-bg1 rounded-full size-7 p-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-bg1 disabled:active:bg-bg1";
+  "btn flex-none bg-bg1 rounded-full size-8 p-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-bg1 disabled:active:bg-bg1";
 
 export function MyTrendsPage() {
   const { t, i18n } = useTranslation();

@@ -18,10 +18,16 @@ export default function Layout({ children }: PropsWithChildren) {
   return (
     <BackgroundProvider initialBackground={"1"}>
       <div className="min-h-dvh flex flex-col">
-        <a className="skip-link" href="#main-content">
-          {t("a11y.skipToContent")}
+        <a className="skip-link" href="#header">
+          {t("a11y.skipToContentHeader")}
         </a>
-        <div className="hidden md:block">
+        <a className="skip-link" href="#main-content">
+          {t("a11y.skipToContentMain")}
+        </a>
+        <a className="skip-link" href="#footer">
+          {t("a11y.skipToContentFooter")}
+        </a>
+        <div id="header" className="hidden md:block">
           <Header />
         </div>
         <div className="block md:hidden">
@@ -30,7 +36,7 @@ export default function Layout({ children }: PropsWithChildren) {
         <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">
           {children}
         </main>
-        <div className="hidden md:block">
+        <div id="footer" className="hidden md:block">
           <Footer />
         </div>
         <div className="block md:hidden">

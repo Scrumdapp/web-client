@@ -1,7 +1,9 @@
 export default {
   en: {
     a11y: {
-      skipToContent: "Skip to main content",
+      skipToContentHeader: "Skip to header",
+      skipToContentMain: "Skip to main content",
+      skipToContentFooter: "Skip to footer",
       loading: "Loading…",
       opensInNewTab: "(opens in a new tab)",
       nav: {

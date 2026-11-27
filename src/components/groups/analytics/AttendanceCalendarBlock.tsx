@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCheck,
@@ -32,6 +32,8 @@ interface Props {
 export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
   const { t, i18n } = useTranslation();
   const idPrefix = useId();
+  // WCAG 1.4.13: hover/focus tooltips must be dismissible with Escape
+  const [tipDismissed, setTipDismissed] = useState(false);
   // Short weekday labels (Mon-Fri) in the current language; 1 Jan 2024 was a Monday
   const weekdayFormat = new Intl.DateTimeFormat(i18n.language, {
     weekday: "short",
@@ -85,6 +87,12 @@ export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
               tabIndex={0}
               aria-label={`${statusLabel(status)}, ${dateFormat.format(cell.date)}`}
               aria-describedby={`${idPrefix}-${i}`}
+              data-dismissed={tipDismissed || undefined}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setTipDismissed(true);
+              }}
+              onMouseLeave={() => setTipDismissed(false)}
+              onBlur={() => setTipDismissed(false)}
             >
               {/* Icon sized as WCAG "large text" so 3:1 background contrast is sufficient */}
               {/* At least 16x16 px, still recognizable at 200% zoom */}
