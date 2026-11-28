@@ -8,11 +8,12 @@ import { BackgroundOverride } from "../../js/context/background/BackgroundOverri
 import ErrorPage from "../../pages/ErrorPage.tsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
-import { t } from "i18next";
 import { useModalState } from "../../js/hooks/useModalState.ts";
 import GroupSidebarModal from "../modals/GroupSidebarModal.tsx";
+import {useTranslation} from "react-i18next";
 
 export function GroupLayout() {
+  const { t } = useTranslation();
   const modal = useModalState();
   const params = useParams();
   const groupId = parseInt(params.groupId ?? "nan");
@@ -49,12 +50,12 @@ export function GroupLayout() {
           )}
         </GroupConsumer>
         <div className="flex gap-4">
-          <div className="hidden md:flex flex-col gap-4">
+          <div className="flex-1 flex flex-col md:order-2">
+            <GroupRouter />
+          </div>
+          <div className="hidden md:flex flex-col gap-4 md:order-1">
             <GroupSidebar />
             <GroupSidebarDates />
-          </div>
-          <div className="flex-1 flex flex-col">
-            <GroupRouter />
           </div>
         </div>
       </div>

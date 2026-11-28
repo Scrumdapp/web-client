@@ -10,7 +10,7 @@ export function UsersTable() {
   const GetGroupUsersComponent = useApiComponent(ScrumdappApi.getGroupUsers());
 
   return (
-    <div className="card">
+    <div id="members" tabIndex={-1} className="card">
       <h3>{t("settings.users.title")}</h3>
       <GetGroupUsersComponent input={[group.id]}>
         {(users) => (

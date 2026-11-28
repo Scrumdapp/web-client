@@ -17,7 +17,7 @@ export function BackgroundSelector() {
   const modalState = useModalState();
 
   return (
-    <div className="card vertical gap-2">
+    <div id="backgrounds" tabIndex={-1} className="card vertical gap-2">
       <h3>{t("settings.background.header")}</h3>
       <p>{t("settings.background.text")}</p>
       <img

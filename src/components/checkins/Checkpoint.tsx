@@ -193,7 +193,11 @@ function Checkpoint({
     !isLocked && (isSessionmaster || (isInGroup && row.groupUser === myUserId));
 
   return (
-    <div className="card p-2 md:p-4 w-full space-x-0 md:space-x-5">
+    <div
+      id={isMostRecent ? "checkpoint" : undefined}
+      tabIndex={isMostRecent ? -1 : undefined}
+      className="card p-2 md:p-4 w-full space-x-0 md:space-x-5"
+    >
       <div className="flex flex-row items-center justify-between mr-0">
         <button
           className="flex items-center gap-2 text-left cursor-pointer w-full"

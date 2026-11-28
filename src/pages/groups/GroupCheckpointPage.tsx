@@ -73,6 +73,15 @@ export function GroupCheckpointPage({
   return (
     <div className="space-y-3">
       <title>{group.name ? `${group.name} | Scrumdapp` : "Scrumdapp"}</title>
+      <a className="skip-link" href="#groupmenu">
+        {t("a11y.skipToContentGroupMenu")}
+      </a>
+      <a className="skip-link" href="#recent">
+        {t("a11y.skipToContentRecent")}
+      </a>
+      <a className="skip-link" href="#checkpoint">
+        {t("a11y.skipToContentCheckpoint")}
+      </a>
       <div className="flex justify-between card w-full md:h-20 bg-bg_h border rounded-lg p-1 md:p-2 items-center">
         <div className="horizontal items-center">
           <Link

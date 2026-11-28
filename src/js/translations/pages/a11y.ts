@@ -4,6 +4,13 @@ export default {
       skipToContentHeader: "Skip to header",
       skipToContentMain: "Skip to main content",
       skipToContentFooter: "Skip to footer",
+      skipToContentGroupMenu: "Skip to group menu",
+      skipToContentRecent: "Skip to recent checkpoints",
+      skipToContentCheckpoint: "Skip to checkpoint",
+      skipToContentMembers: "Skip to group members",
+      skipToContentCheckpointNames: "Skip to checkpoint names",
+      skipToContentInvites: "Skip to invites",
+      skipToContentBackgrounds: "Skip to backgrounds",
       loading: "Loading…",
       opensInNewTab: "(opens in a new tab)",
       nav: {
@@ -78,9 +85,19 @@ export default {
       changelogLegend: "Legend",
     },
   },
+
   nl: {
     a11y: {
-      skipToContent: "Ga naar de hoofdinhoud",
+      skipToContentHeader: "Ga naar de navigatie",
+      skipToContentMain: "Ga naar de hoofdinhoud",
+      skipToContentFooter: "Ga naar de voettekst",
+      skipToContentGroupMenu: "Ga naar het groepsmenu",
+      skipToContentRecent: "Ga naar recente checkpoints",
+      skipToContentCheckpoint: "Ga naar de checkpoint",
+      skipToContentMembers: "Ga naar de groepsleden",
+      skipToContentCheckpointNames: "Ga naar de checkpoint namen",
+      skipToContentInvites: "Ga naar de uitnodigingen",
+      skipToContentBackgrounds: "Ga naar de achtergronden",
       loading: "Laden…",
       opensInNewTab: "(opent in een nieuw tabblad)",
       nav: {

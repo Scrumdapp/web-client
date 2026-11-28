@@ -13,6 +13,12 @@ export function GroupCalendarPage() {
   return (
     <div className="vertical gap-4">
       <title>{t("calendar.title")}</title>
+      <a className="skip-link" href="#groupmenu">
+        {t("a11y.skipToContentGroupMenu")}
+      </a>
+      <a className="skip-link" href="#recent">
+        {t("a11y.skipToContentRecent")}
+      </a>
       <div className="card">
         <h2>{t("calendar.header")}</h2>
       </div>

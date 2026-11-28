@@ -16,7 +16,12 @@ export function GroupSidebar() {
   const { t } = useTranslation();
 
   return (
-    <nav aria-label={t("a11y.nav.group")} className="card vertical gap-1">
+    <nav
+      id="groupmenu"
+      tabIndex={-1}
+      aria-label={t("a11y.nav.group")}
+      className="card vertical gap-1"
+    >
       <SidebarLink
         to={`/groups/${group.id}`}
         translationKey="checkpoint.sidebar.today"
