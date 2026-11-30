@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { useTribe } from "../../js/context/tribe/useTribe";
+import { useRefreshTribe, useTribe } from "../../js/context/tribe/useTribe";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFileImport, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { useModalState } from "../../js/hooks/useModalState";
 import { CreateGroupModal } from "../../components/modals/CreateGroupModal";
 import TribeGroupList from "../../components/tribes/TribeGroupList";
 import ActionButton from "../../components/generic/buttons/ActionButton";
+import { useEffect } from "react";
+import ImportTribeGroupModal from "../../components/modals/ImportTribeGroupModal";
 
 /*
 
@@ -16,19 +18,27 @@ Arialabels not done yet
 export function TribeGroupManagementPage() {
   const { t } = useTranslation();
   const tribe = useTribe();
-  const modal = useModalState();
+  const createGroupModalState = useModalState();
+  const importGroupsModalState = useModalState();
+  const refreshTribe = useRefreshTribe();
+
+  useEffect(() => {
+    createGroupModalState.onAccepted(refreshTribe);
+    importGroupsModalState.onAccepted(refreshTribe);
+  }, [refreshTribe]);
 
   const groups = tribe.groups;
 
   return (
     <div className="vertical gap-4">
       <title>{t("tribes.groups.title")}</title>
-      <div className="card">
+      <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
         <h2>{t("tribes.groups.header")}</h2>
-      </div>
-      <div>
-        <div className="flex items-center gap-2 md:col-start-3 md:justify-self-end">
-          <button className="w-full sm:w-fit btn bg-bg_h border max-h-fit">
+        <div className="w-full flex items-center gap-2 sm:w-fit">
+          <button
+            onClick={importGroupsModalState.open}
+            className="w-full sm:w-fit btn bg-bg_h border max-h-fit"
+          >
             <FontAwesomeIcon icon={faFileImport} />
 
             {t("tribes.groups.import")}
@@ -36,7 +46,7 @@ export function TribeGroupManagementPage() {
           <ActionButton
             labelTranslationKey="groups.newgroup"
             icon={faPlus}
-            onClick={modal.open}
+            onClick={createGroupModalState.open}
             className="w-full sm:w-fit"
           />
         </div>
@@ -60,7 +70,12 @@ export function TribeGroupManagementPage() {
           </p>
         </div>
       )}
-      <CreateGroupModal state={modal} />
+      <CreateGroupModal
+        state={createGroupModalState}
+        scope="tribe"
+        tribeId={tribe.id}
+      />
+      <ImportTribeGroupModal state={importGroupsModalState} tribe={tribe} />
     </div>
   );
 }

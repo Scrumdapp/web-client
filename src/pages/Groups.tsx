@@ -86,7 +86,7 @@ export default function Groups() {
         }}
       </GetGroupsComponent>
       <ShowIf condition={hasRole(user, Role.Coach)}>
-        <CreateGroupModal state={modal} />
+        <CreateGroupModal scope="group" state={modal} />
       </ShowIf>
     </div>
   );

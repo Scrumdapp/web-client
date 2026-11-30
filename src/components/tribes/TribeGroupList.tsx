@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Group } from "../../js/models/group";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -19,23 +19,26 @@ import { Collapse } from "../generic/Collapse";
 import { cn } from "../../js/utils/tw";
 import IconButton from "../generic/buttons/IconButton";
 import ActionButton from "../generic/buttons/ActionButton";
+import { RemoveTribeGroupModal } from "../modals/RemoveTribeGroupModal";
+import { useModalState } from "../../js/hooks/useModalState";
 
 const TribeGroupListRow = memo(
   ({
     group,
     groupUsers,
+    openRemoveModal,
     deleteUser,
     moveUser,
     addUsers,
   }: {
     group: Group;
     groupUsers: TribeUser[];
+    openRemoveModal: (group: Group) => void;
     deleteUser: () => void;
     moveUser: () => void;
     addUsers: () => void;
   }) => {
     const { t } = useTranslation();
-
     const [isExpanded, setIsExpanded] = useState(false);
 
     return (
@@ -79,9 +82,9 @@ const TribeGroupListRow = memo(
         <tr>
           <td colSpan={3} className="p-0">
             <Collapse open={isExpanded}>
-              <div className="bg-bg pt-2 p-4 mb-4 rounded-b-md border-l-2 border-l-bg3">
+              <div className="bg-bg pt-2 p-4 mb-4 rounded-b-md">
                 <div className="flex items-center justify-between py-2">
-                  <h3>{group.name}</h3>
+                  <h4>Leden</h4>
                   <ActionButton
                     labelTranslationKey="tribes.groups.list.add"
                     icon={faPlus}
@@ -115,6 +118,14 @@ const TribeGroupListRow = memo(
                     </li>
                   ))}
                 </ul>
+                <div className="w-full flex items-center justify-center">
+                  <button
+                    onClick={() => openRemoveModal(group)}
+                    className="btn text-red text-sm"
+                  >
+                    {t("tribes.groups.delete")}
+                  </button>
+                </div>
               </div>
             </Collapse>
           </td>
@@ -131,6 +142,8 @@ const TribeGroupList = ({
   tribeId: number;
   groups: Group[];
 }) => {
+  const [groupToRemove, setGroupToRemove] = useState<Group | null>(null);
+  const removeGroupModal = useModalState();
   const { t } = useTranslation();
 
   const getTribeUsersByGroup = useApi(ScrumdappApi.getTribeUsers(), {
@@ -149,6 +162,14 @@ const TribeGroupList = ({
     return true;
   };
 
+  const openRemoveModal = useCallback(
+    (group: Group) => {
+      setGroupToRemove(group);
+      removeGroupModal.open();
+    },
+    [removeGroupModal.open],
+  );
+
   const tribeUsersByGroup = getTribeUsersByGroup.data ?? [];
 
   if (getTribeUsersByGroup.error)
@@ -158,35 +179,46 @@ const TribeGroupList = ({
     return <LoadScreen />;
 
   return (
-    <table className="table-fixed w-full">
-      <thead>
-        <tr className="h-12">
-          <th className="w-2/3 sm:w-1/3 p-1 md:p-2 text-left">
-            {t("tribes.groups.list.group")}
-          </th>
-          <th className="w-1/3 sm:w-2/3 p-1 md:p-2 text-left border-l border-dotted truncate">
-            {t("tribes.groups.list.users")}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {groups.map((group) => {
-          const groupUsers =
-            tribeUsersByGroup.find((it) => it.group_id === group.id)?.users ??
-            [];
-          return group ? (
-            <TribeGroupListRow
-              key={group.id}
-              group={group}
-              groupUsers={groupUsers}
-              moveUser={moveUser}
-              deleteUser={deleteUser}
-              addUsers={addUsers}
-            />
-          ) : null;
-        })}
-      </tbody>
-    </table>
+    <>
+      <table className="table-fixed w-full">
+        <thead>
+          <tr className="h-12">
+            <th className="w-2/3 sm:w-1/3 p-1 md:p-2 text-left">
+              {t("tribes.groups.list.group")}
+            </th>
+            <th className="w-1/3 sm:w-2/3 p-1 md:p-2 text-left border-l border-dotted truncate">
+              {t("tribes.groups.list.users")}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {groups.map((group) => {
+            const groupUsers =
+              tribeUsersByGroup.find((it) => it.group_id === group.id)?.users ??
+              [];
+            return group ? (
+              <TribeGroupListRow
+                key={group.id}
+                group={group}
+                groupUsers={groupUsers}
+                openRemoveModal={openRemoveModal}
+                moveUser={moveUser}
+                deleteUser={deleteUser}
+                addUsers={addUsers}
+              />
+            ) : null;
+          })}
+        </tbody>
+      </table>
+      {groupToRemove && removeGroupModal.isOpen && (
+        <RemoveTribeGroupModal
+          state={removeGroupModal}
+          tribeId={tribeId}
+          groupId={groupToRemove.id}
+          groupName={groupToRemove.name}
+        />
+      )}
+    </>
   );
 };
 

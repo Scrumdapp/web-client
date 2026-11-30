@@ -1,5 +1,6 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
+import { ApiError } from "../../js/hooks/api/apiError";
 
 type FieldError = {
   field: string;
@@ -33,4 +34,16 @@ const FieldApiErrorMessageList = memo(
   },
 );
 
-export { FieldApiErrorMessage, FieldApiErrorMessageList };
+const ApiErrorMessage = memo(({ error }: { error: ApiError | null }) => {
+  const { t } = useTranslation();
+  if (!error) return null;
+
+  return (
+    <div role="alert" className="text-red text-sm mb-4">
+      <p className="font-bold">{t(error.titleTranslationKey)}</p>
+      <p>{t(error.descriptionTranslationKey)}</p>
+    </div>
+  );
+});
+
+export { FieldApiErrorMessage, FieldApiErrorMessageList, ApiErrorMessage };

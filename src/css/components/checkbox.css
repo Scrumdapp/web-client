@@ -29,3 +29,31 @@
 .checkmark > * {
   @apply m-auto;
 }
+
+.default-checkbox {
+  @apply flex items-center gap-3 py-1 cursor-pointer;
+}
+
+.default-checkbox input {
+  @apply sr-only;
+}
+
+.default-checkmark {
+  @apply transition duration-150 shrink-0 w-5 h-5 flex border border-fg4 rounded bg-bg text-bg text-xs;
+}
+
+.default-checkbox:hover .default-checkmark {
+  @apply border-fg;
+}
+
+.default-checkbox input:checked ~ .default-checkmark {
+  @apply bg-blue border-blue;
+}
+
+.default-checkbox input:focus-visible ~ .default-checkmark {
+  @apply outline-dotted outline-2 outline-offset-2 outline-fg;
+}
+
+.default-checkmark > * {
+  @apply m-auto;
+}

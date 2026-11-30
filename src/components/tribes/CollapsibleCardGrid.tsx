@@ -1,7 +1,6 @@
 import { useState, ReactNode, Key } from "react";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { cn } from "../../js/utils/tw";
 import { Collapse } from "../generic/Collapse";
 
 type Props<T> = {

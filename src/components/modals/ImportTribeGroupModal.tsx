@@ -1,0 +1,106 @@
+import { useTranslation } from "react-i18next";
+import Modal from "../generic/modal/Modal.tsx";
+import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
+import ModalActionRow from "../generic/modal/components/ModalActionRow.tsx";
+import ModalCancelButton from "../generic/modal/components/ModalCancelButton.tsx";
+import { ModalState } from "../../js/hooks/useModalState.ts";
+import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
+import { useApi } from "../../js/hooks/api/useApi.ts";
+import { Tribe } from "../../js/models/tribe.ts";
+import { useApiComponent } from "../../js/hooks/api/useApiComponent.tsx";
+import { DefaultCheckbox } from "../DefaultCheckbox.tsx";
+import { useState } from "react";
+import { ApiErrorMessage } from "../generic/FieldApiErrorMessage.tsx";
+import ActionButton from "../generic/buttons/ActionButton.tsx";
+import { faFileImport } from "@fortawesome/free-solid-svg-icons";
+
+export default function ImportTribeGroupModal({
+  state,
+  tribe,
+}: {
+  state: ModalState;
+  tribe: Tribe;
+}) {
+  const { t } = useTranslation();
+
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const GetGroupsComponent = useApiComponent(ScrumdappApi.getGroups());
+  const addGroups = useApi(ScrumdappApi.addGroupsToTribe());
+
+  const tribeGroupIds = tribe.groups.map((it) => it.id);
+
+  const toggle = (groupId: number, checked: boolean) => {
+    setSelectedIds((prev) =>
+      checked ? [...prev, groupId] : prev.filter((it) => it !== groupId),
+    );
+  };
+
+  const handleApply = () => {
+    addGroups.runCommand(selectedIds, tribe.id).then(() => {
+      setSelectedIds([]);
+      state.accept();
+    });
+  };
+
+  return (
+    <Modal state={state}>
+      <div className="space-y-5">
+        <ModalHeadText>
+          {t("tribes.groups.modal.import.header", { tribeName: tribe.name })}
+        </ModalHeadText>
+        <GetGroupsComponent input={[]}>
+          {(groups) => {
+            const available = groups.filter(
+              (it) => !tribeGroupIds.includes(it.id),
+            );
+            if (available.length === 0)
+              return (
+                <p className="text-fg3">
+                  {t("tribes.groups.modal.import.noGroups")}
+                </p>
+              );
+
+            return (
+              <>
+                <p>{t("tribes.groups.modal.import.description")}</p>
+                <ul className="flex flex-col gap-2">
+                  {available.map((group, idx) => (
+                    <li
+                      key={group.id}
+                      className={
+                        idx + 1 !== available.length
+                          ? "border-b border-b-bg2"
+                          : ""
+                      }
+                    >
+                      <DefaultCheckbox
+                        name={`group_${group.id}`}
+                        label={group.name}
+                        subLabel={t("tribes.userCount", {
+                          count: group.user_count,
+                        })}
+                        checked={selectedIds.includes(group.id)}
+                        onChange={(e) => toggle(group.id, e.target.checked)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            );
+          }}
+        </GetGroupsComponent>
+        <ApiErrorMessage error={addGroups.error} />
+
+        <ModalActionRow>
+          <ModalCancelButton />
+          <ActionButton
+            onClick={handleApply}
+            disabled={addGroups.loading || selectedIds.length === 0}
+            labelTranslationKey="tribes.groups.modal.import.submit"
+            icon={faFileImport}
+          />
+        </ModalActionRow>
+      </div>
+    </Modal>
+  );
+}

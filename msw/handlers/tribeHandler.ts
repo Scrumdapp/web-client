@@ -135,4 +135,107 @@ export const tribeHandlers = [
       },
     );
   }),
+
+  http.post("/api/tribes/:tid/groups", ({ params }) => {
+    const tribe = tribeData.find(
+      (t) => t.id === parseInt(params.tid as string),
+    );
+    if (!tribe)
+      return HttpResponse.json(
+        {
+          status: 404,
+          code: "TRIBE_NOT_FOUND",
+          titleTranslationKey: "errors.tribe.notFound.title",
+          descriptionTranslationKey: "errors.tribe.notFound.description",
+        } as object,
+        {
+          status: 404,
+        },
+      );
+
+    const group = groupUserData[0];
+    if (group) {
+      return HttpResponse.json(group);
+    }
+    return HttpResponse.json(
+      {
+        status: 404,
+        code: "TRIBE_NOT_FOUND",
+        titleTranslationKey: "errors.tribe.notFound.title",
+        descriptionTranslationKey: "errors.tribe.notFound.description",
+      } as object,
+      {
+        status: 404,
+      },
+    );
+  }),
+  http.post("/api/tribes/:tid/groups/add", ({ params }) => {
+    const tribe = tribeData.find(
+      (t) => t.id === parseInt(params.tid as string),
+    );
+    if (!tribe)
+      return HttpResponse.json(
+        {
+          status: 404,
+          code: "TRIBE_NOT_FOUND",
+          titleTranslationKey: "errors.tribe.notFound.title",
+          descriptionTranslationKey: "errors.tribe.notFound.description",
+        } as object,
+        {
+          status: 404,
+        },
+      );
+
+    const groups = groupUserData;
+    if (groups) {
+      return HttpResponse.json(groups);
+    }
+    return HttpResponse.json(
+      {
+        status: 404,
+        code: "TRIBE_NOT_FOUND",
+        titleTranslationKey: "errors.tribe.notFound.title",
+        descriptionTranslationKey: "errors.tribe.notFound.description",
+      } as object,
+      {
+        status: 404,
+      },
+    );
+  }),
+
+  http.delete("/api/tribes/:tid/groups/:gid", ({ params }) => {
+    const tribe = tribeData.find(
+      (t) => t.id === parseInt(params.tid as string),
+    );
+    if (!tribe)
+      return HttpResponse.json(
+        {
+          status: 404,
+          code: "TRIBE_NOT_FOUND",
+          titleTranslationKey: "errors.tribe.notFound.title",
+          descriptionTranslationKey: "errors.tribe.notFound.description",
+        } as object,
+        {
+          status: 404,
+        },
+      );
+
+    const group = tribe.groups.find(
+      (it) => it.id == parseInt(params.gid as string),
+    );
+    if (group) {
+      return HttpResponse.json({ success: true });
+    }
+    return HttpResponse.json(
+      {
+        status: 404,
+        code: "GROUP_NOT_FOUND",
+        titleTranslationKey: "errors.group.notFound.title",
+        descriptionTranslationKey: "errors.group.notFound.description",
+      } as object,
+      {
+        status: 404,
+      },
+    );
+  }),
 ];

@@ -26,7 +26,7 @@ export default {
           description:
             "There are no groups in this tribe yet. Create a new group or import existing groups using the buttons above.",
         },
-        import: "Import group",
+        import: "Import groups",
         list: {
           header: "Groups",
           groupCount: "{{count}} groups",
@@ -36,6 +36,23 @@ export default {
           userCount: "{{count}} members",
           manage: "Manage",
           add: "Add members",
+        },
+        delete: "Remove group from tribe",
+        modal: {
+          remove: {
+            header: "Remove {{groupName}} from the tribe",
+            description:
+              "Are you sure you want to remove {{groupName}} from the tribe? You only remove the group out from the tribe; the group continues to exist.",
+            confirm: "Remove",
+          },
+          import: {
+            header: "Add existing groups to {{tribeName}}",
+            description:
+              "Select groups that already exist in Scrumdapp. They will be added to this tribe, along with their members.",
+            submit: "Import",
+            noGroups:
+              "There are no existing groups that are not already part of this tribe. Create a new group to add it to the tribe.",
+          },
         },
       },
     },
@@ -67,7 +84,7 @@ export default {
           description:
             "Er zitten nog geen groepen in deze tribe. Maak een nieuwe groep of importeer bestaande groepen met bovenstaande knoppen.",
         },
-        import: "Groep importeren",
+        import: "Groepen importeren",
         list: {
           header: "Groepen",
           groupCount: "{{count}} groepen",
@@ -77,6 +94,23 @@ export default {
           userCount: "{{count}} leden",
           manage: "Beheren",
           add: "Leden toevoegen",
+        },
+        delete: "Verwijder groep uit tribe",
+        modal: {
+          remove: {
+            header: "Verwijder {{groupName}} uit de tribe",
+            description:
+              "Weet je zeker dat je {{groupName}} uit de tribe wilt verwijderen? Je haalt de groep alleen uit de tribe, de groep blijft wel bestaan.",
+            confirm: "Verwijder",
+          },
+          import: {
+            header: "Voeg bestaande groepen toe aan {{tribeName}}",
+            description:
+              "Kies groepen die al in Scrumdapp bestaan. Ze worden aan deze tribe toegevoegd, met hun leden.",
+            submit: "Importeren",
+            noGroups:
+              "Er zijn geen bestaande groepen die nog niet in deze tribe zitten. Maak een nieuwe groep aan om deze toe te voegen aan de tribe.",
+          },
         },
       },
     },

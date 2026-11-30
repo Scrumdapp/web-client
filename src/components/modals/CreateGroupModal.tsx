@@ -12,10 +12,22 @@ import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 
-export function CreateGroupModal({ state }: { state: ModalState }) {
+export function CreateGroupModal({
+  state,
+  scope = "group",
+  tribeId,
+}: {
+  state: ModalState;
+  scope: "tribe" | "group";
+  tribeId?: number;
+}) {
   const { t } = useTranslation();
   const [name, setName] = useState("");
-  const createGroupCommand = useApi(ScrumdappApi.createGroup());
+  const createGroupCommand = useApi(
+    scope === "tribe"
+      ? ScrumdappApi.createTribeGroup()
+      : ScrumdappApi.createGroup(),
+  );
 
   return (
     <Modal state={state}>
@@ -27,9 +39,16 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
 
           if (createGroupCommand.loading) return;
 
-          createGroupCommand.runCommand({ name }).then(() => {
-            state.close();
-          });
+          createGroupCommand
+            .runCommand(
+              {
+                name,
+              },
+              tribeId,
+            )
+            .then(() => {
+              state.accept();
+            });
         }}
       >
         <input
