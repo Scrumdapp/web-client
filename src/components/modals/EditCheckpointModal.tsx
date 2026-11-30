@@ -3,7 +3,11 @@ import { useTranslation } from "react-i18next";
 import Modal from "../generic/modal/Modal.tsx";
 import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
 import { AttendanceDropDownMenu } from "../checkins/checkpointcomponents/AttendanceDropDownMenu.tsx";
-import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage.tsx";
+import {
+  FieldApiErrorMessage,
+  hasFieldError,
+} from "../generic/FieldApiErrorMessage.tsx";
+import { TextField } from "../generic/TextField.tsx";
 import { StarsInputField } from "../checkins/checkpointcomponents/StarsInputField.tsx";
 import ModalActionRow from "../generic/modal/components/ModalActionRow.tsx";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton.tsx";
@@ -38,24 +42,12 @@ export default function EditCheckpointModal({
   onSaved,
 }: EditCheckpointModalProps) {
   const { t } = useTranslation();
-  const notesId = useId();
-  const obstacleId = useId();
   const starsLabelId = useId();
+  const presenceErrorId = useId();
+  const starsErrorId = useId();
   const { runCommand, loading, error } = useApi(updateCheckpointProcessor);
-  const notesErrorId = `${notesId}-error`;
-  const obstacleErrorId = `${obstacleId}-error`;
-  const presenceErrorId = `${notesId}-presence-error`;
-  const starsErrorId = `${notesId}-stars-error`;
-  const hasPresenceError = error?.errors?.some(
-    (field) => field.field === "presence",
-  );
-  const hasStarsError = error?.errors?.some((field) => field.field === "stars");
-  const hasNotesError = error?.errors?.some(
-    (field) => field.field === "comment",
-  );
-  const hasObstacleError = error?.errors?.some(
-    (field) => field.field === "impediment",
-  );
+  const hasPresenceError = hasFieldError(error?.errors, "presence");
+  const hasStarsError = hasFieldError(error?.errors, "stars");
 
   const [presence, setPresence] = useState<string | null>(
     row?.presence ? String(row.presence) : null,
@@ -124,38 +116,24 @@ export default function EditCheckpointModal({
             id={starsErrorId}
           />
 
-          <label htmlFor={notesId}>{t("checkpoint.notes")}</label>
-          <input
-            id={notesId}
-            className="write-section"
+          <TextField
+            label={t("checkpoint.notes")}
+            field="comment"
+            errors={error?.errors ?? null}
             placeholder={t("checkpoint.notes")}
             value={notes}
             maxLength={2000}
             onChange={(e) => setNotes(e.target.value)}
-            aria-invalid={hasNotesError || undefined}
-            aria-describedby={hasNotesError ? notesErrorId : undefined}
-          />
-          <FieldApiErrorMessage
-            errors={error?.errors ?? null}
-            field="comment"
-            id={notesErrorId}
           />
 
-          <label htmlFor={obstacleId}>{t("checkpoint.obstacle")}</label>
-          <input
-            id={obstacleId}
-            className="write-section"
+          <TextField
+            label={t("checkpoint.obstacle")}
+            field="impediment"
+            errors={error?.errors ?? null}
             placeholder={t("checkpoint.obstacle")}
             value={obstacle}
             maxLength={2000}
             onChange={(e) => setObstacle(e.target.value)}
-            aria-invalid={hasObstacleError || undefined}
-            aria-describedby={hasObstacleError ? obstacleErrorId : undefined}
-          />
-          <FieldApiErrorMessage
-            errors={error?.errors ?? null}
-            field="impediment"
-            id={obstacleErrorId}
           />
         </div>
         <ModalActionRow>

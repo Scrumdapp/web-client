@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 
-type FieldError = {
+export type FieldError = {
   field: string;
   translationKey: string;
 };
