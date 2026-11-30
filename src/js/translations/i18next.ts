@@ -46,6 +46,16 @@ const resources = pages.reduce<Resources>((acc, page) => {
   return acc;
 }, {});
 
+const titleSuffix = " | Scrumdapp";
+Object.values(resources).forEach(({ translation }) => {
+  const titles = translation.title as Record<string, string> | undefined;
+  if (titles) {
+    for (const key of Object.keys(titles)) {
+      titles[key] += titleSuffix;
+    }
+  }
+});
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)

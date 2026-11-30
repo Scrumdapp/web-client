@@ -81,7 +81,9 @@ export default function FooterMobile() {
           <FontAwesomeIcon icon={faGithub} />
         </Link>
       </div>
-      <span className="flex-1 text-sm mt-2">{t("generic.rights")}</span>
+      <span className="flex-1 text-sm mt-2">
+        {t("generic.rights", { year: new Date().getFullYear() })}
+      </span>
     </footer>
   );
 }

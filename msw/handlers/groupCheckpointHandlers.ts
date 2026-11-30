@@ -161,7 +161,6 @@ function generateSession(
     ownerId: oId,
     name: name != null ? name : "Checkpoint",
     startTime: time != null ? time.toISOString() : generateRandomTime(date),
-    // duration is given in minutes, but the API returns milliseconds
     duration: (duration ?? 15) * 60 * 1000,
   };
 }
