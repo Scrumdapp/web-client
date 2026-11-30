@@ -32,9 +32,7 @@ interface Props {
 export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
   const { t, i18n } = useTranslation();
   const idPrefix = useId();
-  // WCAG 1.4.13: hover/focus tooltips must be dismissible with Escape
   const [tipDismissed, setTipDismissed] = useState(false);
-  // Short weekday labels (Mon-Fri) in the current language; 1 Jan 2024 was a Monday
   const weekdayFormat = new Intl.DateTimeFormat(i18n.language, {
     weekday: "short",
   });
@@ -69,7 +67,6 @@ export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
           if (cell == null) return <div key={i} />;
           const status =
             cell.checkpoints.find((c) => c.name === checkpoint)?.status ?? null;
-          // Without data for the selected checkpoint, dots show the status of the other checkpoints that day
           const others =
             status == null
               ? cell.checkpoints.filter(
@@ -190,7 +187,6 @@ export function CheckpointNameSelector({
         if (v != null) onChange(v);
       }}
       buttonContent={
-        // Long checkpoint names are truncated so the button never grows wider than the card
         <span className="min-w-0 truncate" title={value}>
           {value}
         </span>

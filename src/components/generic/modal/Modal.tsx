@@ -56,7 +56,6 @@ export default function Modal({
           onClick={() => backgroundClickClose && state.close()}
           onClose={(e) => e.preventDefault()}
           onKeyDown={(e) => {
-            // Escape always closes so keyboard users are never stuck (WCAG 2.1.2)
             if (e.key !== "Escape" || e.defaultPrevented) return;
             e.preventDefault();
             state.close();

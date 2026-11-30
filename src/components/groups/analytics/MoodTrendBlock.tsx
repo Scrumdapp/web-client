@@ -118,7 +118,6 @@ export function MoodTrendBlock({
           {t("analytics.moodEmpty")}
         </p>
       ) : (
-        // Grows with the card so the chart fills the height of the calendar next to it
         <div className="relative flex-1 min-h-72">
           <Line
             data={data}
