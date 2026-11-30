@@ -32,6 +32,7 @@ interface Props {
 export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
   const { t, i18n } = useTranslation();
   const idPrefix = useId();
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [tipDismissed, setTipDismissed] = useState(false);
   const weekdayFormat = new Intl.DateTimeFormat(i18n.language, {
     weekday: "short",
@@ -84,12 +85,29 @@ export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
               tabIndex={0}
               aria-label={`${statusLabel(status)}, ${dateFormat.format(cell.date)}`}
               aria-describedby={`${idPrefix}-${i}`}
+              data-active={activeIndex === i || undefined}
               data-dismissed={tipDismissed || undefined}
               onKeyDown={(e) => {
                 if (e.key === "Escape") setTipDismissed(true);
               }}
-              onMouseLeave={() => setTipDismissed(false)}
-              onBlur={() => setTipDismissed(false)}
+              onMouseEnter={() => {
+                setActiveIndex(i);
+                setTipDismissed(false);
+              }}
+              onMouseLeave={() =>
+                setActiveIndex((current) => (current === i ? null : current))
+              }
+              onFocus={() => {
+                setActiveIndex(i);
+                setTipDismissed(false);
+              }}
+              onBlur={() =>
+                setActiveIndex((current) => (current === i ? null : current))
+              }
+              onClick={() => {
+                setActiveIndex(i);
+                setTipDismissed(false);
+              }}
             >
               {/* Icon sized as WCAG "large text" so 3:1 background contrast is sufficient */}
               {/* At least 16x16 px, still recognizable at 200% zoom */}

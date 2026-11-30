@@ -23,8 +23,8 @@
     @apply left-auto right-0 translate-x-0
 }
 
-/* :not([data-dismissed]) lets Escape dismiss the tooltip (WCAG 1.4.13) */
-.analytics-cal-cell:hover:not([data-dismissed]) .analytics-cal-tip,
-.analytics-cal-cell:focus:not([data-dismissed]) .analytics-cal-tip {
+/* Only the active cell (hover/focus/click) shows its tooltip, so at most one is visible.
+   :not([data-dismissed]) lets Escape dismiss the tooltip (WCAG 1.4.13) */
+.analytics-cal-cell[data-active]:not([data-dismissed]) .analytics-cal-tip {
     @apply block
 }
