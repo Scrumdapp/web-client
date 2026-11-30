@@ -39,7 +39,7 @@ export default {
   },
   nl: {
     checkpoint: {
-      create: "Nieuw checkpoint",
+      create: "Nieuwe checkpoint",
       name: "Naam",
       attendance: "Aanwezigheid",
       stars: "Sterren",
@@ -61,7 +61,7 @@ export default {
           "Er zijn geen checkpoints beschikbaar voor deze datum. Kies een andere datum.",
       },
       modal: {
-        newCheckpoint: "Nieuw checkpoint",
+        newCheckpoint: "Nieuwe checkpoint",
         error: "Er zijn geen namen toegevoegd aan de lijst, bewerk deze ",
         errorLink: "hier",
         type: "Checkpoint soort",
