@@ -8,7 +8,7 @@ import Modal from "../generic/modal/Modal";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton";
 import { LoadScreen } from "../generic/LoadScreen";
 import { useTranslation } from "react-i18next";
-import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
+import { FieldApiErrorMessage, hasFieldError } from "../generic/FieldApiErrorMessage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 
@@ -17,9 +17,7 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
   const [name, setName] = useState("");
   const createGroupCommand = useApi(ScrumdappApi.createGroup());
   const nameError = "create-group-name-error";
-  const hasNameError = createGroupCommand.error?.errors?.some(
-    (error) => error.field === "name",
-  );
+  const hasNameError = hasFieldError(createGroupCommand.error?.errors, "name");
 
   return (
     <Modal state={state}>
