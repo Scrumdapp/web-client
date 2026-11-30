@@ -23,7 +23,7 @@ export function CheckpointSession({
   const { t } = useTranslation();
 
   const [locked, setLocked] = useState(
-    () => Date.now() > new Date(session.startTime).getTime() + session.duration,
+    () => Date.now() > new Date(session.startTime).getTime() + session.duration * 60_000,
   );
 
   const getCheckpointSessions = useApi(ScrumdappApi.getGroupCheckpoints(), {

@@ -15,7 +15,7 @@ export const CheckpointTimer = memo(
 
     const timer = useTimer(
       new Date(session.startTime),
-      session.duration / 1000,
+      session.duration * 60,
       1,
       () => onStateChanged?.(),
     );
