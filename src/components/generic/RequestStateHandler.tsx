@@ -17,9 +17,8 @@ export function RequestStateHandler<TInput extends unknown[], TResult>({
   withError,
   withData,
 }: RequestStateHandlerProps<TInput, TResult>) {
-  
   if (state.error) {
-    return withError?.(state.error) ?? <ErrorScreen error={state.error} />
+    return withError?.(state.error) ?? <ErrorScreen error={state.error} />;
   }
 
   if (state.loading || state.data == null) {

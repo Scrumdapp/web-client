@@ -45,7 +45,10 @@ export function GroupLayout() {
                   </div>
                   <h1> {ctx!!.group!!.name} </h1>
                 </div>
-                <GroupSidebarModal modal={modal} groupName={ctx!!.group!!.name} />
+                <GroupSidebarModal
+                  modal={modal}
+                  groupName={ctx!!.group!!.name}
+                />
               </>
             )}
           </GroupConsumer>

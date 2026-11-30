@@ -21,10 +21,10 @@ export function CheckpointRow({
   canEdit: boolean;
 }) {
   const { t } = useTranslation();
-  const group = useGroup()
+  const group = useGroup();
 
-  const editModal = useModalState()
-  const viewModal = useModalState()
+  const editModal = useModalState();
+  const viewModal = useModalState();
 
   return (
     <tr className="align-top">
@@ -66,7 +66,11 @@ export function CheckpointRow({
         )}
 
         {/* Putting inside of here to avoid the browser moving the elements around */}
-        <EditCheckpointModal state={editModal} checkpoint={checkpoint} groupId={group.id} />
+        <EditCheckpointModal
+          state={editModal}
+          checkpoint={checkpoint}
+          groupId={group.id}
+        />
         <ReadOnlyCheckpointModal state={viewModal} checkpoint={checkpoint} />
       </td>
     </tr>

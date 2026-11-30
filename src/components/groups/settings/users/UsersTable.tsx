@@ -4,7 +4,7 @@ import { useGroupUsers } from "../../../../utility/groupUsers/useGroupUsers";
 
 export function UsersTable() {
   const { t } = useTranslation();
-  const groupUsers = useGroupUsers()
+  const groupUsers = useGroupUsers();
 
   return (
     <div className="card">
@@ -21,10 +21,7 @@ export function UsersTable() {
         </thead>
         <tbody>
           {groupUsers.map((it) => (
-            <UsersTableUserRow
-              key={it.user_id}
-              groupUser={it}
-            />
+            <UsersTableUserRow key={it.user_id} groupUser={it} />
           ))}
         </tbody>
       </table>

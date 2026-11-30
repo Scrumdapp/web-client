@@ -28,7 +28,7 @@ export function TrendsPage() {
 
 export function TimelineTrendsWrapper() {
   const { t } = useTranslation();
-  const users = useGroupUsers({ ignoreGhosts: true })
+  const users = useGroupUsers({ ignoreGhosts: true });
 
   const [dates, setDates] = useState({ from: "1970-01-01", to: "1970-01-01" });
   const [displayType, setDisplayType] = useState(
