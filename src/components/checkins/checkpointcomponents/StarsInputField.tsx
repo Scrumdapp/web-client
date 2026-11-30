@@ -64,15 +64,16 @@ export function StarsInputField({
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const current = localValue ?? 0;
+    const step = e.shiftKey ? POINTS_PER_STAR : 1;
     let next: number | null = null;
     switch (e.key) {
       case "ArrowRight":
       case "ArrowUp":
-        next = current + 1;
+        next = current + step;
         break;
       case "ArrowLeft":
       case "ArrowDown":
-        next = current - 1;
+        next = current - step;
         break;
       case "PageUp":
         next = current + POINTS_PER_STAR;
