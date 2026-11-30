@@ -17,7 +17,7 @@ export default function About() {
               <h2 className="pb-3">{t("about.header")}</h2>
               <h3 className="py-3">{t("about.subheader")}</h3>
               <p className="py-3 wrap-break-word">{t("about.text")}</p>
-              <h3 className="py-3">{t("about.contributers")}</h3>
+              <h3 className="py-3">{t("about.contributors")}</h3>
               <div>
                 <Link
                   to="https://www.linkedin.com/in/luc-van-ogtrop"
@@ -196,9 +196,9 @@ export default function About() {
               />
             </div>
             <div>
-              <h3 className="py-3">{t("about.text1")}</h3>
-              <p className="py-3 wrap-break-word">{t("about.text2")}</p>
-              <h3 className="py-3">{t("about.contributers")}</h3>
+              <h3 className="py-3">{t("about.subheader")}</h3>
+              <p className="py-3 wrap-break-word">{t("about.text")}</p>
+              <h3 className="py-3">{t("about.contributors")}</h3>
               <div>
                 <Link
                   to="https://www.linkedin.com/in/luc-van-ogtrop"

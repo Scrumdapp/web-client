@@ -1,7 +1,6 @@
 export default {
   en: {
     checkpoint: {
-      create: "Create checkpoint",
       name: "Name",
       actions: "Actions",
       modalHeader: "Edit Checkpoint for {{name}}",
@@ -27,7 +26,6 @@ export default {
         error: "No names have been added to the list, add them ",
         errorLink: "here",
         type: "Checkpoint type",
-        readMore: "Read more",
         menuClose: "Close menu",
       },
       invalidDate: {
@@ -39,7 +37,6 @@ export default {
   },
   nl: {
     checkpoint: {
-      create: "Nieuwe checkpoint",
       name: "Naam",
       attendance: "Aanwezigheid",
       stars: "Sterren",
@@ -65,7 +62,6 @@ export default {
         error: "Er zijn geen namen toegevoegd aan de lijst, bewerk deze ",
         errorLink: "hier",
         type: "Checkpoint soort",
-        readMore: "Lees meer",
         menuClose: "Sluit menu",
       },
       invalidDate: {

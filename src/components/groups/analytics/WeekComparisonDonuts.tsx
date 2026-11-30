@@ -86,7 +86,7 @@ export function WeekComparisonDonuts({ weeks, previous, current }: Props) {
                     }}
                     options={options}
                     role="img"
-                    aria-label={`${t(`analytics.week.${key}`)}: ${labels.map((l, i) => `${l} ${values[i]}%`).join(", ")}`}
+                    aria-label={`${t(`calendar.${key}`)}: ${labels.map((l, i) => `${l} ${values[i]}%`).join(", ")}`}
                   />
                 )}
               </div>

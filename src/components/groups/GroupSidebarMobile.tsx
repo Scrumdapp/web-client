@@ -22,7 +22,7 @@ export function GroupSidebarMobile({
     <div className="vertical gap-1">
       <SidebarLink
         to={`/groups/${group.id}`}
-        translationKey="checkpoint.sidebar.today"
+        translationKey="action.navigation.today"
         icon={faHouse}
         className="text-blue"
         onClick={onNavigate}
@@ -30,28 +30,28 @@ export function GroupSidebarMobile({
       <hr className="text-gray" />
       <SidebarLink
         to={`/groups/${group.id}/calendar`}
-        translationKey="checkpoint.sidebar.calendar"
+        translationKey="action.navigation.calendar"
         icon={faCalendarDays}
         className="text-green"
         onClick={onNavigate}
       />
       <SidebarLink
         to={`/groups/${group.id}/trends`}
-        translationKey="checkpoint.sidebar.trends"
+        translationKey="action.navigation.trends"
         icon={faChartSimple}
         className="text-yellow"
         onClick={onNavigate}
       />
       <SidebarLink
         to={`/groups/${group.id}/my-trends`}
-        translationKey="checkpoint.sidebar.myTrends"
+        translationKey="action.navigation.myTrends"
         icon={faChartLine}
         className="text-purple"
         onClick={onNavigate}
       />
       <SidebarLink
         to={`/groups/${group.id}/settings`}
-        translationKey="checkpoint.sidebar.settings"
+        translationKey="action.navigation.settings"
         icon={faGear}
         className="text-red"
         onClick={onNavigate}
