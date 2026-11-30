@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { toScrumdappDate } from "../../../js/utils/scrumdappDate";
 import { getWeekStart } from "../../../js/utils/timeUtils";
 import { useTranslation } from "react-i18next";
-import { Select } from "../../generic/Select.tsx";
+import { Select, SelectOption } from "../../generic/Select.tsx";
 
 export function TimeRangeSelector({
   onRangeSelected = () => {},
@@ -57,7 +57,12 @@ export function TimeRangeSelector({
       onChange={selectOption}
       buttonClassName="md:min-w-32 text-sm md:text-base gap-2"
       optionClassName="text-sm md:text-base py-2"
-      options={options.map((it, i) => ({ value: i, label: it.name }))}
-    />
+    >
+      {options.map((it, i) => (
+        <SelectOption key={i} value={i}>
+          {it.name}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }

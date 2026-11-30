@@ -4,7 +4,7 @@ import {
   getAttendanceColorScrummaster,
 } from "../../../js/utils/colorUtils.ts";
 import { useTranslation } from "react-i18next";
-import { Select } from "../../generic/Select.tsx";
+import { Select, SelectOption } from "../../generic/Select.tsx";
 
 type AttendanceDropDownMenuProps = {
   value?: string | null;
@@ -58,13 +58,14 @@ export function AttendanceDropDownMenu({
           {isValueSet && currentOption ? t(currentOption.labelKey) : "---"}
         </span>
       }
-      options={attendanceOptions
+    >
+      {attendanceOptions
         .filter((opt) => opt.value !== null)
-        .map((opt) => ({
-          value: opt.value,
-          label: t(opt.labelKey),
-          className: opt.color,
-        }))}
-    />
+        .map((opt) => (
+          <SelectOption key={opt.value} value={opt.value} className={opt.color}>
+            {t(opt.labelKey)}
+          </SelectOption>
+        ))}
+    </Select>
   );
 }

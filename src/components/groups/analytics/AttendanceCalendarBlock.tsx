@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { calendarColors } from "../../../js/utils/analyticsColors.ts";
 import type { CalStatus } from "../../../js/utils/analyticsUtils.ts";
 import { Legend } from "./AnalyticsCard.tsx";
-import { Select } from "../../generic/Select.tsx";
+import { Select, SelectOption } from "../../generic/Select.tsx";
 
 const statusIcon: Record<CalStatus, IconDefinition> = {
   present: faCheck,
@@ -191,10 +191,12 @@ export function CheckpointNameSelector({
           {value}
         </span>
       }
-      options={options.map((option) => ({
-        value: option,
-        label: option,
-      }))}
-    />
+    >
+      {options.map((option) => (
+        <SelectOption key={option} value={option}>
+          {option}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }

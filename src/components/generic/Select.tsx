@@ -8,14 +8,43 @@ import {
 } from "@headlessui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
-import { ReactNode } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { cn } from "../../js/utils/tw.ts";
 
-export interface SelectOption<T> {
+const OptionClassNameContext = createContext<string | undefined>(undefined);
+
+export function SelectOption<T>({
+  value,
+  className,
+  children,
+}: {
   value: T;
-  label: string;
   className?: string;
+  children: ReactNode;
+}) {
+  const optionClassName = useContext(OptionClassNameContext);
+  return (
+    <ListboxOption
+      value={value}
+      className={cn("btn-attendance-dropdown py-1", optionClassName, className)}
+    >
+      {children}
+    </ListboxOption>
+  );
 }
+
+type OptionElement<T> = ReactElement<{
+  value: T;
+  className?: string;
+  children?: ReactNode;
+}>;
 
 interface SelectProps<T> {
   label: string;
@@ -23,7 +52,7 @@ interface SelectProps<T> {
   labelClassName?: string;
   value: T;
   onChange: (value: T) => void;
-  options: SelectOption<T>[];
+  children: ReactNode;
   buttonContent?: ReactNode;
   buttonClassName?: string;
   optionsClassName?: string;
@@ -41,7 +70,7 @@ export function Select<T>({
   labelClassName,
   value,
   onChange,
-  options,
+  children,
   buttonContent,
   buttonClassName,
   optionsClassName,
@@ -52,7 +81,10 @@ export function Select<T>({
   describedBy,
   invalid,
 }: SelectProps<T>) {
-  const selected = options.find((opt) => opt.value === value);
+  const optionElements = Children.toArray(children).filter(
+    isValidElement,
+  ) as unknown as OptionElement<T>[];
+  const selected = optionElements.find((option) => option.props.value === value);
 
   return (
     <Field disabled={disabled} className={cn("relative w-full", className)}>
@@ -61,47 +93,39 @@ export function Select<T>({
       >
         {label}
       </Label>
-      <Listbox value={value} onChange={onChange} disabled={disabled}>
-        <ListboxButton
-          className={cn(
-            "btn-attendance border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
-            buttonClassName,
-          )}
-          aria-describedby={describedBy}
-          aria-invalid={invalid || undefined}
-        >
-          {buttonContent ?? (
-            <span className={cn("text-left truncate", selected?.className)}>
-              {selected?.label}
-            </span>
-          )}
-          <FontAwesomeIcon
-            icon={faChevronDown}
-            className={cn("shrink-0", chevronClassName)}
-          />
-        </ListboxButton>
-        <ListboxOptions
-          transition
-          className={cn(
-            "absolute z-10 mt-2 border rounded-md bg-bg_h w-full py-1 focus:outline-none",
-            optionsClassName,
-          )}
-        >
-          {options.map((opt, i) => (
-            <ListboxOption
-              key={i}
-              value={opt.value}
-              className={cn(
-                "btn-attendance-dropdown py-1",
-                optionClassName,
-                opt.className,
-              )}
-            >
-              {opt.label}
-            </ListboxOption>
-          ))}
-        </ListboxOptions>
-      </Listbox>
+      <OptionClassNameContext.Provider value={optionClassName}>
+        <Listbox value={value} onChange={onChange} disabled={disabled}>
+          <ListboxButton
+            className={cn(
+              "btn-attendance border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+              buttonClassName,
+            )}
+            aria-describedby={describedBy}
+            aria-invalid={invalid || undefined}
+          >
+            {buttonContent ?? (
+              <span
+                className={cn("text-left truncate", selected?.props.className)}
+              >
+                {selected?.props.children}
+              </span>
+            )}
+            <FontAwesomeIcon
+              icon={faChevronDown}
+              className={cn("shrink-0", chevronClassName)}
+            />
+          </ListboxButton>
+          <ListboxOptions
+            transition
+            className={cn(
+              "absolute z-10 mt-2 border rounded-md bg-bg_h w-full py-1 focus:outline-none",
+              optionsClassName,
+            )}
+          >
+            {children}
+          </ListboxOptions>
+        </Listbox>
+      </OptionClassNameContext.Provider>
     </Field>
   );
 }

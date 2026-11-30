@@ -13,7 +13,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
-import { Select } from "../../generic/Select";
+import { Select, SelectOption } from "../../generic/Select";
 
 export const CalendarSelector = memo(
   ({ currentYearMonth }: { currentYearMonth: string }) => {
@@ -67,11 +67,13 @@ export const CalendarSelector = memo(
                   value={currentYearMonth}
                   onChange={goToMonth}
                   buttonContent={<span>{monthLabel(ym)}</span>}
-                  options={months.map((m) => ({
-                    value: m,
-                    label: monthLabel(parseYearMonth(m)),
-                  }))}
-                />
+                >
+                  {months.map((m) => (
+                    <SelectOption key={m} value={m}>
+                      {monthLabel(parseYearMonth(m))}
+                    </SelectOption>
+                  ))}
+                </Select>
               </div>
 
               <div className="flex-1 flex justify-end">

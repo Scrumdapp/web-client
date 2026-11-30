@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Select } from "../../../generic/Select.tsx";
+import { Select, SelectOption } from "../../../generic/Select.tsx";
 
 type Props = {
   names: string[];
@@ -22,12 +22,17 @@ export default function CheckpointNamesDropdown({
       value={value}
       onChange={onChange}
       disabled={disabled}
-      options={names.map((name) => ({ value: name, label: name }))}
       buttonContent={
         <span className={`truncate ${value ? "" : "text-fg4"}`}>
           {value || t("checkpoint.modal.type")}
         </span>
       }
-    />
+    >
+      {names.map((name) => (
+        <SelectOption key={name} value={name}>
+          {name}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }

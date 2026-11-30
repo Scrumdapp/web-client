@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Select } from "./Select.tsx";
+import { Select, SelectOption } from "./Select.tsx";
 
 type TimeDurationDropdownMenuProps = {
   value?: number | null;
@@ -44,10 +44,12 @@ export function InviteTimeDurationDropdownMenu({
       value={localValue}
       onChange={updateValue}
       buttonClassName="h-10.5!"
-      options={InviteTimeDuration.map((opt) => ({
-        value: opt.hours,
-        label: t(opt.labelKey),
-      }))}
-    />
+    >
+      {InviteTimeDuration.map((opt) => (
+        <SelectOption key={opt.hours} value={opt.hours}>
+          {t(opt.labelKey)}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }

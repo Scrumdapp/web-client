@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { GroupTimelineDisplayType } from "./GroupTimelineTrends";
 import { useTranslation } from "react-i18next";
-import { Select } from "../../../generic/Select.tsx";
+import { Select, SelectOption } from "../../../generic/Select.tsx";
 
 export function TimelineSelector({
   onRangeSelected = () => {},
@@ -48,7 +48,12 @@ export function TimelineSelector({
       onChange={selectOption}
       buttonClassName="md:min-w-32 text-sm md:text-base gap-2"
       optionClassName="text-sm md:text-base py-2"
-      options={options.map((it, i) => ({ value: i, label: it.name }))}
-    />
+    >
+      {options.map((it, i) => (
+        <SelectOption key={i} value={i}>
+          {it.name}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Select } from "./Select.tsx";
+import { Select, SelectOption } from "./Select.tsx";
 
 type CheckpointTimeDurationDropdownMenuProps = {
   value?: number | null;
@@ -44,10 +44,12 @@ export function CheckpointTimeDurationDropdownMenu({
       hideLabel={hideLabel}
       value={localValue}
       onChange={updateValue}
-      options={CheckpointTimeDuration.map((opt) => ({
-        value: opt.minutes,
-        label: t(opt.labelKey),
-      }))}
-    />
+    >
+      {CheckpointTimeDuration.map((opt) => (
+        <SelectOption key={opt.minutes} value={opt.minutes}>
+          {t(opt.labelKey)}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }
