@@ -13,9 +13,9 @@ import { ErrorScreen } from "../../components/generic/ErrorScreen.tsx";
 import { CreateGroupCheckpointSessionModal } from "../../components/modals/CreateGroupCheckpointSessionModal.tsx";
 import { ShowIf } from "../../components/utility/Conditional.tsx";
 import { parseWeekDay, parseWeekDayMobile } from "../../js/utils/timeUtils.ts";
-import {useModalState} from "../../js/hooks/useModalState.ts";
+import { useModalState } from "../../js/hooks/useModalState.ts";
 import { useTranslation } from "react-i18next";
-import {useGroup} from "../../js/context/group/useGroup.ts";
+import { useGroup } from "../../js/context/group/useGroup.ts";
 
 export function GroupCheckpointPage({
   date,
@@ -25,7 +25,7 @@ export function GroupCheckpointPage({
   currentDate: string;
 }) {
   const { t } = useTranslation();
-  const group = useGroup()
+  const group = useGroup();
   const modal = useModalState();
 
   const prev = new Date(date);

@@ -7,11 +7,11 @@ import { GroupCheckpointSession } from "../../js/models/checkpoint";
 export function CheckpointTable({
   session,
   locked,
-  checkpoints
+  checkpoints,
 }: {
   session: GroupCheckpointSession;
-  locked: boolean
-  checkpoints: SessionCheckpointRow[]
+  locked: boolean;
+  checkpoints: SessionCheckpointRow[];
 }) {
   const { t } = useTranslation();
   const user = useUser();

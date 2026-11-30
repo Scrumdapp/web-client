@@ -31,10 +31,5 @@ export function GroupCheckpointPageWrapper() {
 
   const parsedDateStr = toScrumdappDate(parsedDate);
 
-  return (
-    <GroupCheckpointPage
-      date={parsedDateStr}
-      currentDate={currentDate}
-    />
-  );
+  return <GroupCheckpointPage date={parsedDateStr} currentDate={currentDate} />;
 }

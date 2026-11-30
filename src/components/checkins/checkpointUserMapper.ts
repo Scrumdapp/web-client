@@ -14,13 +14,15 @@ export function useCreateCheckpointUserMapper(): (
 
   const cb = useCallback(
     (checkpoints: GroupCheckpoint[]) =>
-      users.map(user => {
-        const checkpoint = checkpoints.find(cp => user.user_id == cp.groupUser)
+      users.map((user) => {
+        const checkpoint = checkpoints.find(
+          (cp) => user.user_id == cp.groupUser,
+        );
         return {
           ...checkpoint,
           first_name: user.first_name,
           last_name: user.last_name,
-          groupUser: user.user_id
+          groupUser: user.user_id,
         } as SessionCheckpointRow;
       }),
     [JSON.stringify(users)],
