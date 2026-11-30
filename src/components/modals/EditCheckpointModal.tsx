@@ -55,7 +55,6 @@ export default function EditCheckpointModal({
       .catch((e) => {
         console.error(e);
       });
-    state.close();
   };
 
   const userName = `${checkpoint.first_name} ${checkpoint.last_name}`;
