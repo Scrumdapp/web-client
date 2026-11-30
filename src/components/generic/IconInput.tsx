@@ -5,14 +5,10 @@ import {
 } from "@fortawesome/react-fontawesome";
 import { cn } from "../../js/utils/tw.ts";
 
-export type IconInputProps = Omit<
-  React.DetailedHTMLProps<
-    React.InputHTMLAttributes<HTMLInputElement>,
-    HTMLInputElement
-  >,
-  "alt"
+export type IconInputProps = React.DetailedHTMLProps<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  HTMLInputElement
 > & {
-  alt?: string;
   icon: IconProp;
   iconProps?: Omit<FontAwesomeIconProps, "icon">;
 };
