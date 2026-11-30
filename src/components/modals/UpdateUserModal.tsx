@@ -81,7 +81,7 @@ export function UpdateGroupUserModal({
             <LoadScreen />
           ) : (
             <>
-              <FontAwesomeIcon icon={faCheck} /> {t("action.save")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.save")}
             </>
           )}
         </button>

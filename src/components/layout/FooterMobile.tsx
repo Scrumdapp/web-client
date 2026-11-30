@@ -15,11 +15,11 @@ export default function FooterMobile() {
   const { t } = useTranslation();
 
   const links = [
-    { to: "/about", text: t("action.navigation.about"), target: "_self" },
-    { to: "/privacy", text: t("action.navigation.privacy"), target: "_self" },
+    { to: "/about", text: t("actions.navigation.about"), target: "_self" },
+    { to: "/privacy", text: t("actions.navigation.privacy"), target: "_self" },
     {
       to: "https://scrumdapp.com/#Contact",
-      text: t("action.navigation.support"),
+      text: t("actions.navigation.support"),
       target: "_blank",
     },
   ];

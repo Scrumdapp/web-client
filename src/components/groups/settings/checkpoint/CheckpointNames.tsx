@@ -106,7 +106,7 @@ export function CheckpointNamesLayout({
             className="btn btn-secondary border"
           >
             <FontAwesomeIcon icon={faPencil} />
-            {t("action.edit")}
+            {t("actions.edit")}
           </button>
         )}
       </div>

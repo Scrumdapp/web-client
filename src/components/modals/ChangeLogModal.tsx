@@ -43,7 +43,7 @@ export default function ChangeLogModal({ modal }: { modal: ModalState }) {
           </div>
         </div>
         <button onClick={modal.close} className="btn border">
-          {t("action.close")}
+          {t("actions.close")}
         </button>
       </ModalActionRow>
     </Modal>

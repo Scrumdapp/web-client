@@ -57,7 +57,7 @@ export default function Groups() {
                 className="btn btn-red border max-h-fit"
                 onClick={modal.open}
               >
-                {t("action.newGroup")}
+                {t("actions.newGroup")}
                 <FontAwesomeIcon icon={faPlus} />
               </button>
             </ShowIf>

@@ -21,7 +21,7 @@ export default function ErrorPage() {
           navigate(-1);
         }}
       >
-        {t("action.goBack")}
+        {t("actions.goBack")}
       </a>
     </div>
   );

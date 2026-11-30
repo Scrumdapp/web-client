@@ -65,7 +65,7 @@ export default function ReadOnlyCheckpointModal({
             onClick={() => state.close()}
             type="button"
           >
-            {t("action.close")}
+            {t("actions.close")}
           </button>
         </ModalActionRow>
       </div>

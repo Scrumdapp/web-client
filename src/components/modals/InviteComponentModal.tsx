@@ -103,7 +103,7 @@ export default function InviteComponentModal({
                 className="btn btn-secondary border"
                 disabled={!password.trim()}
               >
-                <FontAwesomeIcon icon={faCheck} /> {t("action.create")}
+                <FontAwesomeIcon icon={faCheck} /> {t("actions.create")}
               </button>
             </div>
           </ModalActionRow>
@@ -121,10 +121,10 @@ export default function InviteComponentModal({
           </div>
           <ModalActionRow>
             <button onClick={handleCopy} className="btn border">
-              <FontAwesomeIcon icon={faCopy} /> {t("action.copy")}
+              <FontAwesomeIcon icon={faCopy} /> {t("actions.copy")}
             </button>
             <button onClick={handleDone} className="btn btn-secondary border">
-              <FontAwesomeIcon icon={faCheck} /> {t("action.done")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.done")}
             </button>
           </ModalActionRow>
           {copied && (

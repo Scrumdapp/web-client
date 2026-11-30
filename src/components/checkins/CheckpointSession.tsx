@@ -69,7 +69,7 @@ export function CheckpointSession({
             disabled={getCheckpointSessions.loading}
           >
             <FontAwesomeIcon icon={faArrowsRotate} className="text-blue" />{" "}
-            {t("action.refresh")}
+            {t("actions.refresh")}
           </button>
         </div>
       </div>

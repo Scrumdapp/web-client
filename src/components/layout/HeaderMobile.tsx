@@ -16,8 +16,8 @@ export default function HeaderMobile() {
   const location = useLocation();
 
   const links = [
-    { to: "/", label: t("action.navigation.home"), target: "_self" },
-    { to: "/groups", label: t("action.navigation.groups"), target: "_self" },
+    { to: "/", label: t("actions.navigation.home"), target: "_self" },
+    { to: "/groups", label: t("actions.navigation.groups"), target: "_self" },
   ];
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export default function HeaderMobile() {
             type="button"
             onClick={modal.isOpen ? modal.close : modal.open}
             className="btn aspect-square md:hidden"
-            aria-label={t("action.menuToggle")}
+            aria-label={t("actions.menuToggle")}
             aria-expanded={modal.isOpen}
           >
             <FontAwesomeIcon icon={modal.isOpen ? faXmark : faBars} />

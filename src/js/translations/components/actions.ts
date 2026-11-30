@@ -4,7 +4,7 @@
 
 export default {
   en: {
-    action: {
+    actions: {
       addCheckpointName: "Add a new checkpoint name",
       apply: "Apply",
       cancel: "Cancel",

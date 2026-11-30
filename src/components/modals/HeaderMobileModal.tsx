@@ -35,31 +35,31 @@ export default function HeaderMobileModal({ modal }: HeaderMobileModalProps) {
           <NavbarLink
             to="/"
             target="_self"
-            translationKey="action.navigation.home"
+            translationKey="actions.navigation.home"
             onClick={modal.close}
           />
           <NavbarLink
             to="/groups"
             target="_self"
-            translationKey="action.navigation.groups"
+            translationKey="actions.navigation.groups"
             onClick={modal.close}
           />
           <NavbarLink
             to="/about"
             target="_self"
-            translationKey="action.navigation.about"
+            translationKey="actions.navigation.about"
             onClick={modal.close}
           />
           <NavbarLink
             to="/privacy"
             target="_self"
-            translationKey="action.navigation.privacy"
+            translationKey="actions.navigation.privacy"
             onClick={modal.close}
           />
           <NavbarLink
             to="https://scrumdapp.com/#Contact"
             target="_blank"
-            translationKey="action.navigation.support"
+            translationKey="actions.navigation.support"
             onClick={modal.close}
           />
           <hr className="text-gray" />

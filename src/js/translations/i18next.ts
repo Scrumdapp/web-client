@@ -4,7 +4,7 @@ import LanguageDetector from "i18next-browser-languagedetector";
 
 import actions from "./components/actions";
 import changelog from "./components/changelogs";
-import error from "./components/error.ts";
+import error from "./components/errors.ts";
 import generic from "./components/generic";
 import login from "./components/login.ts";
 import timeAndCalendar from "./components/time-and-calendar.ts";

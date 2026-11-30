@@ -51,7 +51,7 @@ export default function Invites({ groupId }: InvitesProps) {
             onClick={handleOpenModal}
             className="btn btn-secondary border"
           >
-            {t("action.newInvite")}
+            {t("actions.newInvite")}
           </button>
         </div>
         <div className="w-full">
@@ -88,7 +88,7 @@ export default function Invites({ groupId }: InvitesProps) {
                             ? t("settings.invite.modal.copied")
                             : expired
                               ? t("settings.invite.expired")
-                              : t("action.copy")}
+                              : t("actions.copy")}
                         </button>
                       </td>
                     </tr>

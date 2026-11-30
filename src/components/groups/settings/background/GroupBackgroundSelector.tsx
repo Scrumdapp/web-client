@@ -27,11 +27,11 @@ export function BackgroundSelector() {
       />
       <Button
         onClick={modalState.open}
-        aria-label={t("action.changeBackground")}
+        aria-label={t("actions.changeBackground")}
         className="mr-auto btn border"
       >
         <FontAwesomeIcon icon={faImages} className="text-green" />
-        {t("action.changeBackground")}
+        {t("actions.changeBackground")}
       </Button>
 
       <GroupBackgroundSelectorModal modal={modalState} />

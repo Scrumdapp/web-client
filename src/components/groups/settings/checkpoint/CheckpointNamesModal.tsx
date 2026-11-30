@@ -80,7 +80,7 @@ export default function CheckpointNamesModal({
 
         {fields.length < MAX_CHECKPOINT_NAMES && (
           <button className="btn border mt-2 m-1" onClick={handleAdd}>
-            <FontAwesomeIcon icon={faPlus} /> {t("action.addCheckpointName")}
+            <FontAwesomeIcon icon={faPlus} /> {t("actions.addCheckpointName")}
           </button>
         )}
       </div>
@@ -92,7 +92,7 @@ export default function CheckpointNamesModal({
           disabled={updateNames.loading}
           className="btn border btn-secondary"
         >
-          <FontAwesomeIcon icon={faCheck} /> {t("action.done")}
+          <FontAwesomeIcon icon={faCheck} /> {t("actions.done")}
         </button>
       </ModalActionRow>
     </Modal>

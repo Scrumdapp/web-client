@@ -115,7 +115,7 @@ export function CreateGroupCheckpointSessionModal({
             {createCheckpointSession.loading ? (
               <LoadScreen />
             ) : (
-              t("action.create")
+              t("actions.create")
             )}
           </button>
         </ModalActionRow>

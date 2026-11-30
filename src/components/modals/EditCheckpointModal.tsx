@@ -112,7 +112,7 @@ export default function EditCheckpointModal({
             type="button"
             disabled={loading}
           >
-            {loading ? t("action.saving") : t("action.apply")}
+            {loading ? t("actions.saving") : t("actions.apply")}
           </button>
         </ModalActionRow>
       </div>

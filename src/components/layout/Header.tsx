@@ -9,8 +9,8 @@ export default function Header() {
   const user = useUser();
 
   const links = [
-    { to: "/", label: t("action.navigation.home"), target: "_self" },
-    { to: "/groups", label: t("action.navigation.groups"), target: "_self" },
+    { to: "/", label: t("actions.navigation.home"), target: "_self" },
+    { to: "/groups", label: t("actions.navigation.groups"), target: "_self" },
   ];
 
   return (

@@ -20,7 +20,7 @@ export function LogoutButton() {
       onClick={handleLogout}
     >
       <FontAwesomeIcon icon={faSignOut} className="text-red" />
-      {t("action.logout")}
+      {t("actions.logout")}
     </button>
   );
 }

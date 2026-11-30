@@ -38,7 +38,7 @@ export function GroupLayout() {
                       type="button"
                       onClick={modal.open}
                       className="btn aspect-square md:hidden"
-                      aria-label={t("action.menuToggle")}
+                      aria-label={t("actions.menuToggle")}
                     >
                       <FontAwesomeIcon icon={faBars} />
                     </button>
