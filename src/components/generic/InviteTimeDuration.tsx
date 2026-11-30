@@ -9,13 +9,20 @@ type TimeDurationDropdownMenuProps = {
   onChange?: (value: number | null) => void;
 };
 
+const hoursPerUnit: Record<string, number> = {
+  "time.hour": 1,
+  "time.day": 24,
+  "time.week": 7 * 24,
+  "time.month": 30 * 24,
+};
+
 export const InviteTimeDuration = [
-  { labelKey: "time.twelveHours", hours: 12 },
-  { labelKey: "time.oneDay", hours: 24 },
-  { labelKey: "time.twoDays", hours: 48 },
-  { labelKey: "time.threeDays", hours: 72 },
-  { labelKey: "time.oneWeek", hours: 168 },
-];
+  { labelKey: "time.hour", count: 12 },
+  { labelKey: "time.day", count: 1 },
+  { labelKey: "time.day", count: 2 },
+  { labelKey: "time.day", count: 3 },
+  { labelKey: "time.week", count: 1 },
+].map((opt) => ({ ...opt, hours: hoursPerUnit[opt.labelKey] * opt.count }));
 
 export function InviteTimeDurationDropdownMenu({
   value,
@@ -40,7 +47,9 @@ export function InviteTimeDurationDropdownMenu({
   return (
     <Menu as="div" className="relative w-full">
       <MenuButton className="btn-attendance border cursor-pointer h-10.5!">
-        <span className="text-left">{t(currentOption.labelKey)}</span>
+        <span className="text-left">
+          {t(currentOption.labelKey, { count: currentOption.count })}
+        </span>
         <FontAwesomeIcon icon={faChevronDown} className="shrink-0" />
       </MenuButton>
       <MenuItems
@@ -50,13 +59,13 @@ export function InviteTimeDurationDropdownMenu({
         <div>
           {InviteTimeDuration.map((opt) => (
             <MenuItem
-              key={t(opt.labelKey)}
+              key={opt.hours}
               as="button"
               type="button"
               onClick={() => updateValue(opt.hours)}
               className="btn-attendance-dropdown py-1"
             >
-              {t(opt.labelKey)}
+              {t(opt.labelKey, { count: opt.count })}
             </MenuItem>
           ))}
         </div>

@@ -2,40 +2,40 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
-import privacy from "./pages/privacy";
-import about from "./pages/about";
-import settings from "./pages/settings";
-import groups from "./pages/groups";
-import checkpoint from "./pages/checkpoint";
-import timeAndCalendar from "./components/time-and-calendar.ts";
-import trends from "./pages/trends";
-import analytics from "./pages/analytics";
-import error from "./components/error.ts";
-import login from "./components/login.ts";
-import changelog from "./components/changelogs";
-import titles from "./components/titles";
 import actions from "./components/actions";
+import changelog from "./components/changelogs";
+import error from "./components/error.ts";
 import generic from "./components/generic";
+import login from "./components/login.ts";
+import timeAndCalendar from "./components/time-and-calendar.ts";
+import titles from "./components/titles";
+import about from "./pages/about";
+import analytics from "./pages/analytics";
+import checkpoint from "./pages/checkpoint";
+import groups from "./pages/groups";
+import privacy from "./pages/privacy";
+import settings from "./pages/settings";
+import trends from "./pages/trends";
 
 type TranslationStrings = Record<string, unknown>;
 type PageModule = Record<string, TranslationStrings>;
 type Resources = Record<string, { translation: TranslationStrings }>;
 
 const pages: PageModule[] = [
-  privacy,
-  about,
-  settings,
-  groups,
-  checkpoint,
-  timeAndCalendar,
-  trends,
-  analytics,
-  error,
-  login,
-  changelog,
-  titles,
   actions,
+  changelog,
+  error,
   generic,
+  login,
+  timeAndCalendar,
+  titles,
+  about,
+  analytics,
+  checkpoint,
+  groups,
+  privacy,
+  settings,
+  trends,
 ];
 
 const resources = pages.reduce<Resources>((acc, page) => {

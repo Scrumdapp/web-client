@@ -26,7 +26,7 @@ export const CheckpointTimer = memo(
           t("checkpoint.closed")
         ) : (
           <>
-            {t("checkpoint.closesin")}{" "}
+            {t("checkpoint.closesIn")}{" "}
             {`${Math.floor(timer.timeLeftSec / 60)}:${Math.floor(
               timer.timeLeftSec % 60,
             )

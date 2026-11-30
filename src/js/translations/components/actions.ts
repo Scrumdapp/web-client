@@ -1,3 +1,7 @@
+// This file contains translations for the all the actions that an user can perform
+// Think about stuff like buttons etc.
+// These keys are ordered in alphabetical order
+
 export default {
   en: {
     action: {
@@ -17,6 +21,19 @@ export default {
       login: "Login",
       logout: "Logout",
       menuToggle: "Menu",
+      navigation: {
+        about: "About",
+        calendar: "Calendar",
+        groups: "Groups",
+        home: "Home",
+        myTrends: "My trends",
+        privacy: "Privacy",
+        recent: "Recent",
+        settings: "Settings",
+        support: "Support",
+        today: "Today",
+        trends: "Trends",
+      },
       newCheckpoint: "New Checkpoint",
       newGroup: "New Group",
       newInvite: "New Invite",
@@ -26,22 +43,8 @@ export default {
       saving: "Saving...",
       submit: "Submit",
       toGroup: "To Group",
-      navigation: {
-        about: "About",
-        home: "Home",
-        groups: "Groups",
-        support: "Support",
-        privacy: "Privacy",
-        today: "Today",
-        calendar: "Calendar",
-        trends: "Trends",
-        myTrends: "My trends",
-        settings: "Settings",
-        recent: "Recent",
-      },
     },
   },
-
   nl: {
     action: {
       addCheckpointName: "Voeg een nieuwe checkpoint naam toe",
@@ -60,6 +63,19 @@ export default {
       login: "Log in",
       logout: "Uitloggen",
       menuToggle: "Menu",
+      navigation: {
+        about: "Over",
+        calendar: "Kalender",
+        groups: "Groepen",
+        home: "Hoofdpagina",
+        myTrends: "Mijn trends",
+        privacy: "Privacy",
+        recent: "Recent",
+        settings: "Instellingen",
+        support: "Ondersteuning",
+        today: "Vandaag",
+        trends: "Trends",
+      },
       newCheckpoint: "Nieuw Checkpoint",
       newGroup: "Nieuwe groep",
       newInvite: "Nieuwe Uitnodiging",
@@ -69,19 +85,6 @@ export default {
       saving: "Opslaan...",
       submit: "Maak aan",
       toGroup: "Naar Groep",
-      navigation: {
-        about: "Over",
-        home: "Hoofdpagina",
-        groups: "Groepen",
-        support: "Ondersteuning",
-        privacy: "Privacy",
-        today: "Vandaag",
-        calendar: "Kalender",
-        trends: "Trends",
-        myTrends: "Mijn trends",
-        settings: "Instellingen",
-        recent: "Recent",
-      },
     },
   },
 };

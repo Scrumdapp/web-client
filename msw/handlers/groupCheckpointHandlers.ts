@@ -161,7 +161,8 @@ function generateSession(
     ownerId: oId,
     name: name != null ? name : "Checkpoint",
     startTime: time != null ? time.toISOString() : generateRandomTime(date),
-    duration: duration ?? 15,
+    // duration is given in minutes, but the API returns milliseconds
+    duration: (duration ?? 15) * 60 * 1000,
   };
 }
 
@@ -233,7 +234,7 @@ export const groupCheckpointHandlers = [
   http.post("/api/groups/:gid/sessions", async ({ params, request }) => {
     const today = new Date();
     const time = today;
-    const body = (await request.json()) as { name: string };
+    const body = (await request.json()) as { name: string; duration?: number };
 
     const sessionName = body.name as string;
 
@@ -244,6 +245,7 @@ export const groupCheckpointHandlers = [
       today,
       time,
       sessionName,
+      body.duration,
     );
 
     const genCheckpoints: GenCheckpoints = {

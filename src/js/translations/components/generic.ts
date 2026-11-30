@@ -1,13 +1,6 @@
 export default {
   en: {
     generic: {
-      yes: "Yes",
-      no: "No",
-      unknown: "Unknown",
-      noData: "No data",
-      rights: "© 2026 Scrumdapp | All rights reserved",
-      language: "Language",
-      profileAlt: "Profile photo",
       attendance: {
         present: "Present",
         onTime: "On time",
@@ -19,18 +12,17 @@ export default {
         sick: "Sick",
         none: "---",
       },
+      language: "Language",
+      yes: "Yes",
+      no: "No",
+      noData: "No data",
+      profileAlt: "Profile photo",
+      rights: "© 2026 Scrumdapp | All rights reserved",
+      unknown: "Unknown",
     },
   },
-
   nl: {
     generic: {
-      yes: "Ja",
-      no: "Nee",
-      unknown: "Onbekend",
-      noData: "Geen gegevens",
-      rights: "© 2026 Scrumdapp | Alle rechten voorbehouden",
-      language: "Taal",
-      profileAlt: "Profielfoto",
       attendance: {
         present: "Present",
         onTime: "Op Tijd",
@@ -42,6 +34,13 @@ export default {
         sick: "Ziek",
         none: "---",
       },
+      language: "Taal",
+      yes: "Ja",
+      no: "Nee",
+      noData: "Geen gegevens",
+      profileAlt: "Profielfoto",
+      rights: "© 2026 Scrumdapp | Alle rechten voorbehouden",
+      unknown: "Onbekend",
     },
   },
 };
