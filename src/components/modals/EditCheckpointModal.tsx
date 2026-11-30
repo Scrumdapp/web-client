@@ -18,53 +18,62 @@ import {
 const updateCheckpointProcessor = ScrumdappApi.updateGroupCheckpoint();
 
 type EditCheckpointModalProps = {
-  state: ModalState;
+  modal: ModalState;
   groupId: number;
-  checkpoint: SessionCheckpointRow;
-  onSaved?: () => void;
+  row: SessionCheckpointRow | null;
+  onSaved: (
+    patch: Pick<
+      GroupCheckpoint,
+      "groupUser" | "presence" | "stars" | "comment" | "impediment"
+    >,
+  ) => void;
 };
 
 export default function EditCheckpointModal({
-  state,
+  modal,
   groupId,
-  checkpoint,
+  row,
   onSaved,
 }: EditCheckpointModalProps) {
   const { t } = useTranslation();
 
   const [presence, setPresence] = useState<string | null>(
-    checkpoint.presence ?? null,
+    row?.presence ? String(row.presence) : null,
   );
-  const [stars, setStars] = useState<number | null>(checkpoint.stars ?? null);
-  const [notes, setNotes] = useState(checkpoint.comment ?? "");
-  const [obstacle, setObstacle] = useState(checkpoint.impediment ?? "");
+  const [stars, setStars] = useState<number | null>(row?.stars ?? null);
+  const [notes, setNotes] = useState(row?.comment ?? "");
+  const [obstacle, setObstacle] = useState(row?.impediment ?? "");
 
   const { runCommand, loading, error } = useApi(updateCheckpointProcessor);
 
-  const handleApply = () => {
-    if (!checkpoint) return;
-    runCommand(groupId, {
-      userId: checkpoint.groupUser,
-      sessionId: checkpoint.sessionId,
-      presence,
-      stars,
-      comment: notes,
-      impediment: obstacle,
-    })
-      .then(() => {
-        onSaved?.();
-        state.close();
-      })
-      .catch((e) => {
-        console.error(e);
+  const handleApply = async () => {
+    if (!row) return;
+    try {
+      await runCommand(groupId, {
+        userId: row.groupUser,
+        sessionId: row.sessionId,
+        presence,
+        stars,
+        comment: notes,
+        impediment: obstacle,
       });
-    state.close();
+      onSaved({
+        groupUser: row.groupUser,
+        presence,
+        stars,
+        comment: notes,
+        impediment: obstacle,
+      });
+      modal.close();
+    } catch (e) {
+      console.error(e);
+    }
   };
 
-  const userName = `${checkpoint.first_name} ${checkpoint.last_name}`;
+  const userName = row ? `${row.first_name} ${row.last_name}` : "";
 
   return (
-    <Modal state={state} backgroundClickClose={false}>
+    <Modal state={modal} backgroundClickClose={false}>
       <div className="space-y-5">
         <ModalHeadText>
           {t("checkpoint.modalheader", { name: userName })}
