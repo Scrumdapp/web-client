@@ -10,7 +10,7 @@ import ModalCancelButton from "../generic/modal/components/ModalCancelButton.tsx
 import { ModalState } from "../../js/hooks/useModalState.ts";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
 import { useApi } from "../../js/hooks/api/useApi.ts";
-import { SessionCheckpointRow } from "../../js/models/checkpoint.ts";
+import {GroupCheckpoint, SessionCheckpointRow} from "../../js/models/checkpoint.ts";
 
 const updateCheckpointProcessor = ScrumdappApi.updateGroupCheckpoint();
 
@@ -18,7 +18,7 @@ type EditCheckpointModalProps = {
   state: ModalState;
   groupId: number;
   checkpoint: SessionCheckpointRow;
-  onSaved?: () => void;
+  onSaved?: (checkpoint: GroupCheckpoint) => void;
 };
 
 export default function EditCheckpointModal({
@@ -48,8 +48,8 @@ export default function EditCheckpointModal({
       comment: notes,
       impediment: obstacle,
     })
-      .then(() => {
-        onSaved?.();
+      .then((data) => {
+        onSaved?.(data);
         state.close();
       })
       .catch((e) => {

@@ -12,9 +12,11 @@ import { useModalState } from "../../js/hooks/useModalState";
 import EditCheckpointModal from "../modals/EditCheckpointModal";
 import ReadOnlyCheckpointModal from "../modals/ReadOnlyCheckpointModal";
 import { useGroup } from "../../js/context/group/useGroup";
+import {useEditableApiData} from "../../utility/hooks/useEditableApiData.ts";
+import {GroupCheckpoint} from "../../js/models/checkpoint.ts";
 
 export function CheckpointRow({
-  checkpoint,
+  checkpoint: propsCheckpoint,
   canEdit,
 }: {
   checkpoint: SessionCheckpointRow;
@@ -22,9 +24,14 @@ export function CheckpointRow({
 }) {
   const { t } = useTranslation();
   const group = useGroup()
+  const [ checkpoint, setCheckpoint ] = useEditableApiData(propsCheckpoint)
 
   const editModal = useModalState()
   const viewModal = useModalState()
+
+  const onSaved = (cp: GroupCheckpoint) => {
+    setCheckpoint({...cp, first_name: propsCheckpoint.first_name, last_name: propsCheckpoint.last_name })
+  }
 
   return (
     <tr className="align-top">
@@ -66,7 +73,7 @@ export function CheckpointRow({
         )}
 
         {/* Putting inside of here to avoid the browser moving the elements around */}
-        <EditCheckpointModal state={editModal} checkpoint={checkpoint} groupId={group.id} />
+        <EditCheckpointModal state={editModal} checkpoint={checkpoint} groupId={group.id} onSaved={onSaved} />
         <ReadOnlyCheckpointModal state={viewModal} checkpoint={checkpoint} />
       </td>
     </tr>
