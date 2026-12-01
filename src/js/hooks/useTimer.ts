@@ -36,6 +36,6 @@ export function useTimer(
     start: startTime,
     end: new Date(startTime.getTime() + durationSec * 1000),
     timeLeftSec: timeLeft / 1000,
-    completed: timeLeft == 0
+    completed: timeLeft == 0,
   };
 }

@@ -38,14 +38,17 @@ export function GroupLayout() {
                       type="button"
                       onClick={modal.open}
                       className="btn aspect-square md:hidden"
-                      aria-label={t("header.menuToggle")}
+                      aria-label={t("actions.menuToggle")}
                     >
                       <FontAwesomeIcon icon={faBars} />
                     </button>
                   </div>
                   <h1> {ctx!!.group!!.name} </h1>
                 </div>
-                <GroupSidebarModal modal={modal} groupName={ctx!!.group!!.name} />
+                <GroupSidebarModal
+                  modal={modal}
+                  groupName={ctx!!.group!!.name}
+                />
               </>
             )}
           </GroupConsumer>

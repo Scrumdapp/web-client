@@ -1,0 +1,46 @@
+export default {
+  en: {
+    generic: {
+      attendance: {
+        present: "Present",
+        onTime: "On time",
+        online: "Online",
+        late: "Late",
+        verifiedLate: "Verified Late",
+        absent: "Absent",
+        verifiedAbsent: "Verified Absent",
+        sick: "Sick",
+        none: "---",
+      },
+      language: "Language",
+      yes: "Yes",
+      no: "No",
+      noData: "No data",
+      profileAlt: "Profile photo",
+      rights: "© {{year}} Scrumdapp | All rights reserved",
+      unknown: "Unknown",
+    },
+  },
+  nl: {
+    generic: {
+      attendance: {
+        present: "Present",
+        onTime: "Op Tijd",
+        online: "Online",
+        late: "Te Laat",
+        verifiedLate: "Te Laat met reden",
+        absent: "Absent",
+        verifiedAbsent: "Absent met reden",
+        sick: "Ziek",
+        none: "---",
+      },
+      language: "Taal",
+      yes: "Ja",
+      no: "Nee",
+      noData: "Geen gegevens",
+      profileAlt: "Profielfoto",
+      rights: "© {{year}} Scrumdapp | Alle rechten voorbehouden",
+      unknown: "Onbekend",
+    },
+  },
+};

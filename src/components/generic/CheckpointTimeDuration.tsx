@@ -9,14 +9,22 @@ type CheckpointTimeDurationDropdownMenuProps = {
   onChange?: (value: number | null) => void;
 };
 
+const minutesPerUnit: Record<string, number> = {
+  "time.minute": 1,
+  "time.hour": 60,
+  "time.day": 24 * 60,
+  "time.week": 7 * 24 * 60,
+  "time.month": 30 * 24 * 60,
+};
+
 export const CheckpointTimeDuration = [
-  { labelKey: "checkpoint.modal.duration.fiveminutes", minutes: 5 },
-  { labelKey: "checkpoint.modal.duration.tenminutes", minutes: 10 },
-  { labelKey: "checkpoint.modal.duration.fifteenminutes", minutes: 15 },
-  { labelKey: "checkpoint.modal.duration.twentyminutes", minutes: 20 },
-  { labelKey: "checkpoint.modal.duration.thirtyminutes", minutes: 30 },
-  { labelKey: "checkpoint.modal.duration.onehour", minutes: 60 },
-];
+  { labelKey: "time.minute", count: 5 },
+  { labelKey: "time.minute", count: 10 },
+  { labelKey: "time.minute", count: 15 },
+  { labelKey: "time.minute", count: 20 },
+  { labelKey: "time.minute", count: 30 },
+  { labelKey: "time.hour", count: 1 },
+].map((opt) => ({ ...opt, minutes: minutesPerUnit[opt.labelKey] * opt.count }));
 
 export function CheckpointTimeDurationDropdownMenu({
   value,
@@ -41,7 +49,9 @@ export function CheckpointTimeDurationDropdownMenu({
   return (
     <Menu as="div" className="relative w-full">
       <MenuButton className="btn-attendance border cursor-pointer h-10.5!">
-        <span className="text-left">{t(currentOption.labelKey)}</span>
+        <span className="text-left">
+          {t(currentOption.labelKey, { count: currentOption.count })}
+        </span>
         <FontAwesomeIcon icon={faChevronDown} className="shrink-0" />
       </MenuButton>
       <MenuItems
@@ -51,13 +61,13 @@ export function CheckpointTimeDurationDropdownMenu({
         <div>
           {CheckpointTimeDuration.map((opt) => (
             <MenuItem
-              key={opt.labelKey}
+              key={opt.minutes}
               as="button"
               type="button"
               onClick={() => updateValue(opt.minutes)}
               className="btn-attendance-dropdown py-1"
             >
-              {t(opt.labelKey)}
+              {t(opt.labelKey, { count: opt.count })}
             </MenuItem>
           ))}
         </div>

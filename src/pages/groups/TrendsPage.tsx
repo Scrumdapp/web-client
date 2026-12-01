@@ -28,7 +28,7 @@ export function TrendsPage() {
 
 export function TimelineTrendsWrapper() {
   const { t } = useTranslation();
-  const users = useGroupUsers({ ignoreGhosts: true })
+  const users = useGroupUsers({ ignoreGhosts: true });
 
   const [dates, setDates] = useState({ from: "1970-01-01", to: "1970-01-01" });
   const [displayType, setDisplayType] = useState(
@@ -63,7 +63,7 @@ export function TimelineTrendsWrapper() {
 
   return (
     <div className="card">
-      <title>{t("trends.title")}</title>
+      <title>{t("title.trends")}</title>
       <div className="horizontal justify-between gap-2 items-center mb-4">
         <h2>{t("trends.header")}</h2>
         <div className="flex-1" />

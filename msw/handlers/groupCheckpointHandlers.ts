@@ -163,7 +163,7 @@ function generateSession(
     ownerId: oId,
     name: name != null ? name : "Checkpoint",
     startTime: time != null ? time.toISOString() : generateRandomTime(date),
-    duration: duration ?? 15,
+    duration: (duration ?? 15) * 60 * 1000,
   };
 }
 

@@ -17,7 +17,7 @@ export default function ChangelogV1_1() {
   const { t } = useTranslation();
   return (
     <div className="my-4">
-      <h2 className="my-4">V1.1 ({t("date.sun")} 2026-09-20) </h2>
+      <h2 className="my-4">V1.1 ({t("calendar.date.sun")} 2026-09-20) </h2>
       <ChangelogList prefix="changelogs.v1_1" items={items} />
     </div>
   );
