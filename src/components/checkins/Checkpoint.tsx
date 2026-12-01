@@ -241,7 +241,7 @@ function Checkpoint({
               <th className="p-1 md:p-2 text-left w-16 md:w-44">
                 {t("checkpoint.name")}
               </th>
-              <th className="p-1 md:p-2 text-left border-l border-dotted w-16 md:w-28 truncate">
+              <th className="p-1 md:p-2 text-left border-l border-dotted border-bg4 w-16 md:w-28 truncate">
                 {t("checkpoint.attendance")}
               </th>
               <th className="p-2 items-center w-20 md:w-28 truncate">
@@ -264,28 +264,28 @@ function Checkpoint({
                 key={`${item.groupUser === item.id ? "u" : "cp"}-${item.id}`}
                 className="align-top"
               >
-                <td className="p-2 text-left name-field border-r border-t border-dotted border-current! max-h-14">
+                <td className="p-2 text-left name-field border-r border-t border-dotted border-bg4 max-h-14">
                   {item.first_name} {item.last_name}
                 </td>
-                <td className="text-left p-2 border-t border-dotted border-current">
+                <td className="text-left p-2 border-t border-dotted border-bg4">
                   <div className={getAttendanceColor(item.presence)}>
                     {t(getAttendanceLabelKey(item.presence, true))}
                   </div>
                 </td>
-                <td className="p-2 border-t border-dotted border-current">
+                <td className="p-2 border-t border-dotted border-bg4">
                   <div
                     className={`flex justify-center items-center ${getStarsColor(item.stars)}`}
                   >
                     <Stars amount={item.stars} />
                   </div>
                 </td>
-                <td className="p-2 break-words border-t border-dotted hidden lg:table-cell">
+                <td className="p-2 break-words border-t border-dotted border-bg4 hidden lg:table-cell">
                   <p className="break-words line-clamp-2">{item.comment}</p>
                 </td>
-                <td className="p-2 break-words border-t border-dotted hidden lg:table-cell">
+                <td className="p-2 break-words border-t border-dotted border-bg4 hidden lg:table-cell">
                   <p className="break-words line-clamp-2">{item.impediment}</p>
                 </td>
-                <td className="border-t border-dotted py-2">
+                <td className="border-t border-dotted border-bg4 py-2">
                   <div className="vertical md:horizontal gap-1 md:gap-2">
                     <button
                       className="btn p-1 md:p-2 border aspect-square ml-auto mr-0 mt-0"

@@ -50,7 +50,7 @@ const TribeGroupListRow = memo(
             isExpanded && "bg-bg",
           )}
         >
-          <td className="p-2 border-r border-t border-t-dotted border-bg4">
+          <td className="p-2 border-r border-t border-dotted border-bg4">
             <Link
               to={`/groups/${group.id}`}
               target="_blank"
@@ -186,7 +186,7 @@ const TribeGroupList = ({
             <th className="w-2/3 sm:w-1/3 p-1 md:p-2 text-left">
               {t("tribes.groups.list.group")}
             </th>
-            <th className="w-1/3 sm:w-2/3 p-1 md:p-2 text-left border-l border-dotted truncate">
+            <th className="w-1/3 sm:w-2/3 p-1 md:p-2 text-left border-l border-l-bg4 border-dotted truncate">
               {t("tribes.groups.list.users")}
             </th>
           </tr>
