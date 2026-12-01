@@ -12,6 +12,7 @@ import { useCreateCheckpointUserMapper } from "./checkpointUserMapper.ts";
 import { useApi } from "../../js/hooks/api/useApi.ts";
 import { CheckpointTable } from "./CheckpointTable.tsx";
 import { RequestStateHandler } from "../generic/RequestStateHandler.tsx";
+import { cn } from "../../js/utils/tw.ts";
 
 export function CheckpointSession({
   session,
@@ -23,7 +24,9 @@ export function CheckpointSession({
   const { t } = useTranslation();
 
   const [locked, setLocked] = useState(
-    () => Date.now() > new Date(session.startTime).getTime() + session.duration,
+    () =>
+      Date.now() >
+      new Date(session.startTime).getTime() + session.duration * 60_000,
   );
 
   const getCheckpointSessions = useApi(ScrumdappApi.getGroupCheckpoints(), {
@@ -75,9 +78,10 @@ export function CheckpointSession({
       </div>
       <CheckpointTimer session={session} onLocked={() => setLocked(true)} />
       <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
-          isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
+        className={cn(
+          "grid transition-[grid-template-rows] duration-300 ease-in-out",
+          isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        )}
       >
         <div className="overflow-hidden">
           <hr className="my-2 mr-0" />
