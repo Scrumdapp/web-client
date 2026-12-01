@@ -9,13 +9,27 @@ type TimeDurationDropdownMenuProps = {
   hideLabel?: boolean;
 };
 
+const hoursPerUnit: Record<string, number> = {
+  "time.hour": 1,
+  "time.day": 24,
+  "time.week": 7 * 24,
+  "time.month": 30 * 24,
+};
+
+const hoursPerUnit: Record<string, number> = {
+  "time.hour": 1,
+  "time.day": 24,
+  "time.week": 7 * 24,
+  "time.month": 30 * 24,
+};
+
 export const InviteTimeDuration = [
-  { labelKey: "invite.duration.twelvehours", hours: 12 },
-  { labelKey: "invite.duration.oneday", hours: 24 },
-  { labelKey: "invite.duration.twodays", hours: 48 },
-  { labelKey: "invite.duration.threedays", hours: 72 },
-  { labelKey: "invite.duration.oneweek", hours: 168 },
-];
+  { labelKey: "time.hour", count: 12 },
+  { labelKey: "time.day", count: 1 },
+  { labelKey: "time.day", count: 2 },
+  { labelKey: "time.day", count: 3 },
+  { labelKey: "time.week", count: 1 },
+].map((opt) => ({ ...opt, hours: hoursPerUnit[opt.labelKey] * opt.count }));
 
 export function InviteTimeDurationDropdownMenu({
   value,
@@ -38,6 +52,32 @@ export function InviteTimeDurationDropdownMenu({
   }, [value]);
 
   return (
+    <Menu as="div" className="relative w-full">
+      <MenuButton className="btn-attendance border cursor-pointer h-10.5!">
+        <span className="text-left">
+          {t(currentOption.labelKey, { count: currentOption.count })}
+        </span>
+        <FontAwesomeIcon icon={faChevronDown} className="shrink-0" />
+      </MenuButton>
+      <MenuItems
+        transition
+        className="absolute z-10 mt-2 border rounded-md bg-bg w-full py-1"
+      >
+        <div>
+          {InviteTimeDuration.map((opt) => (
+            <MenuItem
+              key={opt.hours}
+              as="button"
+              type="button"
+              onClick={() => updateValue(opt.hours)}
+              className="btn-attendance-dropdown py-1"
+            >
+              {t(opt.labelKey, { count: opt.count })}
+            </MenuItem>
+          ))}
+        </div>
+      </MenuItems>
+    </Menu>
     <Select
       label={label ?? t("a11y.checkpointModal.duration")}
       hideLabel={hideLabel}

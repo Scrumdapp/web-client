@@ -47,7 +47,7 @@ function BackgroundTile({
           aria-label={t("a11y.background.apply", { id })}
           onClick={() => handleUpdate(id)}
         >
-          {t("settings.background.modal.apply")}
+          {t("actions.apply")}
         </button>
       </div>
     </div>

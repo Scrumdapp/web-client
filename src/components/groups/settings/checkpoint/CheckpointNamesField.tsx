@@ -52,7 +52,7 @@ export default function CheckpointNamesField({
       </div>
       {showWarning && (
         <p id={`${id}-error`} className="text-red text-sm">
-          {t("invite.modal.error")}
+          {t("settings.invite.modal.error")}
         </p>
       )}
     </div>

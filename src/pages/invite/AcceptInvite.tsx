@@ -32,12 +32,12 @@ export default function AcceptInvite({ invite }: { invite: InviteResponse }) {
 
   return (
     <div className="app-container">
-      <title>{t("invite.title")}</title>
+      <title>{t("title.acceptInvite")}</title>
       <div className="card flex flex-col">
         <h1>
-          {t("invite.accept.header")} {invite.groupId}!
+          {t("settings.invite.accept.header")} {invite.groupId}!
         </h1>
-        <p>{t("invite.accept.text")}</p>
+        <p>{t("settings.invite.accept.text")}</p>
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -53,7 +53,8 @@ export default function AcceptInvite({ invite }: { invite: InviteResponse }) {
               type="password"
               autoComplete="current-password"
               className="write-section w-full!"
-              placeholder={t("invite.password")}
+              placeholder={t("settings.invite.password")}
+              alt={t("settings.invite.password")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -72,7 +73,7 @@ export default function AcceptInvite({ invite }: { invite: InviteResponse }) {
               disabled={acceptInviteRequest.loading}
             >
               <FontAwesomeIcon icon={faUserPlus} />
-              {t("invite.accept.join")}
+              {t("actions.join")}
             </button>
             {acceptInviteRequest.error != null && (
               <p id="invite-password-error" role="alert" className="text-red">

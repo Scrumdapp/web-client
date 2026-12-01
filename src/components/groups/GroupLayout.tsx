@@ -10,6 +10,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import { useModalState } from "../../js/hooks/useModalState.ts";
 import GroupSidebarModal from "../modals/GroupSidebarModal.tsx";
+import { GroupUsersProvider } from "../../utility/groupUsers/GroupUsersProvider.tsx";
 import {useTranslation} from "react-i18next";
 
 export function GroupLayout() {
@@ -39,6 +40,7 @@ export function GroupLayout() {
                     className="btn aspect-square md:hidden"
                     aria-label={t("header.menuToggle")}
                     aria-expanded={modal.isOpen}
+
                   >
                     <FontAwesomeIcon icon={faBars} />
                   </button>
@@ -50,12 +52,15 @@ export function GroupLayout() {
           )}
         </GroupConsumer>
         <div className="flex gap-4">
-          <div className="flex-1 flex flex-col md:order-2">
+                    <div className="flex-1 flex flex-col md:order-2">
             <GroupRouter />
           </div>
-          <div className="hidden md:flex flex-col gap-4 md:order-1">
+          <div className="hidden md:flex flex-col gap-4">
             <GroupSidebar />
             <GroupSidebarDates />
+          </div>
+          <div className="flex-1 flex flex-col">
+            <GroupRouter />
           </div>
         </div>
       </div>

@@ -61,13 +61,14 @@ export default function InviteComponentModal({
     <Modal state={modal}>
       {step === 1 && (
         <>
-          <ModalHeadText>{t("invite.createPassword")}</ModalHeadText>
-          <div className="flex justify-between items-end py-2">
+          <ModalHeadText>{t("settings.invite.createPassword")}</ModalHeadText>
+          <div className="flex justify-between py-2">
             <Input
-              label={t("invite.password")}
-              className="flex-5 mr-2"
+              label={t("settings.invite.password")}
+              className="mr-2 flex-5"
               inputClassName="write-section w-full! h-10.5!"
-              placeholder={t("invite.password")}
+              placeholder={t("settings.invite.password")}
+              alt={t("settings.invite.password")}
               value={password}
               maxLength={32}
               onChange={(e) => {
@@ -97,7 +98,9 @@ export default function InviteComponentModal({
           <ModalActionRow>
             <div className="py-2 flex gap-x-2">
               {showWarning && (
-                <p className="text-red text-sm">{t("invite.modal.error")}</p>
+                <p className="text-red text-sm">
+                  {t("settings.invite.modal.error")}
+                </p>
               )}
               <ModalCancelButton />
               <button
@@ -105,7 +108,7 @@ export default function InviteComponentModal({
                 className="btn btn-secondary border"
                 disabled={!password.trim()}
               >
-                <FontAwesomeIcon icon={faCheck} /> {t("invite.modal.create")}
+                <FontAwesomeIcon icon={faCheck} /> {t("actions.create")}
               </button>
             </div>
           </ModalActionRow>
@@ -113,10 +116,10 @@ export default function InviteComponentModal({
       )}
       {step === 2 && (
         <div>
-          <ModalHeadText>{t("invite.modal.header")}</ModalHeadText>
-          <p>{t("invite.modal.text")}</p>
+          <ModalHeadText>{t("settings.invite.modal.header")}</ModalHeadText>
+          <p>{t("settings.invite.modal.text")}</p>
           <div className="py-5 gap-2 flex flex-nowrap justify-between items-center">
-            <p>{t("invite.modal.link")}</p>
+            <p>{t("settings.invite.modal.link")}</p>
             <span className="write-section p-2! overflow-hidden">
               {generatedLink}
             </span>
@@ -131,10 +134,10 @@ export default function InviteComponentModal({
               </p>
             )}
             <button onClick={handleCopy} className="btn border">
-              <FontAwesomeIcon icon={faCopy} /> {t("invite.modal.copy")}
+              <FontAwesomeIcon icon={faCopy} /> {t("actions.copy")}
             </button>
             <button onClick={handleDone} className="btn btn-secondary border">
-              <FontAwesomeIcon icon={faCheck} /> {t("invite.modal.done")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.done")}
             </button>
           </ModalActionRow>
         </div>

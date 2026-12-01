@@ -45,7 +45,7 @@ export default function ChangeLogModal({ modal }: { modal: ModalState }) {
         </div>
 
         <button onClick={modal.close} className="btn border">
-          <FontAwesomeIcon icon={faRotateLeft} /> {t("changelogs.close")}
+          <FontAwesomeIcon icon={faRotateLeft} /> {t("actions.close")}
         </button>
       </ModalActionRow>
     </Modal>

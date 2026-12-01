@@ -18,7 +18,7 @@ export function GroupSidebarDates() {
       aria-label={t("a11y.nav.recentDates")}
       className="card vertical gap-1 text-center"
     >
-      <span>{t("checkpoint.sidebar.recent")}</span>
+      <span>{t("actions.navigation.recent")}</span>
       <hr className="text-gray my-2" />
       <GetDatesApiComponent input={[group.id, 5]}>
         {(dates) =>

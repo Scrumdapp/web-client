@@ -46,25 +46,27 @@ export default function Invites({ groupId }: InvitesProps) {
     <>
       <div id="invites" tabIndex={-1} className="card flex flex-col items-center gap-2">
         <div className="flex flex-row w-full justify-between items-center py-3">
-          <h3>{t("invite.header")}</h3>
+          <h3>{t("settings.invite.header")}</h3>
           <button
             onClick={handleOpenModal}
             className="btn btn-secondary border"
           >
             <FontAwesomeIcon icon={faPlus} />
-            {t("invite.create")}
+            {t("actions.newInvite")}
           </button>
         </div>
         <div className="w-full">
           {invites.length === 0 ? (
-            <p>{t("invite.noinvites")}</p>
+            <p>{t("settings.invite.noinvites")}</p>
           ) : (
             <table className="table">
               <caption className="sr-only">{t("invite.header")}</caption>
               <thead>
                 <tr>
                   <th scope="col" className="p-2 text-left">
-                    {t("invite.expire")}
+                    
+                    {t("settings.invite.expire")}
+                  
                   </th>
                   <th scope="col">
                     <span className="sr-only">{t("a11y.invite.actions")}</span>
@@ -92,10 +94,10 @@ export default function Invites({ groupId }: InvitesProps) {
                             />
                           )}
                           {copiedId === invite.id
-                            ? t("invite.modal.copied")
+                            ? t("settings.invite.modal.copied")
                             : expired
-                              ? t("invite.expired")
-                              : t("invite.modal.copy")}
+                              ? t("settings.invite.expired")
+                              : t("actions.copy")}
                         </button>
                         {copiedId === invite.id && (
                           <span role="status" className="sr-only">

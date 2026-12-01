@@ -15,7 +15,7 @@ export default function ModalCancelButton() {
   return (
     <button type="button" onClick={modal.state.close} className="btn border">
       <FontAwesomeIcon icon={faRotateLeft} className="text-gray" />
-      {t("modal.cancel")}
+      {t("actions.cancel")}
     </button>
   );
 }
