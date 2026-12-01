@@ -84,7 +84,9 @@ export function Select<T>({
   const optionElements = Children.toArray(children).filter(
     isValidElement,
   ) as unknown as OptionElement<T>[];
-  const selected = optionElements.find((option) => option.props.value === value);
+  const selected = optionElements.find(
+    (option) => option.props.value === value,
+  );
 
   return (
     <Field disabled={disabled} className={cn("relative w-full", className)}>

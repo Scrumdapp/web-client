@@ -20,58 +20,58 @@ export default function About() {
               <h3 className="py-3">{t("about.contributors")}</h3>
               <div>
                 <Link
-                    to="https://www.jeroenvdg.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  to="https://www.jeroenvdg.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Jeroen van de Geest{" "}
                 </Link>
                 <Link
-                    to="https://www.jeroenvdg.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${t("a11y.contributor.website", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
+                  to="https://www.jeroenvdg.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("a11y.contributor.website", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                 </Link>{" "}
                 <Link
-                    to="https://www.linkedin.com/in/jeroen-van-de-geest"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${t("a11y.contributor.linkedin", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
+                  to="https://www.linkedin.com/in/jeroen-van-de-geest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("a11y.contributor.linkedin", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
                 </Link>{" "}
                 <Link
-                    to="https://github.com/JeroenoBoy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                    aria-label={`${t("a11y.contributor.github", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
+                  to="https://github.com/JeroenoBoy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                  aria-label={`${t("a11y.contributor.github", { name: "Jeroen van de Geest" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faGithub} />
                 </Link>
-                <br/>
+                <br />
                 <Link
-                    to="https://daan.meijneken.nl/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  to="https://daan.meijneken.nl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Daan Meijneken
                 </Link>{" "}
                 <Link
-                    to="https://daan.meijneken.nl/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${t("a11y.contributor.website", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
+                  to="https://daan.meijneken.nl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("a11y.contributor.website", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                 </Link>{" "}
                 <Link
-                    to="https://www.linkedin.com/in/daan-meijneken"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${t("a11y.contributor.linkedin", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
+                  to="https://www.linkedin.com/in/daan-meijneken"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("a11y.contributor.linkedin", { name: "Daan Meijneken" })} ${t("a11y.opensInNewTab")}`}
                 >
                   <FontAwesomeIcon icon={faLinkedin} />
                 </Link>

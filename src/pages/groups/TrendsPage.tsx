@@ -15,12 +15,12 @@ export function TrendsPage() {
 
   return (
     <div className="vertical gap-4">
-            <a className="skip-link" href="#groupmenu">
-              {t("a11y.skipToContentGroupMenu")}
-            </a>
-            <a className="skip-link" href="#recent">
-              {t("a11y.skipToContentRecent")}
-            </a>
+      <a className="skip-link" href="#groupmenu">
+        {t("a11y.skipToContentGroupMenu")}
+      </a>
+      <a className="skip-link" href="#recent">
+        {t("a11y.skipToContentRecent")}
+      </a>
       <div className="card">
         <h2>{t("trends.trends")}</h2>
       </div>

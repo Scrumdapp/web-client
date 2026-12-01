@@ -44,7 +44,11 @@ export default function Invites({ groupId }: InvitesProps) {
 
   return (
     <>
-      <div id="invites" tabIndex={-1} className="card flex flex-col items-center gap-2">
+      <div
+        id="invites"
+        tabIndex={-1}
+        className="card flex flex-col items-center gap-2"
+      >
         <div className="flex flex-row w-full justify-between items-center py-3">
           <h3>{t("settings.invite.header")}</h3>
           <button
@@ -64,9 +68,7 @@ export default function Invites({ groupId }: InvitesProps) {
               <thead>
                 <tr>
                   <th scope="col" className="p-2 text-left">
-                    
                     {t("settings.invite.expire")}
-                  
                   </th>
                   <th scope="col">
                     <span className="sr-only">{t("a11y.invite.actions")}</span>

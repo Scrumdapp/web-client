@@ -8,7 +8,10 @@ import Modal from "../generic/modal/Modal";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton";
 import { LoadScreen } from "../generic/LoadScreen";
 import { useTranslation } from "react-i18next";
-import { FieldApiErrorMessage, hasFieldError } from "../generic/FieldApiErrorMessage";
+import {
+  FieldApiErrorMessage,
+  hasFieldError,
+} from "../generic/FieldApiErrorMessage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 

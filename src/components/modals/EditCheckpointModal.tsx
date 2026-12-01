@@ -14,7 +14,10 @@ import ModalCancelButton from "../generic/modal/components/ModalCancelButton.tsx
 import { ModalState } from "../../js/hooks/useModalState.ts";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
 import { useApi } from "../../js/hooks/api/useApi.ts";
-import {GroupCheckpoint, SessionCheckpointRow} from "../../js/models/checkpoint.ts";
+import {
+  GroupCheckpoint,
+  SessionCheckpointRow,
+} from "../../js/models/checkpoint.ts";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faSpinner } from "@fortawesome/free-solid-svg-icons";
 
