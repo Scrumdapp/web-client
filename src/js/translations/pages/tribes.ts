@@ -37,6 +37,12 @@ export default {
           manage: "Manage",
           add: "Add members",
         },
+        users: {
+          modal: {
+            header: "Add members to {{groupName}}",
+            description: "",
+          },
+        },
         delete: "Remove group from tribe",
         modal: {
           remove: {
@@ -94,6 +100,12 @@ export default {
           userCount: "{{count}} leden",
           manage: "Beheren",
           add: "Leden toevoegen",
+        },
+        users: {
+          modal: {
+            header: "Leden toevoegen aan {{groupName}}",
+            description: "",
+          },
         },
         delete: "Verwijder groep uit tribe",
         modal: {

@@ -16,9 +16,13 @@ export default {
       password: "Password",
       header: "All Invites",
       create: "New Invite",
+      new: "New invite",
       noinvites: "No active invites.",
+      showLess: "Show less",
+      showMore: "Show more",
       expire: "Expires at",
       expired: "Expired",
+      open: "Open invites",
       modal: {
         error: "Only letters, numbers and spaces and - are allowed.",
         create: "Create",
@@ -56,9 +60,13 @@ export default {
       password: "Wachtwoord",
       header: "Alle uitnodigingen",
       create: "Maak uitnodiging",
+      new: "Nieuwe uitnodiging",
       noinvites: "Geen actieve uitnodigingen",
+      showLess: "Minder tonen",
+      showMore: "Meer tonen",
       expire: "Verloopt op",
       expired: "Verlopen",
+      open: "Openstaande uitnodigingen",
       modal: {
         error:
           "Alleen letters, nummer, spaties en de leestekens zijn toegestaan.",

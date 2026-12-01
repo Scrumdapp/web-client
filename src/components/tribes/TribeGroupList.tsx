@@ -19,8 +19,9 @@ import { Collapse } from "../generic/Collapse";
 import { cn } from "../../js/utils/tw";
 import IconButton from "../generic/buttons/IconButton";
 import ActionButton from "../generic/buttons/ActionButton";
-import { RemoveTribeGroupModal } from "../modals/RemoveTribeGroupModal";
+import { RemoveTribeGroupModal } from "../modals/tribes/RemoveTribeGroupModal";
 import { useModalState } from "../../js/hooks/useModalState";
+import AddUsersToTribeModal from "../modals/tribes/AddUsersToTribeModal";
 
 const TribeGroupListRow = memo(
   ({
@@ -29,14 +30,14 @@ const TribeGroupListRow = memo(
     openRemoveModal,
     deleteUser,
     moveUser,
-    addUsers,
+    openAddUsersModal,
   }: {
     group: Group;
     groupUsers: TribeUser[];
     openRemoveModal: (group: Group) => void;
     deleteUser: () => void;
     moveUser: () => void;
-    addUsers: () => void;
+    openAddUsersModal: (group: Group) => void;
   }) => {
     const { t } = useTranslation();
     const [isExpanded, setIsExpanded] = useState(false);
@@ -88,7 +89,7 @@ const TribeGroupListRow = memo(
                   <ActionButton
                     labelTranslationKey="tribes.groups.list.add"
                     icon={faPlus}
-                    onClick={addUsers}
+                    onClick={() => openAddUsersModal(group)}
                   />
                 </div>
                 <ul>
@@ -142,8 +143,9 @@ const TribeGroupList = ({
   tribeId: number;
   groups: Group[];
 }) => {
-  const [groupToRemove, setGroupToRemove] = useState<Group | null>(null);
-  const removeGroupModal = useModalState();
+  const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
+  const removeGroupModalState = useModalState();
+  const addUsersModalState = useModalState();
   const { t } = useTranslation();
 
   const getTribeUsersByGroup = useApi(ScrumdappApi.getTribeUsers(), {
@@ -158,16 +160,20 @@ const TribeGroupList = ({
     return true;
   };
 
-  const addUsers = () => {
-    return true;
-  };
+  const openAddUsersModal = useCallback(
+    (group: Group) => {
+      setSelectedGroup(group);
+      addUsersModalState.open();
+    },
+    [addUsersModalState.open],
+  );
 
   const openRemoveModal = useCallback(
     (group: Group) => {
-      setGroupToRemove(group);
-      removeGroupModal.open();
+      setSelectedGroup(group);
+      removeGroupModalState.open();
     },
-    [removeGroupModal.open],
+    [removeGroupModalState.open],
   );
 
   const tribeUsersByGroup = getTribeUsersByGroup.data ?? [];
@@ -204,18 +210,24 @@ const TribeGroupList = ({
                 openRemoveModal={openRemoveModal}
                 moveUser={moveUser}
                 deleteUser={deleteUser}
-                addUsers={addUsers}
+                openAddUsersModal={openAddUsersModal}
               />
             ) : null;
           })}
         </tbody>
       </table>
-      {groupToRemove && removeGroupModal.isOpen && (
+      {selectedGroup && removeGroupModalState.isOpen && (
         <RemoveTribeGroupModal
-          state={removeGroupModal}
+          state={removeGroupModalState}
           tribeId={tribeId}
-          groupId={groupToRemove.id}
-          groupName={groupToRemove.name}
+          groupId={selectedGroup.id}
+          groupName={selectedGroup.name}
+        />
+      )}
+      {selectedGroup && addUsersModalState.isOpen && (
+        <AddUsersToTribeModal
+          state={addUsersModalState}
+          group={selectedGroup}
         />
       )}
     </>

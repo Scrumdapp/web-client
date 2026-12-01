@@ -16,19 +16,25 @@ const ActionButton = ({
   icon,
   disabled = false,
   loading = false,
+  type = "button",
+  formId,
   className,
 }: {
   labelTranslationKey: string;
-  onClick: () => void;
+  onClick?: () => void;
   icon?: IconProp;
   loading?: boolean;
   disabled?: boolean;
   className?: string;
+  formId?: string;
+  type?: "submit" | "button";
 }) => {
   const { t } = useTranslation();
   return (
     <button
       className={cn("btn btn-secondary border", className)}
+      type={type}
+      form={formId}
       disabled={disabled}
       onClick={onClick}
     >

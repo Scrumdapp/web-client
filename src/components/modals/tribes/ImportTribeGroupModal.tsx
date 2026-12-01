@@ -1,18 +1,19 @@
 import { useTranslation } from "react-i18next";
-import Modal from "../generic/modal/Modal.tsx";
-import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
-import ModalActionRow from "../generic/modal/components/ModalActionRow.tsx";
-import ModalCancelButton from "../generic/modal/components/ModalCancelButton.tsx";
-import { ModalState } from "../../js/hooks/useModalState.ts";
-import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
-import { useApi } from "../../js/hooks/api/useApi.ts";
-import { Tribe } from "../../js/models/tribe.ts";
-import { useApiComponent } from "../../js/hooks/api/useApiComponent.tsx";
-import { DefaultCheckbox } from "../DefaultCheckbox.tsx";
-import { useState } from "react";
-import { ApiErrorMessage } from "../generic/FieldApiErrorMessage.tsx";
-import ActionButton from "../generic/buttons/ActionButton.tsx";
+import Modal from "../../generic/modal/Modal.tsx";
+import ModalHeadText from "../../generic/modal/components/ModalHeadText.tsx";
+import ModalActionRow from "../../generic/modal/components/ModalActionRow.tsx";
+import ModalCancelButton from "../../generic/modal/components/ModalCancelButton.tsx";
+import { ModalState } from "../../../js/hooks/useModalState.ts";
+import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi.ts";
+import { useApi } from "../../../js/hooks/api/useApi.ts";
+import { Tribe } from "../../../js/models/tribe.ts";
+import { useApiComponent } from "../../../js/hooks/api/useApiComponent.tsx";
+import { DefaultCheckbox } from "../../DefaultCheckbox.tsx";
+import { useEffect, useState } from "react";
+import { ApiErrorMessage } from "../../generic/FieldApiErrorMessage.tsx";
+import ActionButton from "../../generic/buttons/ActionButton.tsx";
 import { faFileImport } from "@fortawesome/free-solid-svg-icons";
+import { cn } from "../../../js/utils/tw.ts";
 
 export default function ImportTribeGroupModal({
   state,
@@ -36,11 +37,15 @@ export default function ImportTribeGroupModal({
   };
 
   const handleApply = () => {
-    addGroups.runCommand(selectedIds, tribe.id).then(() => {
-      setSelectedIds([]);
-      state.accept();
-    });
+    addGroups
+      .runCommand(selectedIds, tribe.id)
+      .then(() => state.accept())
+      .catch(() => {});
   };
+
+  useEffect(() => {
+    if (!state.isOpen) setSelectedIds([]);
+  }, [state.isOpen]);
 
   return (
     <Modal state={state}>
@@ -63,15 +68,16 @@ export default function ImportTribeGroupModal({
             return (
               <>
                 <p>{t("tribes.groups.modal.import.description")}</p>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col">
                   {available.map((group, idx) => (
                     <li
                       key={group.id}
-                      className={
+                      className={cn(
+                        "h-12 p-1 transition-colors hover:bg-bg2",
                         idx + 1 !== available.length
                           ? "border-b border-b-bg2"
-                          : ""
-                      }
+                          : "",
+                      )}
                     >
                       <DefaultCheckbox
                         name={`group_${group.id}`}
@@ -81,6 +87,7 @@ export default function ImportTribeGroupModal({
                         })}
                         checked={selectedIds.includes(group.id)}
                         onChange={(e) => toggle(group.id, e.target.checked)}
+                        className="h-full"
                       />
                     </li>
                   ))}

@@ -1,15 +1,15 @@
-import { ModalState } from "../../js/hooks/useModalState";
-import Modal from "../generic/modal/Modal";
-import ModalHeadText from "../generic/modal/components/ModalHeadText";
-import ModalActionRow from "../generic/modal/components/ModalActionRow";
+import { ModalState } from "../../../js/hooks/useModalState";
+import Modal from "../../generic/modal/Modal";
+import ModalHeadText from "../../generic/modal/components/ModalHeadText";
+import ModalActionRow from "../../generic/modal/components/ModalActionRow";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
-import ModalCancelButton from "../generic/modal/components/ModalCancelButton";
+import ModalCancelButton from "../../generic/modal/components/ModalCancelButton";
 import { useTranslation } from "react-i18next";
-import { useApi } from "../../js/hooks/api/useApi";
-import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
-import { ApiErrorMessage } from "../generic/FieldApiErrorMessage";
-import { useRefreshTribe } from "../../js/context/tribe/useTribe";
+import { useApi } from "../../../js/hooks/api/useApi";
+import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi";
+import { ApiErrorMessage } from "../../generic/FieldApiErrorMessage";
+import { useRefreshTribe } from "../../../js/context/tribe/useTribe";
 
 export function RemoveTribeGroupModal({
   state,

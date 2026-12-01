@@ -54,7 +54,7 @@ export function TribeCheckpointPage({
         <ShowIf condition={currentDate === date}>
           <div className="flex items-center gap-3">
             <button
-              className="btn border disabled:cursor-not-allowed"
+              className="btn bg-bg_h hover:bg-bg2 border disabled:cursor-not-allowed"
               onClick={() =>
                 getTribeCheckpoints
                   .runCommand(tribe.id, date)

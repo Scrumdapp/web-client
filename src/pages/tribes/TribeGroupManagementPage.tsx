@@ -7,7 +7,7 @@ import { CreateGroupModal } from "../../components/modals/CreateGroupModal";
 import TribeGroupList from "../../components/tribes/TribeGroupList";
 import ActionButton from "../../components/generic/buttons/ActionButton";
 import { useEffect } from "react";
-import ImportTribeGroupModal from "../../components/modals/ImportTribeGroupModal";
+import ImportTribeGroupModal from "../../components/modals/tribes/ImportTribeGroupModal";
 
 /*
 
