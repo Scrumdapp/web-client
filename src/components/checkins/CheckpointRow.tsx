@@ -12,9 +12,11 @@ import { useModalState } from "../../js/hooks/useModalState";
 import EditCheckpointModal from "../modals/EditCheckpointModal";
 import ReadOnlyCheckpointModal from "../modals/ReadOnlyCheckpointModal";
 import { useGroup } from "../../js/context/group/useGroup";
+import { useEditableApiData } from "../../utility/hooks/useEditableApiData.ts";
+import { GroupCheckpoint } from "../../js/models/checkpoint.ts";
 
 export function CheckpointRow({
-  checkpoint,
+  checkpoint: propsCheckpoint,
   canEdit,
 }: {
   checkpoint: SessionCheckpointRow;
@@ -22,9 +24,18 @@ export function CheckpointRow({
 }) {
   const { t } = useTranslation();
   const group = useGroup();
+  const [checkpoint, setCheckpoint] = useEditableApiData(propsCheckpoint);
 
   const editModal = useModalState();
   const viewModal = useModalState();
+
+  const onSaved = (cp: GroupCheckpoint) => {
+    setCheckpoint({
+      ...cp,
+      first_name: propsCheckpoint.first_name,
+      last_name: propsCheckpoint.last_name,
+    });
+  };
 
   return (
     <tr className="align-top">
@@ -49,27 +60,30 @@ export function CheckpointRow({
       <td className="p-2 break-words border-t border-dotted hidden lg:table-cell">
         <p className="break-words line-clamp-2">{checkpoint.impediment}</p>
       </td>
-      <td className="border-t border-dotted py-2 horizontal gap-1 md:gap-2">
-        <button
-          className="btn p-1 md:p-2 border aspect-square ml-auto mr-0 mt-0"
-          onClick={() => viewModal.open()}
-        >
-          <FontAwesomeIcon icon={faEye} className="icon text-blue" />
-        </button>
-        {canEdit && (
+      <td className="py-2 border-t border-dotted">
+        <div className="horizontal">
           <button
-            className="btn p-1 md:p-2 border aspect-square ml-auto mr-0 mt-0"
-            onClick={() => editModal.open()}
+            className="btn p-1 md:p-2 border aspect-square ml-auto mr-1 mt-0"
+            onClick={() => viewModal.open()}
           >
-            <FontAwesomeIcon icon={faPencil} className="icon text-blue" />
+            <FontAwesomeIcon icon={faEye} className="icon text-blue" />
           </button>
-        )}
+          {canEdit && (
+            <button
+              className="btn p-1 md:p-2 border aspect-square mr-1 mt-0"
+              onClick={() => editModal.open()}
+            >
+              <FontAwesomeIcon icon={faPencil} className="icon text-blue" />
+            </button>
+          )}
+        </div>
 
         {/* Putting inside of here to avoid the browser moving the elements around */}
         <EditCheckpointModal
           state={editModal}
           checkpoint={checkpoint}
           groupId={group.id}
+          onSaved={onSaved}
         />
         <ReadOnlyCheckpointModal state={viewModal} checkpoint={checkpoint} />
       </td>
