@@ -7,6 +7,7 @@ import {
   getAttendanceBackgroundColor,
   getAttendanceColorScrummaster,
   getAttendanceLabelKeyTrends,
+  isVerifiedAttendance,
 } from "../../../../js/utils/colorUtils";
 import {
   parseScrumdappDate,
@@ -18,6 +19,7 @@ import {
   parseWeekDay,
 } from "../../../../js/utils/timeUtils";
 import { useTranslation } from "react-i18next";
+import { cn } from "../../../../js/utils/tw.ts";
 
 export function RenderTimelineGraph({
   users,
@@ -78,7 +80,12 @@ function RenderTimelineTrend({ trend: trends }: { trend: PresenceTrendItem }) {
                 `${presence.name}: ${t(getAttendanceLabelKeyTrends(presence.presence))}`,
             )
             .join(", ")}`}
-          className={`timeline-item flex-1 dropdown ${getAttendanceBackgroundColor(trend.presences[0].presence)} hover:outline`}
+          className={cn(
+            "timeline-item flex-1 dropdown hover:outline",
+            getAttendanceBackgroundColor(trend.presences[0].presence),
+            isVerifiedAttendance(trend.presences[0].presence) &&
+              "timeline-verified",
+          )}
           key={i}
         >
           <div aria-hidden="true" className="dropdown-content">

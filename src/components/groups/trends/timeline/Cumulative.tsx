@@ -3,9 +3,13 @@ import {
   GroupPresenceTrends,
   PresenceTrendItem,
 } from "../../../../js/models/trends";
-import { getAttendanceLabelKeyTrends } from "../../../../js/utils/colorUtils";
+import {
+  getAttendanceLabelKeyTrends,
+  isVerifiedAttendance,
+} from "../../../../js/utils/colorUtils";
 import { HideIf } from "../../../utility/Conditional";
 import { HideIfNotFullyVisible } from "../../../utility/Text";
+import { cn } from "../../../../js/utils/tw.ts";
 import { useTranslation } from "react-i18next";
 
 export function RenderCumulativeGraph({
@@ -170,7 +174,11 @@ function RenderCumulativeTrend({
           <div
             role="img"
             aria-label={accessibleCounts}
-            className={`timeline-item dropdown relative ${item.color} hover:outline`}
+            className={cn(
+              "timeline-item dropdown relative hover:outline",
+              item.color,
+              isVerifiedAttendance(item.id) && "timeline-verified",
+            )}
             key={i}
             style={{
               width: `calc(${(selfTotal / total) * 100}% - 4px)`,
@@ -198,7 +206,7 @@ function RenderCumulativeTrend({
             </div>
             <HideIf condition={selfTotal == 0}>
               <span aria-hidden="true">
-                <HideIfNotFullyVisible className="absolute text-bg_h">
+                <HideIfNotFullyVisible className="absolute text-bg_h bg-inherit">
                   {selfTotal}x
                 </HideIfNotFullyVisible>
               </span>

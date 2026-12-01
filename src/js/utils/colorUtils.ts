@@ -49,6 +49,14 @@ export const attendanceOptions = [
   },
 ];
 
+const verifiedAttendance = new Set<string | null>(["VERIFIED_LATE", "VERIFIED_ABSENT"]);
+
+export function isVerifiedAttendance(
+  value: string | null | undefined,
+): boolean {
+  return verifiedAttendance.has(value ?? null);
+}
+
 export function getAttendanceLabelKey(
   value: string | null | undefined,
 ): string {
