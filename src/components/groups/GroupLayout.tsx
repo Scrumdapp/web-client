@@ -25,6 +25,7 @@ export function GroupLayout() {
 
   return (
     <GroupProvider groupId={groupId}>
+      <GroupUsersProvider>
       <div className="app-container p-2! pt-0! md:p-4 vertical gap-4">
         <GroupConsumer>
           {(ctx) => (
@@ -52,9 +53,6 @@ export function GroupLayout() {
           )}
         </GroupConsumer>
         <div className="flex gap-4">
-                    <div className="flex-1 flex flex-col md:order-2">
-            <GroupRouter />
-          </div>
           <div className="hidden md:flex flex-col gap-4">
             <GroupSidebar />
             <GroupSidebarDates />
@@ -64,6 +62,7 @@ export function GroupLayout() {
           </div>
         </div>
       </div>
+        </GroupUsersProvider>
     </GroupProvider>
   );
 }

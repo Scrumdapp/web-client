@@ -73,7 +73,7 @@ export default function EditCheckpointModal({
     <Modal state={state} backgroundClickClose={false}>
       <div className="space-y-5">
         <ModalHeadText>
-          {t("checkpoint.modalheader", { name: userName })}
+          {t("checkpoint.modalHeader", { name: userName })}
         </ModalHeadText>
         <div className="flex flex-col space-y-2 w-full">
           <AttendanceDropDownMenu

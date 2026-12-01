@@ -58,7 +58,7 @@ export default function InviteComponentModal({
   }
 
   return (
-    <Modal state={modal}>
+    <Modal state={modal} backgroundClickClose={false}>
       {step === 1 && (
         <>
           <ModalHeadText>{t("settings.invite.createPassword")}</ModalHeadText>
@@ -81,7 +81,7 @@ export default function InviteComponentModal({
             />
             <div className="flex flex-3">
               <InviteTimeDurationDropdownMenu
-                label={t("invite.duration.duration")}
+                label={t("a11y.invite.duration")}
                 onChange={(v) => setExpireHours(v ?? 12)}
               />
             </div>

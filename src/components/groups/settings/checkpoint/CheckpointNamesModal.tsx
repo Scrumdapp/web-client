@@ -65,7 +65,7 @@ export default function CheckpointNamesModal({
   }
 
   return (
-    <Modal state={modal}>
+    <Modal state={modal} backgroundClickClose={false}>
       <ModalHeadText>{t("settings.checkpointNames.editHeader")}</ModalHeadText>
       <div className="flex vertical my-3">
         {fields.map((field, index) => (

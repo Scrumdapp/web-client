@@ -30,7 +30,7 @@ export default function ReadOnlyCheckpointModal({
     <Modal state={state}>
       <div className="space-y-5">
         <ModalHeadText>
-          {t("checkpoint.modalheaderreadonly", { name: userName })}
+          {t("checkpoint.modalHeaderReadOnly", { name: userName })}
         </ModalHeadText>
         <div className="flex flex-col space-y-2 w-full">
           <div className="grid grid-cols-2 gap-x-8 space-y-2 w-full">

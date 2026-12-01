@@ -71,6 +71,7 @@ export default {
         periodicTable: "Attendance by group member and date",
       },
       invite: {
+        duration: "Duration",
         actions: "Actions",
         copied: "Invite link copied to clipboard",
       },
@@ -158,6 +159,7 @@ export default {
         periodicTable: "Aanwezigheid per groepslid en datum",
       },
       invite: {
+        duration: "Duur",
         actions: "Acties",
         copied: "Uitnodigingslink gekopieerd naar klembord",
       },
