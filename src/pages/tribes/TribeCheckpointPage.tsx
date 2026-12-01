@@ -1,23 +1,16 @@
-import { Link } from "react-router-dom";
-import {
-  parseScrumdappDate,
-  toScrumdappDate,
-} from "../../js/utils/scrumdappDate.ts";
-import {
-  faArrowsRotate,
-  faChevronDown,
-} from "@fortawesome/free-solid-svg-icons";
+import { toScrumdappDate } from "../../js/utils/scrumdappDate.ts";
+import { faArrowsRotate } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
 import { LoadScreen } from "../../components/generic/LoadScreen.tsx";
 import { useApi } from "../../js/hooks/api/useApi.ts";
 import { ErrorScreen } from "../../components/generic/ErrorScreen.tsx";
-import { parseWeekDay, parseWeekDayMobile } from "../../js/utils/timeUtils.ts";
 import { Tribe } from "../../js/models/tribe.ts";
 import { useTranslation } from "react-i18next";
 import TribeCheckpoint from "../../components/tribes/TribeCheckpoint.tsx";
 import { AttendanceLegend } from "../../components/generic/AttendanceComponents.tsx";
 import { ShowIf } from "../../components/utility/Conditional.tsx";
+import DaySwitcher from "../../components/checkins/checkpointcomponents/DaySwitcher.tsx";
 
 export function TribeCheckpointPage({
   tribe,
@@ -51,32 +44,13 @@ export function TribeCheckpointPage({
   return (
     <div className="space-y-3">
       <title>{tribe.name ? `${tribe.name} | Scrumdapp` : "Scrumdapp"}</title>
-      <div className="flex justify-between card w-full md:h-20 bg-bg_h border rounded-lg p-1 md:p-2 items-center">
-        <div className="horizontal items-center">
-          <Link to={`/tribes/${tribe.id}?date=${prevDate}`} className="btn">
-            <FontAwesomeIcon icon={faChevronDown} className="rotate-90" />
-          </Link>
-          <h2 className="text-xl md:text-2xl w-fit md:w-3xs flex justify-center px-0 md:px-2">
-            <span className="md:hidden">
-              {t(parseWeekDayMobile(parseScrumdappDate(date).getUTCDay()))}
-            </span>
-            <span className="hidden md:inline">
-              {t(parseWeekDay(parseScrumdappDate(date).getUTCDay()))}
-            </span>
-            &nbsp;{date}
-          </h2>
-          <Link
-            to={`/tribes/${tribe.id}?date=${nextDate}`}
-            className={`btn ${date === currentDate ? "opacity-50 pointer-events-none" : ""}`}
-            aria-disabled={date === currentDate}
-            tabIndex={date === currentDate ? -1 : undefined}
-            onClick={(e) => {
-              if (date === currentDate) e.preventDefault();
-            }}
-          >
-            <FontAwesomeIcon icon={faChevronDown} className="rotate-270" />
-          </Link>
-        </div>
+      <div className="flex justify-between w-full min-h-11 items-center">
+        <DaySwitcher
+          date={date}
+          currentDate={currentDate}
+          previousUrl={`/tribes/${tribe.id}?date=${prevDate}`}
+          nextUrl={`/tribes/${tribe.id}?date=${nextDate}`}
+        />
         <ShowIf condition={currentDate === date}>
           <div className="flex items-center gap-3">
             <button

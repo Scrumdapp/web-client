@@ -12,6 +12,7 @@ import {
 } from "../../components/groups/trends/timeline/GroupTimelineTrends.tsx";
 import { TimelineSelector } from "../../components/groups/trends/timeline/TimelineSelector.tsx";
 import { useTranslation } from "react-i18next";
+import { AttendanceLegend } from "../../components/generic/AttendanceComponents.tsx";
 
 export function TrendsPage() {
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ export function TrendsPage() {
         const users = allUsers.filter((it) => !it.is_ghost);
         return (
           <div className="vertical gap-4">
-            <div className="card">
+            <div>
               <h2>{t("trends.trends")}</h2>
             </div>
             <div className="card md:hidden">
@@ -73,15 +74,18 @@ export function TimelineTrendsWrapper({ users }: { users: GroupUser[] }) {
   }
 
   return (
-    <div className="card">
-      <title>{t("trends.title")}</title>
-      <div className="horizontal justify-between gap-2 items-center mb-4">
-        <h2>{t("trends.header")}</h2>
-        <div className="flex-1" />
-        <TimelineSelector onRangeSelected={displaySelected} />
-        <TimeRangeSelector onRangeSelected={rangeSelected} />
+    <>
+      <div className="card">
+        <title>{t("trends.title")}</title>
+        <div className="horizontal justify-between gap-2 items-center mb-4">
+          <h2>{t("trends.header")}</h2>
+          <div className="flex-1" />
+          <TimelineSelector onRangeSelected={displaySelected} />
+          <TimeRangeSelector onRangeSelected={rangeSelected} />
+        </div>
+        {component}
       </div>
-      {component}
-    </div>
+      <AttendanceLegend />
+    </>
   );
 }
