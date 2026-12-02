@@ -4,7 +4,7 @@ export default {
       title: "Accept invite | Scrumdapp",
       accept: {
         header: "You have been invited to join",
-        text: "Enter your given password underneath.",
+        text: "Enter your given password underneath",
         join: "Join",
       },
       inGroup: {
@@ -17,17 +17,17 @@ export default {
       header: "All Invites",
       create: "New Invite",
       new: "New invite",
-      noinvites: "No active invites.",
+      noinvites: "No active invites",
       showLess: "Show less",
       showMore: "Show more",
       expire: "Expires at",
       expired: "Expired",
       open: "Open invites",
       modal: {
-        error: "Only letters, numbers and spaces and - are allowed.",
+        error: "Only letters, numbers and spaces and - are allowed",
         create: "Create",
-        header: "Invite others to group.",
-        text: "Copy and share this generated link with your team.",
+        header: "Invite others to group",
+        text: "Copy and share this generated link with your team",
         expires: "Invite is valid until {{date}}",
         link: "Link:",
         copy: "Copy link",
@@ -49,7 +49,7 @@ export default {
       title: "Accepteer Uitnodiging | Scrumdapp",
       accept: {
         header: "Jij bent uitgenodigd voor",
-        text: "Voer het gegeven wachtwoord in.",
+        text: "Voer het gegeven wachtwoord in",
         join: "Neem deel",
       },
       inGroup: {
@@ -70,10 +70,10 @@ export default {
       open: "Openstaande uitnodigingen",
       modal: {
         error:
-          "Alleen letters, nummer, spaties en de leestekens zijn toegestaan.",
+          "Alleen letters, nummer, spaties en de leestekens zijn toegestaan",
         create: "Maak aan",
-        header: "Nodig anderen uit om deel te nemen aan de groep.",
-        text: "Kopieer en deel deze link met je team.",
+        header: "Nodig anderen uit om deel te nemen aan de groep",
+        text: "Kopieer en deel deze link met je team",
         expires: "Deze uitnodiging is geldig tot {{date}}",
         link: "Link:",
         copy: "Kopieer",

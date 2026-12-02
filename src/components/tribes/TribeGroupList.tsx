@@ -55,6 +55,7 @@ const TribeGroupListRow = memo(
           <td className="p-2 border-r border-t border-dotted border-bg4">
             <Link
               to={`/groups/${group.id}`}
+              onClick={(e) => e.stopPropagation()}
               target="_blank"
               className="w-fit flex gap-2 items-center border-b border-b-transparent border-dotted hover:border-b-fg2 transition-colors duration-100"
             >
@@ -86,7 +87,7 @@ const TribeGroupListRow = memo(
             <Collapse open={isExpanded}>
               <div className="bg-bg pt-2 p-4 mb-4 rounded-b-md">
                 <div className="flex items-center justify-between py-2">
-                  <h4>Leden</h4>
+                  <h4>{t("tribes.groups.list.users")}</h4>
                   <ActionButton
                     labelTranslationKey="tribes.groups.list.add"
                     icon={faPlus}
@@ -123,12 +124,12 @@ const TribeGroupListRow = memo(
                   ))}
                 </ul>
                 <div className="w-full flex items-center justify-center">
-                  <button
+                  <IconButton
+                    icon={faTrashCan}
+                    labelTranslationKey="tribes.groups.delete"
                     onClick={() => openRemoveGroupModal(group)}
-                    className="btn text-red text-sm"
-                  >
-                    {t("tribes.groups.delete")}
-                  </button>
+                    className="text-red"
+                  />
                 </div>
               </div>
             </Collapse>

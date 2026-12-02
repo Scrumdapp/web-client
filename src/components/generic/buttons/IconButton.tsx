@@ -34,10 +34,10 @@ const IconButton = ({
         iconOnly && "aspect-square",
       )}
     >
-      {labelTranslationKey && t(labelTranslationKey)}
       {icon && (
         <FontAwesomeIcon icon={icon} className={cn("icon", iconClassName)} />
       )}
+      {labelTranslationKey && t(labelTranslationKey)}
     </button>
   );
 };

@@ -20,7 +20,7 @@ export default {
       },
       groups: {
         title: "Group management | Scrumdapp",
-        header: "Group management", // or just "groups" ?
+        header: "Group management",
         noResults: {
           title: "No groups in this tribe yet",
           description:

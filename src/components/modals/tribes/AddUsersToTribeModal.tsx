@@ -91,9 +91,8 @@ const AddUsersToTribeModal = ({
             ) : invites?.length > 0 ? (
               <div>
                 <h4>{t("invite.open")}</h4>
-                <div className="mt-2 flex justify-between text-fg4 px-2">
+                <div className="mt-2 text-fg4 px-2">
                   <span>{t("invite.expire")}</span>
-                  <span>{t("invite.modal.copy")}</span>
                 </div>
 
                 <ul
@@ -109,7 +108,7 @@ const AddUsersToTribeModal = ({
 
                 {invites.length > 2 && (
                   <button
-                    className="w-1/3 mx-auto btn bg-bg1 hover:bg-bg2 text-sm mt-2"
+                    className="w-full sm:w-1/3 mx-auto btn bg-bg1 hover:bg-bg2 text-sm mt-2"
                     onClick={() => setShowAllInvites((s) => !s)}
                   >
                     {showAllInvites
