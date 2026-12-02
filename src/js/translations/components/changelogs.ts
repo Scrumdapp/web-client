@@ -42,6 +42,14 @@ export default {
         betterModal: "Modal no longer closes when clicking outside",
         minorBugs: otherMinorBugsEn,
       },
+      v1_3: {
+        personalTrends: "Implemented personal trends",
+        WCAG: "Improved whole website to meet WCAG AA compliance (web-accessibility)",
+        betterTranslations: "Improved translations(-logic)",
+        reworkInvites: "Reworked and improved invites",
+        uiChanges: uiChangesEn,
+        minorBugs: otherMinorBugsEn,
+      },
     },
   },
   nl: {
@@ -80,6 +88,14 @@ export default {
         uiChanges: uiChangesNl,
         betterModal:
           "Modal sluit niet meer als er buiten de modal geklikt wordt",
+        minorBugs: otherMinorBugsNl,
+      },
+      v1_3: {
+        personalTrends: "Personal trends geïntroduceerd",
+        WCAG: "Gehele website verbeterd volgens WCAG AA richtlijnen (web-toegankelijkheid)",
+        betterTranslations: "Improved translations(-logic)",
+        reworkInvites: "Reworked and improved invites",
+        uiChanges: uiChangesNl,
         minorBugs: otherMinorBugsNl,
       },
     },
