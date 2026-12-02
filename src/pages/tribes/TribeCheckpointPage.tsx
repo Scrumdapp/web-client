@@ -44,7 +44,7 @@ export function TribeCheckpointPage({
   return (
     <div className="space-y-3">
       <title>{tribe.name ? `${tribe.name} | Scrumdapp` : "Scrumdapp"}</title>
-      <div className="flex justify-between w-full min-h-11 items-center">
+      <div className="card flex justify-between w-full min-h-19 items-center">
         <DaySwitcher
           date={date}
           currentDate={currentDate}
