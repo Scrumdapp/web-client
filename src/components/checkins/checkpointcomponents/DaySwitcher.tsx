@@ -20,7 +20,7 @@ const DaySwitcher = memo(
   }) => {
     const { t } = useTranslation();
     return (
-      <div className="horizontal items-center gap-2">
+      <div className="horizontal items-center sm:gap-2">
         <Link to={previousUrl} className="btn">
           <FontAwesomeIcon icon={faChevronDown} className="rotate-90" />
         </Link>

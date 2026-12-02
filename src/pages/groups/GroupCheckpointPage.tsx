@@ -67,7 +67,7 @@ export function GroupCheckpointPage({
   return (
     <div className="space-y-3">
       <title>{group.name ? `${group.name} | Scrumdapp` : "Scrumdapp"}</title>
-      <div className="card flex justify-between w-full min-h-19 items-center">
+      <div className="px-2 card flex justify-between w-full min-h-19 items-center sm:px-4">
         <DaySwitcher
           date={date}
           currentDate={currentDate}
