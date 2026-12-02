@@ -34,6 +34,7 @@ export default function HeaderMobile() {
           <div className="flex-1 min-w-0 text-fg font-bold text-xl">
             <Link
               to="/groups"
+              tabIndex={-1}
               className="horizontal gap-1 items-center max-w-fit"
             >
               <img

@@ -26,6 +26,7 @@ export default function Header() {
           <div className="flex-1 text-fg font-bold">
             <Link
               to="/groups"
+              tabIndex={-1}
               className="horizontal gap-1 items-center max-w-fit text-xl"
             >
               <img
