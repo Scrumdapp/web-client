@@ -81,6 +81,11 @@ function InviteLinkResult({ invite }: { invite: InviteResponse }) {
       <span className="write-section block p-2! truncate">
         {inviteLink(invite)}
       </span>
+      <p className="text-xs text-fg4">
+        {t("invite.modal.expires", {
+          date: new Date(invite.expiresAt).toLocaleString(),
+        })}
+      </p>
     </div>
   );
 }
