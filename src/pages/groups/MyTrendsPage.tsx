@@ -60,12 +60,6 @@ export function MyTrendsPage() {
   return (
     <div className="vertical gap-4">
       <title>{t("title.myTrends")}</title>
-      <a className="skip-link" href="#groupmenu">
-        {t("a11y.skipToContentGroupMenu")}
-      </a>
-      <a className="skip-link" href="#recent">
-        {t("a11y.skipToContentRecent")}
-      </a>
       <h2 className="card">{t("analytics.header")}</h2>
 
       {/* The 3 stat tiles at the top of the page */}

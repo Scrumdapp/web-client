@@ -14,7 +14,7 @@ export const attendanceOptions = [
   {
     labelKey: "generic.attendance.late",
     color: "text-orange-dim",
-    background: "bg-orange-dim",
+    background: "bg-orange-deep",
     value: "LATE",
   },
   {
@@ -26,7 +26,7 @@ export const attendanceOptions = [
   {
     labelKey: "generic.attendance.absent",
     color: "text-red-dim",
-    background: "bg-red-dim",
+    background: "bg-red-deep",
     value: "ABSENT",
   },
   {
@@ -48,17 +48,6 @@ export const attendanceOptions = [
     value: null,
   },
 ];
-
-const verifiedAttendance = new Set<string | null>([
-  "VERIFIED_LATE",
-  "VERIFIED_ABSENT",
-]);
-
-export function isVerifiedAttendance(
-  value: string | null | undefined,
-): boolean {
-  return verifiedAttendance.has(value ?? null);
-}
 
 export function getAttendanceLabelKey(
   value: string | null | undefined,

@@ -3,14 +3,17 @@ import {
   GroupPresenceTrends,
   PresenceTrendItem,
 } from "../../../../js/models/trends";
-import {
-  getAttendanceLabelKeyTrends,
-  isVerifiedAttendance,
-} from "../../../../js/utils/colorUtils";
+import { getAttendanceLabelKeyTrends } from "../../../../js/utils/colorUtils";
 import { HideIf } from "../../../utility/Conditional";
 import { HideIfNotFullyVisible } from "../../../utility/Text";
-import { cn } from "../../../../js/utils/tw.ts";
 import { useTranslation } from "react-i18next";
+
+type TrendSegment = {
+  id: string | null;
+  color: string;
+  fill?: string;
+  children: { id: string; color: string; fill?: string }[];
+};
 
 export function RenderCumulativeGraph({
   users,
@@ -112,7 +115,7 @@ function RenderCumulativeTrend({
 }) {
   const { t } = useTranslation();
 
-  const map = [
+  const map: TrendSegment[] = [
     {
       id: "ON_TIME",
       color: "bg-green",
@@ -121,12 +124,14 @@ function RenderCumulativeTrend({
     {
       id: "VERIFIED_LATE",
       color: "bg-orange",
-      children: [{ id: "LATE", color: "bg-orange-dim" }],
+      children: [
+        { id: "LATE", color: "bg-orange-dim", fill: "bg-orange-deep" },
+      ],
     },
     {
       id: "VERIFIED_ABSENT",
       color: "bg-red",
-      children: [{ id: "ABSENT", color: "bg-red-dim" }],
+      children: [{ id: "ABSENT", color: "bg-red-dim", fill: "bg-red-deep" }],
     },
     { id: "SICK", color: "bg-blue", children: [] },
     { id: null, color: "bg-gray-dim", children: [] },
@@ -174,11 +179,7 @@ function RenderCumulativeTrend({
           <div
             role="img"
             aria-label={accessibleCounts}
-            className={cn(
-              "timeline-item dropdown relative hover:outline",
-              item.color,
-              isVerifiedAttendance(item.id) && "timeline-verified",
-            )}
+            className={`timeline-item dropdown relative ${item.color} hover:outline`}
             key={i}
             style={{
               width: `calc(${(selfTotal / total) * 100}% - 4px)`,
@@ -197,7 +198,7 @@ function RenderCumulativeTrend({
                 .map((it) => (
                   <div
                     key={it.id}
-                    className={it.color}
+                    className={it.fill ?? it.color}
                     style={{
                       width: `calc(${((presenceData.get(it.id) ?? 0) / selfTotal) * 100}%)`,
                     }}
@@ -205,13 +206,15 @@ function RenderCumulativeTrend({
                 ))}
             </div>
             <HideIf condition={selfTotal == 0}>
-              <span aria-hidden="true">
-                <HideIfNotFullyVisible className="absolute text-bg_h bg-inherit">
+              <span aria-hidden="true" className="absolute inset-0">
+                <HideIfNotFullyVisible
+                  className={`absolute bg-inherit pl-1 font-bold ${selfCount == 0 ? "text-fg" : "text-bg_h"}`}
+                >
                   {selfTotal}x
                 </HideIfNotFullyVisible>
               </span>
             </HideIf>
-            <div aria-hidden="true" className="dropdown-content">
+            <div aria-hidden="true" className="dropdown-content font-bold">
               <HideIf condition={selfCount == 0}>
                 <div>
                   {t(getAttendanceLabelKeyTrends(item.id))}:{" "}

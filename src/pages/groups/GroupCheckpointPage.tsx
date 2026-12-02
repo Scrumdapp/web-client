@@ -59,16 +59,11 @@ export function GroupCheckpointPage({
   return (
     <div className="space-y-3">
       <title>{group.name ? `${group.name} | Scrumdapp` : "Scrumdapp"}</title>
-      <a className="skip-link" href="#groupmenu">
-        {t("a11y.skipToContentGroupMenu")}
-      </a>
-      <a className="skip-link" href="#recent">
-        {t("a11y.skipToContentRecent")}
-      </a>
-      <a className="skip-link" href="#checkpoint">
-        {t("a11y.skipToContentCheckpoint")}
-      </a>
-      <div className="flex justify-between card w-full md:h-20 bg-bg_h border rounded-lg p-1 md:p-2 items-center">
+      <div
+        id="checkpoint"
+        tabIndex={-1}
+        className="flex justify-between card w-full md:h-20 bg-bg_h border rounded-lg p-1 md:p-2 items-center"
+      >
         <div className="horizontal items-center">
           <Link
             to={`/groups/${group.id}?date=${prevDate}`}
@@ -128,16 +123,16 @@ export function GroupCheckpointPage({
         ))
       ) : currentDate == date ? (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
-          <h2>{t("checkpoint.nocheckpoint.today")}</h2>
+          <h2>{t("checkpoint.noCheckpoint.today")}</h2>
           <p className="text-center">
-            {t("checkpoint.nocheckpoint.todaydescription")}
+            {t("checkpoint.noCheckpoint.todayDescription")}
           </p>
         </div>
       ) : (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
-          <h2>{t("checkpoint.nocheckpoint.past")}</h2>
+          <h2>{t("checkpoint.noCheckpoint.past")}</h2>
           <p className="text-center">
-            {t("checkpoint.nocheckpoint.pastdescription")}
+            {t("checkpoint.noCheckpoint.pastDescription")}
           </p>
         </div>
       )}

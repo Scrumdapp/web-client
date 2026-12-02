@@ -10,6 +10,11 @@
   @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:bg-bg_h focus:border focus:border-fg4 focus:rounded-lg focus:px-4 focus:py-2 focus:text-fg focus:underline;
 }
 
+.skip-link-group,
+.skip-link-group-settings {
+  @apply sr-only focus:not-sr-only focus:self-center focus:inline-flex focus:items-center focus:h-7 focus:px-3 focus:text-sm focus:bg-bg_h focus:border focus:border-fg4 focus:rounded-lg focus:text-fg focus:underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

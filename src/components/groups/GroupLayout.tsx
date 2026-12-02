@@ -46,6 +46,15 @@ export function GroupLayout() {
                     </button>
                   </div>
                   <h1> {ctx!!.group!!.name} </h1>
+                  <a className="skip-link-group" href="#groupmenu">
+                    {t("a11y.skipToContentGroupMenu")}
+                  </a>
+                  <a className="skip-link-group" href="#recent">
+                    {t("a11y.skipToContentRecent")}
+                  </a>
+                  <a className="skip-link-group" href="#checkpoint">
+                    {t("a11y.skipToContentCheckpoint")}
+                  </a>
                 </div>
                 <GroupSidebarModal
                   modal={modal}

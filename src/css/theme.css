@@ -25,6 +25,7 @@
     --color-orange: #fe8019;
 
     --color-red-dim:    #ff5948;
+    --color-red-deep:    #c33829;
     --color-green-dim:  #98971a;
     --color-yellow-dim: #d79921;
     --color-blue-dim:   #458588;
@@ -32,7 +33,8 @@
     --color-aqua-dim:   #689d6a;
     --color-gray-dim:   #a89984;
     --color-orange-dim: #f07819;
-
+    --color-orange-deep: #9d5921;
+    
     --breakpoint-*: initial;
     --breakpoint-sm: 500px;
     --breakpoint-md: 768px;

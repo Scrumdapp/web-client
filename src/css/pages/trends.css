@@ -5,11 +5,3 @@
 .timeline-item:last-child {
   @apply rounded-r-md;
 }
-
-.timeline-verified {
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgb(0 0 0 / 0.55) 0 2px,
-    rgb(0 0 0 / 0) 2px 5px
-  );
-}
