@@ -10,7 +10,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { faTrashCan } from "@fortawesome/free-regular-svg-icons";
 import { Link } from "react-router-dom";
-import { TribeUser } from "../../js/models/tribe";
+import { TribeUser, TribeUserToRemove } from "../../js/models/tribe";
 import { useApi } from "../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
 import { LoadScreen } from "../generic/LoadScreen";
@@ -22,20 +22,21 @@ import ActionButton from "../generic/buttons/ActionButton";
 import { RemoveTribeGroupModal } from "../modals/tribes/RemoveTribeGroupModal";
 import { useModalState } from "../../js/hooks/useModalState";
 import AddUsersToTribeModal from "../modals/tribes/AddUsersToTribeModal";
+import { DeleteGroupUserModal } from "../modals/DeleteGroupUserModal";
 
 const TribeGroupListRow = memo(
   ({
     group,
     groupUsers,
-    openRemoveModal,
+    openRemoveGroupModal,
     deleteUser,
     moveUser,
     openAddUsersModal,
   }: {
     group: Group;
     groupUsers: TribeUser[];
-    openRemoveModal: (group: Group) => void;
-    deleteUser: () => void;
+    openRemoveGroupModal: (group: Group) => void;
+    deleteUser: (user: TribeUserToRemove) => void;
     moveUser: () => void;
     openAddUsersModal: (group: Group) => void;
   }) => {
@@ -67,7 +68,7 @@ const TribeGroupListRow = memo(
           <td className=" p-2 border-t border-dotted border-bg4">
             <div className="py-auto h-full flex items-center justify-between">
               {t("tribes.groups.list.userCount", {
-                count: group.user_count,
+                count: groupUsers.length,
               })}
 
               <FontAwesomeIcon
@@ -112,7 +113,9 @@ const TribeGroupListRow = memo(
                         />
                         <IconButton
                           icon={faTrashCan}
-                          onClick={deleteUser}
+                          onClick={() =>
+                            deleteUser({ ...user, group_id: group.id })
+                          }
                           iconClassName="text-red"
                         />
                       </div>
@@ -121,7 +124,7 @@ const TribeGroupListRow = memo(
                 </ul>
                 <div className="w-full flex items-center justify-center">
                   <button
-                    onClick={() => openRemoveModal(group)}
+                    onClick={() => openRemoveGroupModal(group)}
                     className="btn text-red text-sm"
                   >
                     {t("tribes.groups.delete")}
@@ -144,17 +147,25 @@ const TribeGroupList = ({
   groups: Group[];
 }) => {
   const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
+  const [userToRemove, setUserToRemove] = useState<TribeUserToRemove | null>(
+    null,
+  );
   const removeGroupModalState = useModalState();
   const addUsersModalState = useModalState();
+  const removeUserModalState = useModalState();
   const { t } = useTranslation();
 
   const getTribeUsersByGroup = useApi(ScrumdappApi.getTribeUsers(), {
     fetchOnCreated: [tribeId],
   });
 
-  const deleteUser = () => {
-    return true;
-  };
+  const openRemoveUserModal = useCallback(
+    (user: TribeUserToRemove) => {
+      setUserToRemove(user);
+      removeUserModalState.open();
+    },
+    [removeUserModalState.open],
+  );
 
   const moveUser = () => {
     return true;
@@ -168,7 +179,7 @@ const TribeGroupList = ({
     [addUsersModalState.open],
   );
 
-  const openRemoveModal = useCallback(
+  const openRemoveGroupModal = useCallback(
     (group: Group) => {
       setSelectedGroup(group);
       removeGroupModalState.open();
@@ -207,9 +218,9 @@ const TribeGroupList = ({
                 key={group.id}
                 group={group}
                 groupUsers={groupUsers}
-                openRemoveModal={openRemoveModal}
+                openRemoveGroupModal={openRemoveGroupModal}
                 moveUser={moveUser}
-                deleteUser={deleteUser}
+                deleteUser={openRemoveUserModal}
                 openAddUsersModal={openAddUsersModal}
               />
             ) : null;
@@ -228,6 +239,16 @@ const TribeGroupList = ({
         <AddUsersToTribeModal
           state={addUsersModalState}
           group={selectedGroup}
+        />
+      )}
+      {userToRemove && removeUserModalState.isOpen && (
+        <DeleteGroupUserModal
+          groupUser={userToRemove}
+          state={removeUserModalState}
+          onUserDeleted={() => {
+            removeUserModalState.close();
+            getTribeUsersByGroup.runCommand(tribeId).catch(() => {});
+          }}
         />
       )}
     </>

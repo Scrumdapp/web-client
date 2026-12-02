@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { useApi } from "../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
 import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
+import { TribeUserToRemove } from "../../js/models/tribe";
 
 export function DeleteGroupUserModal({
   state,
@@ -22,7 +23,7 @@ export function DeleteGroupUserModal({
   onUserDeleted,
 }: {
   state: ModalState;
-  groupUser: GroupUser;
+  groupUser: GroupUser | TribeUserToRemove;
   onUserDeleted: () => void;
 }) {
   const [viewIndex, setViewIndex] = useState(0);
@@ -48,7 +49,7 @@ export function DeleteGroupUserModal({
 }
 
 interface ModalPageProps {
-  user: GroupUser;
+  user: GroupUser | TribeUserToRemove;
   onNextCalled: () => void;
   onSucceedCalled: () => void;
 }
@@ -150,8 +151,7 @@ function ModalPage3({ onSucceedCalled, user }: ModalPageProps) {
         {t("settings.users.delete.deleted.desc", { user: fullName })}
       </p>
       <ModalActionRow>
-        <button className="btn btn-secondary border" onClick={onSucceedCalled}>
-          <FontAwesomeIcon icon={faCheck} />
+        <button className="btn border min-w-20" onClick={onSucceedCalled}>
           {t("settings.users.delete.deleted.close")}
         </button>
       </ModalActionRow>

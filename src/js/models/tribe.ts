@@ -10,6 +10,11 @@ export interface TribeGroupUsers {
   group_id: number;
   users: TribeUser[];
 }
+
+export interface TribeUserToRemove extends TribeUser {
+  group_id: number;
+}
+
 export interface TribeUser {
   user_id: number;
   first_name: string;

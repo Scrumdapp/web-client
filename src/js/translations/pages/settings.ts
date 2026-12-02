@@ -116,7 +116,7 @@ export default {
             next: "Verwijder",
           },
           deleted: {
-            title: "Gebruiker verwijdert",
+            title: "Gebruiker verwijderd",
             desc: "De gebruiker '{{user}}' is verwijdert uit de groep",
             close: "Sluit",
           },
