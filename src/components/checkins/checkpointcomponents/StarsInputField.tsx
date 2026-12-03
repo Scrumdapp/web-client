@@ -68,11 +68,9 @@ export function StarsInputField({
     let next: number | null = null;
     switch (e.key) {
       case "ArrowRight":
-      case "ArrowUp":
         next = current + step;
         break;
       case "ArrowLeft":
-      case "ArrowDown":
         next = current - step;
         break;
       case "PageUp":
