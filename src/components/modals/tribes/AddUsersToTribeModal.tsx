@@ -90,9 +90,9 @@ const AddUsersToTribeModal = ({
               <LoadScreen />
             ) : invites?.length > 0 ? (
               <div>
-                <h4>{t("invite.open")}</h4>
+                <h4>{t("settings.invite.header")}</h4>
                 <div className="mt-2 text-fg4 px-2">
-                  <span>{t("invite.expire")}</span>
+                  <span>{t("settings.invite.expire")}</span>
                 </div>
 
                 <ul
@@ -112,8 +112,8 @@ const AddUsersToTribeModal = ({
                     onClick={() => setShowAllInvites((s) => !s)}
                   >
                     {showAllInvites
-                      ? t("invite.showLess")
-                      : t("invite.showMore", { count: invites.length - 2 })}
+                      ? t("actions.showLess")
+                      : t("actions.showMore", { count: invites.length - 2 })}
                     <FontAwesomeIcon
                       icon={faChevronDown}
                       className={cn(
@@ -126,7 +126,7 @@ const AddUsersToTribeModal = ({
               </div>
             ) : null}
             <div>
-              <h4>{t("invite.new")}</h4>
+              <h4>{t("actions.newInvite")}</h4>
               <CreateInviteForm
                 formId={FORM_ID}
                 groupId={group.id}
@@ -142,14 +142,14 @@ const AddUsersToTribeModal = ({
                 icon={copiedId === createdInvite.id ? faCheck : faCopy}
                 labelTranslationKey={
                   copiedId === createdInvite.id
-                    ? "invite.modal.copied"
-                    : "invite.modal.copy"
+                    ? "settings.invite.modal.copied"
+                    : "actions.copy"
                 }
                 onClick={() => handleCopyInviteLink(createdInvite)}
               />
               <ModalCancelButton
                 icon={null}
-                labelTranslationKey="invite.modal.done"
+                labelTranslationKey="actions.done"
               />
             </>
           ) : (
@@ -159,7 +159,7 @@ const AddUsersToTribeModal = ({
                 type="submit"
                 formId={FORM_ID}
                 icon={faCheck}
-                labelTranslationKey="invite.modal.create"
+                labelTranslationKey="actions.create"
               />
             </>
           )}

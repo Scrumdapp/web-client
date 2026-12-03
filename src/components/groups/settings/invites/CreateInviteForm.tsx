@@ -42,8 +42,8 @@ const CreateInviteForm = ({
       <div className="flex justify-between py-2">
         <input
           className="write-section w-full! mr-2 flex-5"
-          placeholder={t("invite.password")}
-          alt={t("invite.password")}
+          placeholder={t("settings.invite.password")}
+          alt={t("settings.invite.createPassword")}
           value={password}
           maxLength={32}
           onChange={(e) => {
@@ -59,7 +59,7 @@ const CreateInviteForm = ({
         </div>
       </div>
       {showWarning && (
-        <p className="text-red text-sm">{t("invite.modal.error")}</p>
+        <p className="text-red text-sm">{t("settings.invite.modal.error")}</p>
       )}
       {createInvite.error?.errors && createInvite.error.errors.length > 1 ? (
         <FieldApiErrorMessageList errors={createInvite.error.errors} />
@@ -77,12 +77,12 @@ function InviteLinkResult({ invite }: { invite: InviteResponse }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
-      <p>{t("invite.modal.text")}</p>
+      <p>{t("settings.invite.modal.text")}</p>
       <span className="write-section block p-2! truncate">
         {inviteLink(invite)}
       </span>
       <p className="text-xs text-fg4">
-        {t("invite.modal.expires", {
+        {t("settings.invite.modal.expires", {
           date: new Date(invite.expiresAt).toLocaleString(),
         })}
       </p>

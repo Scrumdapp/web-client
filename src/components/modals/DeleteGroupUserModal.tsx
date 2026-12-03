@@ -5,7 +5,11 @@ import { GroupUser } from "../../js/models/group";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faTrashCan } from "@fortawesome/free-solid-svg-icons";
+import {
+  faArrowRight,
+  faCheck,
+  faTrashCan,
+} from "@fortawesome/free-solid-svg-icons";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton";
 import { useTranslation } from "react-i18next";
 import { useApi } from "../../js/hooks/api/useApi";

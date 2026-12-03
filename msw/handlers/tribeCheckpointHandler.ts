@@ -1,5 +1,6 @@
 import { http, HttpResponse } from "msw";
 import {
+  SessionStatus,
   TribeCheckpoint,
   TribeCheckpointDates,
   TribeGroupCheckpoint,
@@ -77,7 +78,7 @@ export const tribeCheckpointHandlers = [
         if (!gc) {
           return {
             group_id: groupId,
-            status: "NOT_STARTED",
+            status: SessionStatus.NOT_STARTED,
             session: null,
           };
         }
@@ -92,7 +93,7 @@ export const tribeCheckpointHandlers = [
 
         return {
           group_id: groupId,
-          status: Date.now() < end ? "OPEN" : "CLOSED",
+          status: Date.now() < end ? SessionStatus.OPEN : SessionStatus.CLOSED,
           session: {
             session_id: gc.sessions.id,
             started_time: gc.sessions.startTime,

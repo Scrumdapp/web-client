@@ -22,7 +22,7 @@ export type SidebarLinkConfig = {
 export const SIDEBAR_LINKS: SidebarLinkConfig[] = [
   {
     path: "",
-    labelKey: "navigation.sidebar.today",
+    labelKey: "actions.navigation.today",
     icon: faHouse,
     color: "text-blue",
     end: true,
@@ -30,27 +30,27 @@ export const SIDEBAR_LINKS: SidebarLinkConfig[] = [
   },
   {
     path: "/calendar",
-    labelKey: "navigation.sidebar.calendar",
+    labelKey: "actions.navigation.calendar",
     icon: faCalendarDays,
     color: "text-green",
   },
   {
     path: "/trends",
-    labelKey: "navigation.sidebar.trends",
+    labelKey: "actions.navigation.trends",
     icon: faChartSimple,
     color: "text-yellow",
     scopes: ["group"],
   },
   {
     path: "/groups",
-    labelKey: "navigation.sidebar.groups",
+    labelKey: "actions.navigation.groups",
     icon: faUsers,
     color: "text-orange",
     scopes: ["tribe"],
   },
   {
     path: "/settings",
-    labelKey: "navigation.sidebar.settings",
+    labelKey: "actions.navigation.settings",
     icon: faGear,
     color: "text-red",
   },

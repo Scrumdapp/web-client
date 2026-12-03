@@ -62,6 +62,7 @@ export default {
           error: "Only letters, numbers and spaces and - are allowed.",
           header: "Invite others to group.",
           text: "Copy and share this generated link with your team.",
+          expires: "Invite is valid until {{date}}",
           link: "Link:",
           copied: "Copied!",
           success: "Link copied to clipboard!",
@@ -152,6 +153,7 @@ export default {
             "Alleen letters, nummer, spaties en de leestekens zijn toegestaan.",
           header: "Nodig anderen uit om deel te nemen aan de groep.",
           text: "Kopieer en deel deze link met je team.",
+          expires: "Deze uitnodiging is geldig tot {{date}}",
           link: "Link:",
           copied: "Gekopiëerd!",
           success: "Link gekopieerd naar klembord!",
@@ -175,53 +177,6 @@ export default {
           },
         },
       },
-<<<<<<< HEAD
-      users: {
-        title: "Groepsgenoten",
-        name: "Gebruiker",
-        actions: "Acties",
-        updateTitle: "Bewerk instellingen voor {{user}}",
-        save: "Opslaan",
-        ghost: {
-          visible: "Zichtbaar",
-          hidden: "Verborgen",
-          labelInput: "Gebruiker is zichtbaar: ",
-          labelTable: "Zichtbaarheid",
-        },
-        delete: {
-          title: "Verwijder {{user}} uit de groep",
-          steps: "Stap {{index}}/{{total}}",
-          warn: {
-            desc: "Weet je zeker dat je '{{user}}' wilt verwijderen uit de groep? Dit verwijdert alle checkpoints van deze gebruiker. Daarnaast verliest de gebruiker direct toegang tot de groep",
-            next: "Volgende",
-          },
-          confirm: {
-            desc: "Typ '{{target}}' om de gebruiker uit de groep te verwijderen",
-            placeholder: "Typ de naam in dit veld",
-            next: "Verwijder",
-          },
-          deleted: {
-            title: "Gebruiker verwijderd",
-            desc: "De gebruiker '{{user}}' is verwijdert uit de groep",
-            close: "Sluit",
-          },
-        },
-      },
-      checkpointNames: {
-        header: "Checkpoint namen",
-        edit: "Bewerk",
-        editHeader: "Pas checkpoint namen aan",
-        description:
-          "Dit zijn alle checkpoint namen die gebruikt worden in deze groep:",
-        placeholder: "Nieuwe checkpoint naam",
-        add: "Voeg een nieuwe checkpoint naam toe",
-        noNames: "Er zijn nog geen checkpoint namen toegevoegd...",
-        saveErrorTitle: "Opslaan mislukt",
-        saveErrorDescription:
-          "Er was een fout bij het opslaan, probeer het later opnieuw",
-      },
-=======
->>>>>>> origin/main
     },
   },
 };

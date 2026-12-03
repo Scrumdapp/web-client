@@ -20,7 +20,7 @@ export function SidebarDates({
 
   return (
     <div className="card vertical gap-1 text-center">
-      <span>{t("navigation.sidebar.recent")}</span>
+      <span>{t("actions.navigation.recent")}</span>
       <hr className="text-gray my-2" />
       <GetDatesApiComponent input={[entityId, 5]}>
         {(dates) =>

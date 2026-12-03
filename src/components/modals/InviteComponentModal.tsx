@@ -53,19 +53,16 @@ export default function InviteComponentModal({
             <ActionButton
               icon={copied ? faCheck : faCopy}
               labelTranslationKey={
-                copied ? "invite.modal.copied" : "invite.modal.copy"
+                copied ? "settings.invite.modal.copied" : "actions.copy"
               }
               onClick={handleCopy}
             />
-            <ModalCancelButton
-              icon={null}
-              labelTranslationKey="invite.modal.done"
-            />
+            <ModalCancelButton icon={null} labelTranslationKey="actions.done" />
           </ModalActionRow>
         </>
       ) : (
         <>
-          <h1>{t("invite.createPassword")}</h1>
+          <h1>{t("settings.invite.createPassword")}</h1>
           <CreateInviteForm
             formId={FORM_ID}
             groupId={groupId}
@@ -77,7 +74,7 @@ export default function InviteComponentModal({
               type="submit"
               formId={FORM_ID}
               icon={faCheck}
-              labelTranslationKey="invite.modal.create"
+              labelTranslationKey="actions.create"
             />
           </ModalActionRow>
         </>

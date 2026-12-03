@@ -80,16 +80,16 @@ export function GroupCheckpointPage({
         ))
       ) : currentDate == date ? (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
-          <h2>{t("checkpoint.nocheckpoint.today")}</h2>
+          <h2>{t("checkpoint.noCheckpoint.today")}</h2>
           <p className="text-center">
-            {t("checkpoint.nocheckpoint.todaydescription")}
+            {t("checkpoint.noCheckpoint.todayDescription")}
           </p>
         </div>
       ) : (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
-          <h2>{t("checkpoint.nocheckpoint.past")}</h2>
+          <h2>{t("checkpoint.noCheckpoint.past")}</h2>
           <p className="text-center">
-            {t("checkpoint.nocheckpoint.pastdescription")}
+            {t("checkpoint.noCheckpoint.pastdescription")}
           </p>
         </div>
       )}

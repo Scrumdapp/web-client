@@ -21,9 +21,12 @@ export default {
       login: "Login",
       logout: "Logout",
       menuToggle: "Menu",
+      showLess: "Show less",
+      showMore: "Show more",
       navigation: {
         about: "About",
         calendar: "Calendar",
+        tribes: "Tribes",
         groups: "Groups",
         home: "Home",
         myTrends: "My trends",
@@ -46,7 +49,7 @@ export default {
     },
   },
   nl: {
-    action: {
+    actions: {
       addCheckpointName: "Voeg een nieuwe checkpoint naam toe",
       apply: "Toepassen",
       cancel: "Annuleer",
@@ -63,9 +66,12 @@ export default {
       login: "Log in",
       logout: "Uitloggen",
       menuToggle: "Menu",
+      showLess: "Toon minder",
+      showMore: "Toon meer",
       navigation: {
         about: "Over",
         calendar: "Kalender",
+        tribes: "Tribes",
         groups: "Groepen",
         home: "Hoofdpagina",
         myTrends: "Mijn trends",
