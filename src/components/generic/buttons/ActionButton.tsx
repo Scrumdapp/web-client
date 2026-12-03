@@ -32,19 +32,15 @@ const ActionButton = ({
   const { t } = useTranslation();
   return (
     <button
-      className={cn("btn btn-secondary border", className)}
+      className={cn("btn btn-secondary border min-h-10 min-w-20", className)}
       type={type}
       form={formId}
       disabled={disabled}
       onClick={onClick}
     >
-      {icon && <FontAwesomeIcon icon={icon} className="icon" />}
+      {icon && !loading && <FontAwesomeIcon icon={icon} className="icon" />}
       {loading ? (
-        <FontAwesomeIcon
-          icon={faHourglass}
-          size="2x"
-          className="loading-spinner"
-        />
+        <FontAwesomeIcon icon={faHourglass} className="loading-spinner" />
       ) : (
         t(labelTranslationKey)
       )}

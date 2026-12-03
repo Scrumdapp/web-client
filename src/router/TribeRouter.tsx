@@ -8,12 +8,9 @@ export function TribeRouter() {
   return (
     <Routes>
       <Route index element={<TribeCheckpointPageWrapper />} />
-      {/*<Route path="calendar" element={<GroupCalendarPage />} />
 
-      <Route path="trends" element={<TrendsPage />} />*/}
       <Route path="groups" element={<TribeGroupManagementPage />} />
 
-      {/*<Route path="settings" element={<SettingsPage />} />*/}
       <Route
         path="*"
         element={

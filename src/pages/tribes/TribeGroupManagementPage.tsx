@@ -37,7 +37,7 @@ export function TribeGroupManagementPage() {
         <div className="w-full flex items-center gap-2 sm:w-fit">
           <button
             onClick={importGroupsModalState.open}
-            className="w-full sm:w-fit btn bg-bg_h border max-h-fit"
+            className="w-full sm:w-fit btn bg-bg_h hover:bg-bg2 border max-h-fit"
           >
             <FontAwesomeIcon icon={faFileImport} />
 
