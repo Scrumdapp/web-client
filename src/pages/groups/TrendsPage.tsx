@@ -16,11 +16,9 @@ export function TrendsPage() {
 
   return (
     <div className="vertical gap-4">
-      <div className="card">
-        <h2>{t("trends.trends")}</h2>
-      </div>
+      <h2>{t("trends.trends")}</h2>
       <div className="card md:hidden">
-        <h3>{t("trends.mobileview")}</h3>
+        <h3>{t("trends.mobileView")}</h3>
       </div>
       <TimelineTrendsWrapper />
     </div>
