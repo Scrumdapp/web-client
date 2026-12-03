@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { ModalState } from "../../js/hooks/useModalState";
 import Modal from "../generic/modal/Modal";
-import { GroupUser } from "../../js/models/group";
+import { PartialGroupUser } from "../../js/models/group";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -15,7 +15,6 @@ import { useTranslation } from "react-i18next";
 import { useApi } from "../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
 import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
-import { TribeUserToRemove } from "../../js/models/tribe";
 
 export function DeleteGroupUserModal({
   state,
@@ -23,7 +22,7 @@ export function DeleteGroupUserModal({
   onUserDeleted,
 }: {
   state: ModalState;
-  groupUser: GroupUser | TribeUserToRemove;
+  groupUser: PartialGroupUser;
   onUserDeleted: () => void;
 }) {
   const [viewIndex, setViewIndex] = useState(0);
@@ -49,7 +48,7 @@ export function DeleteGroupUserModal({
 }
 
 interface ModalPageProps {
-  user: GroupUser | TribeUserToRemove;
+  user: PartialGroupUser;
   onNextCalled: () => void;
   onSucceedCalled: () => void;
 }
