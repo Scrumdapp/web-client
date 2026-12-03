@@ -17,13 +17,13 @@ export function TimeRangeSelector({
 
   const options = [
     {
-      name: t("trends.twoweeks"),
+      name: t("time.week", { count: 2 }),
       from: () =>
         getWeekStart(new Date(new Date().getTime() - 14 * 24 * 60 * 60 * 1000)),
       to: () => new Date(),
     },
     {
-      name: t("trends.sixmonths"),
+      name: t("time.month", { count: 6 }),
       from: () =>
         getWeekStart(
           new Date(new Date().getTime() - 6 * 4 * 7 * 24 * 60 * 60 * 1000),

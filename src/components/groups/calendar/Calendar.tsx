@@ -39,13 +39,13 @@ export const Calendar = memo(({ yearMonth }: CalendarProps) => {
           <thead>
             <tr>
               <th></th>
-              <th>{t("calendar.mon")}</th>
-              <th>{t("calendar.tue")}</th>
-              <th>{t("calendar.wed")}</th>
-              <th>{t("calendar.thu")}</th>
-              <th>{t("calendar.fri")}</th>
-              <th>{t("calendar.sat")}</th>
-              <th>{t("calendar.sun")}</th>
+              <th>{t("calendar.date.mon")}</th>
+              <th>{t("calendar.date.tue")}</th>
+              <th>{t("calendar.date.wed")}</th>
+              <th>{t("calendar.date.thu")}</th>
+              <th>{t("calendar.date.fri")}</th>
+              <th>{t("calendar.date.sat")}</th>
+              <th>{t("calendar.date.sun")}</th>
             </tr>
           </thead>
           <tbody>

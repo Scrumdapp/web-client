@@ -12,14 +12,26 @@ import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 
-export function CreateGroupModal({ state }: { state: ModalState }) {
+export function CreateGroupModal({
+  state,
+  scope = "group",
+  tribeId,
+}: {
+  state: ModalState;
+  scope: "tribe" | "group";
+  tribeId?: number;
+}) {
   const { t } = useTranslation();
   const [name, setName] = useState("");
-  const createGroupCommand = useApi(ScrumdappApi.createGroup());
+  const createGroupCommand = useApi(
+    scope === "tribe"
+      ? ScrumdappApi.createTribeGroup()
+      : ScrumdappApi.createGroup(),
+  );
 
   return (
     <Modal state={state}>
-      <ModalHeadText>{t("groups.newgroup")}</ModalHeadText>
+      <ModalHeadText>{t("actions.newGroup")}</ModalHeadText>
       <form
         id="create-group-form"
         onSubmit={(e) => {
@@ -27,15 +39,22 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
 
           if (createGroupCommand.loading) return;
 
-          createGroupCommand.runCommand({ name }).then(() => {
-            state.close();
-          });
+          createGroupCommand
+            .runCommand(
+              {
+                name,
+              },
+              tribeId,
+            )
+            .then(() => {
+              state.accept();
+            });
         }}
       >
         <input
           type="text"
-          placeholder={t("groups.creategroup")}
-          alt={t("groups.creategroup")}
+          placeholder={t("groups.createGroup")}
+          alt={t("groups.createGroup")}
           className="write-section mb-4 w-full!"
           value={name}
           maxLength={30}
@@ -60,7 +79,7 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
             <LoadScreen />
           ) : (
             <>
-              <FontAwesomeIcon icon={faCheck} /> {t("groups.submit")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.submit")}
             </>
           )}
         </button>

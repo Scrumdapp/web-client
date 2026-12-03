@@ -92,7 +92,7 @@ const TribeCheckpointTable = ({
           <th className="p-1 md:p-2 text-left w-16 md:w-44">
             {t("checkpoint.tribe.name")}
           </th>
-          <th className="p-1 md:p-2 text-left border-l hidden sm:table-cell border-dotted w-20 md:w-28 truncate">
+          <th className="p-1 md:p-2 text-left border-l border-l-bg4 hidden sm:table-cell border-dotted w-20 md:w-28 truncate">
             {t("checkpoint.tribe.status")}
           </th>
           <th className="p-2 text-left w-20 md:w-28 truncate">

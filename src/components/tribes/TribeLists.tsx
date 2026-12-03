@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Tribe } from "../../../src/js/models/tribe";
+import { PartialTribe } from "../../../src/js/models/tribe";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { TribeCard } from "./TribeCard";
@@ -9,15 +9,15 @@ export function TribeLists({
   tribes,
   search,
 }: {
-  tribes: Tribe[];
+  tribes: PartialTribe[];
   search: string;
 }) {
   const { t } = useTranslation();
   const query = search.trim().toLowerCase();
 
   const { active, archived } = useMemo(() => {
-    const active: Tribe[] = [];
-    const archived: Tribe[] = [];
+    const active: PartialTribe[] = [];
+    const archived: PartialTribe[] = [];
 
     for (const tribe of tribes) {
       if (query && !tribe.name.toLowerCase().includes(query)) continue;
@@ -29,7 +29,7 @@ export function TribeLists({
   const onlyArchivedMatches =
     query !== "" && active.length === 0 && archived.length > 0;
 
-  const renderTribe = (tribe: Tribe) => (
+  const renderTribe = (tribe: PartialTribe) => (
     <Link to={`/tribes/${tribe.id}`} className="block">
       <TribeCard tribe={tribe} />
     </Link>

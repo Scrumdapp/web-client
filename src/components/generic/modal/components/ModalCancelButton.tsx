@@ -1,11 +1,16 @@
 import * as React from "react";
 import ModalContext from "./ModalContext.tsx";
 import { faRotateLeft } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useTranslation } from "react-i18next";
+import { IconProp } from "@fortawesome/fontawesome-svg-core";
+import IconButton from "../../buttons/IconButton.tsx";
 
-export default function ModalCancelButton() {
-  const { t } = useTranslation();
+export default function ModalCancelButton({
+  icon = faRotateLeft,
+  labelTranslationKey = "actions.cancel",
+}: {
+  icon?: IconProp | null;
+  labelTranslationKey?: string;
+}) {
   const modal = React.useContext(ModalContext);
 
   if (!modal) {
@@ -13,9 +18,11 @@ export default function ModalCancelButton() {
   }
 
   return (
-    <button onClick={modal.close} className="btn border">
-      <FontAwesomeIcon icon={faRotateLeft} className="text-gray" />
-      {t("modal.cancel")}
-    </button>
+    <IconButton
+      icon={icon}
+      labelTranslationKey={labelTranslationKey}
+      onClick={modal.close}
+      iconClassName="text-gray"
+    />
   );
 }

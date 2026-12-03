@@ -19,7 +19,7 @@ export interface PartialGroup {
   id: number;
   name: string;
   background_preference?: string;
-  member_count: number;
+  user_count: number;
 }
 
 export interface CreateGroup {
@@ -33,11 +33,14 @@ export interface PatchGroup {
   enabled_features?: string[];
 }
 
-export interface GroupUser {
+export interface PartialGroupUser {
   user_id: number;
   group_id: number;
   first_name: string;
   last_name: string;
+}
+
+export interface GroupUser extends PartialGroupUser {
   is_ghost: boolean;
 }
 

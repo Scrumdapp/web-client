@@ -9,7 +9,7 @@ import { useUser } from "../js/context/user/useUser.ts";
 import { ShowIf } from "../components/utility/Conditional.tsx";
 import { hasRole, Role } from "../js/utils/userPermissions.ts";
 import { useTranslation } from "react-i18next";
-import { CreateTribeModal } from "../components/modals/CreateTribeModal.tsx";
+import { CreateTribeModal } from "../components/modals/tribes/CreateTribeModal.tsx";
 import ErrorPage from "./ErrorPage.tsx";
 import { TribeLists } from "../components/tribes/TribeLists.tsx";
 

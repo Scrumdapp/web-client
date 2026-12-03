@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
-import { useApi } from "../../js/hooks/api/useApi";
-import { ModalState } from "../../js/hooks/useModalState";
-import ModalActionRow from "../generic/modal/components/ModalActionRow";
-import ModalHeadText from "../generic/modal/components/ModalHeadText";
-import Modal from "../generic/modal/Modal";
-import ModalCancelButton from "../generic/modal/components/ModalCancelButton";
-import { LoadScreen } from "../generic/LoadScreen";
+import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi";
+import { useApi } from "../../../js/hooks/api/useApi";
+import { ModalState } from "../../../js/hooks/useModalState";
+import ModalActionRow from "../../generic/modal/components/ModalActionRow";
+import ModalHeadText from "../../generic/modal/components/ModalHeadText";
+import Modal from "../../generic/modal/Modal";
+import ModalCancelButton from "../../generic/modal/components/ModalCancelButton";
+import { LoadScreen } from "../../generic/LoadScreen";
 import { useTranslation } from "react-i18next";
-import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
+import { FieldApiErrorMessage } from "../../generic/FieldApiErrorMessage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 

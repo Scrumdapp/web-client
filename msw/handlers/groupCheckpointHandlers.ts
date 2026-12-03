@@ -3,7 +3,9 @@ import {
   CheckpointNames,
   GroupCheckpoint,
   GroupCheckpointSession,
+  GroupCheckpointSessionCreate,
   SessionDates,
+  UpdateGroupCheckpoint,
 } from "../../src/js/models/checkpoint";
 import { groupData } from "./groupHandlers";
 import { groupUserData } from "./groupUserHandler";
@@ -165,7 +167,7 @@ function generateSession(
     ownerId: oId,
     name: name != null ? name : "Checkpoint",
     startTime: time != null ? time.toISOString() : generateRandomTime(date),
-    duration: duration ?? 15,
+    duration: (duration ?? 15) * 60 * 1000,
   };
 }
 
@@ -198,6 +200,68 @@ function generateRandomTime(now: Date): string {
   now.setMinutes(Math.random() * 60);
 
   return now.toISOString();
+}
+
+function generateEmptyCheckpoint(
+  sessionId: number,
+  userId: number,
+): GroupCheckpoint {
+  return {
+    groupUser: userId,
+    sessionId: sessionId,
+    id: Math.floor(Math.random() * 696969696969),
+    presence: undefined,
+    impediment: undefined,
+    stars: undefined,
+    comment: undefined,
+  };
+}
+
+function findSession(
+  gid: number,
+  sessionId: number,
+): GenCheckpoints | undefined {
+  return groupCheckpoints.find(
+    (it) => it.sessions.groupId == gid && it.sessions.id == sessionId,
+  );
+}
+
+function applyCheckpointPatch(
+  checkpoint: GroupCheckpoint,
+  patch: UpdateGroupCheckpoint,
+): GroupCheckpoint {
+  if (patch.presence != null) checkpoint.presence = patch.presence;
+  if (patch.impediment != null) checkpoint.impediment = patch.impediment.trim();
+  if (patch.stars != null) checkpoint.stars = patch.stars;
+  if (patch.comment != null) checkpoint.comment = patch.comment.trim();
+
+  return checkpoint;
+}
+
+function patchSessionCheckpoints(
+  gid: number,
+  sessionId: number,
+  patches: UpdateGroupCheckpoint[],
+): GroupCheckpoint[] | null {
+  const session = findSession(gid, sessionId);
+  if (!session) return null;
+
+  const updated: GroupCheckpoint[] = [];
+
+  for (const patch of patches) {
+    let checkpoint = session.checkpoints.find(
+      (it) => it.groupUser == patch.userId,
+    );
+
+    if (!checkpoint) {
+      checkpoint = generateEmptyCheckpoint(sessionId, patch.userId);
+      session.checkpoints.push(checkpoint);
+    }
+
+    updated.push(applyCheckpointPatch(checkpoint, patch));
+  }
+
+  return updated;
 }
 
 export const groupCheckpointHandlers = [
@@ -235,24 +299,27 @@ export const groupCheckpointHandlers = [
   }),
 
   http.post("/api/groups/:gid/sessions", async ({ params, request }) => {
-    const today = new Date();
-    const time = today;
-    const body = (await request.json()) as { name: string };
-
-    const sessionName = body.name as string;
+    const gid = parseInt(params.gid as string);
+    const body = (await request.json()) as GroupCheckpointSessionCreate;
 
     const newSession = generateSession(
       Math.floor(Math.random() * 6969699),
-      parseInt(params.gid as string),
+      gid,
       1,
-      today,
-      time,
-      sessionName,
+      new Date(),
+      new Date(),
+      body.name,
+      body.duration,
     );
+
+    const groupUsers =
+      groupUserData.find((it) => it.groupId == gid)?.users ?? [];
 
     const genCheckpoints: GenCheckpoints = {
       sessions: newSession,
-      checkpoints: [],
+      checkpoints: groupUsers
+        .filter((it) => !it.is_ghost)
+        .map((it) => generateEmptyCheckpoint(newSession.id, it.user_id)),
     };
 
     groupCheckpoints.push(genCheckpoints);
@@ -366,39 +433,51 @@ export const groupCheckpointHandlers = [
 
     return HttpResponse.json(checkpoints);
   }),
-  http.patch("/api/groups/:gid/checkpoints/:cid", ({ params }) => {
-    const session = groupCheckpoints
-      .map((it) => it.sessions)
-      .filter(
-        (it) =>
-          it.groupId == parseInt(params.gid as string) &&
-          it.id == parseInt(params.cid as string),
-      )[0];
+  http.patch(
+    "/api/groups/:gid/checkpoints/:cid",
+    async ({ params, request }) => {
+      const gid = parseInt(params.gid as string);
+      const sessionId = parseInt(params.cid as string);
+      const body = (await request.json()) as
+        UpdateGroupCheckpoint | UpdateGroupCheckpoint[];
 
-    const checkpoints = groupCheckpoints
-      .map((it) => it.checkpoints)
-      .flat()
-      .filter((it) => it.sessionId == session.id);
+      const patches = Array.isArray(body) ? body : [body];
+      const updated = patchSessionCheckpoints(gid, sessionId, patches);
 
-    return HttpResponse.json(checkpoints);
-  }),
+      if (!updated) {
+        return HttpResponse.json(
+          {
+            status: 404,
+            code: "CHECKPOINT_NOT_FOUND",
+            titleTranslationKey: "errors.checkpoint.notFound.title",
+            descriptionTranslationKey: "errors.checkpoint.notFound.description",
+          } as object,
+          { status: 404 },
+        );
+      }
+
+      return HttpResponse.json(updated);
+    },
+  ),
   http.patch("/api/groups/:gid/checkpoints", async ({ params, request }) => {
-    const body = (await request.json()!) as { sessionId: string };
+    const gid = parseInt(params.gid as string);
+    const body = (await request.json()) as UpdateGroupCheckpoint;
 
-    const session = groupCheckpoints
-      .map((it) => it.sessions)
-      .filter(
-        (it) =>
-          it.groupId == parseInt(params.gid as string) &&
-          it.id == parseInt(body.sessionId),
-      )[0];
+    const updated = patchSessionCheckpoints(gid, body.sessionId, [body]);
 
-    const checkpoints = groupCheckpoints
-      .map((it) => it.checkpoints)
-      .flat()
-      .filter((it) => it.sessionId == session.id);
+    if (!updated) {
+      return HttpResponse.json(
+        {
+          status: 404,
+          code: "CHECKPOINT_NOT_FOUND",
+          titleTranslationKey: "errors.checkpoint.notFound.title",
+          descriptionTranslationKey: "errors.checkpoint.notFound.description",
+        } as object,
+        { status: 404 },
+      );
+    }
 
-    return HttpResponse.json(checkpoints);
+    return HttpResponse.json(updated[0]);
   }),
 ];
 

@@ -12,10 +12,8 @@ export function GroupCalendarPage() {
 
   return (
     <div className="vertical gap-4">
-      <title>{t("calendar.title")}</title>
-      <div className="card">
-        <h2>{t("calendar.header")}</h2>
-      </div>
+      <title>{t("title.calendar")}</title>
+      <h2>{t("calendar.header")}</h2>
       <div className="card p-1 md:p-4">
         <CalendarSelector currentYearMonth={yearMonth} />
         <div className="h-fit py-1 md:min-h-60 md:py-0">

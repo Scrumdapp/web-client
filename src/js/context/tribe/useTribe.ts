@@ -12,3 +12,8 @@ export function useTribe(): Tribe {
   // @ts-ignore
   return tribeCtx?.tribe;
 }
+
+export function useRefreshTribe(): () => void {
+  const tribeCtx = useContext(tribeContext);
+  return tribeCtx?.refresh ?? (() => {});
+}

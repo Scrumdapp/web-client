@@ -15,10 +15,8 @@ export function SettingsPage() {
 
   return (
     <div className="vertical gap-4">
-      <title>{t("settings.title")}</title>
-      <div className="card">
-        <h2>{t("settings.header")}</h2>
-      </div>
+      <title>{t("title.settings")}</title>
+      <h2>{t("settings.header")}</h2>
       <UsersTable />
       <CheckpointNames />
       <ShowIf condition={hasRole(user, Role.Coach)}>

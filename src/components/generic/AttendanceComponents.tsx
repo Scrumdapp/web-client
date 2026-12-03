@@ -17,7 +17,7 @@ export const AttendanceLegend = () => {
       <p>{t("checkpoint.attendance")}:</p>
       <ul className="grid grid-cols-1 sm:grid-cols-3 md:flex items-center flex-wrap gap-3 text-fg3 text-sm">
         {attendanceOptions.map((option) => (
-          <li className="flex items-center gap-2">
+          <li key={option.value} className="flex items-center gap-2">
             <AttendanceCircle value={option.value} />
             <span>{t(getAttendanceLabelKey(option.value, true))}</span>
           </li>

@@ -5,7 +5,6 @@ import { useApi } from "../../../../js/hooks/api/useApi";
 import { GroupUser } from "../../../../js/models/group";
 import { LoadScreen } from "../../../generic/LoadScreen";
 import { ErrorScreen } from "../../../generic/ErrorScreen";
-import { attendanceOptions } from "../../../../js/utils/colorUtils";
 import { RenderCumulativeGraph } from "./Cumulative";
 import { RenderTimelineGraph } from "./Periodic";
 import { ApiError } from "../../../../js/hooks/api/apiError";
@@ -48,7 +47,9 @@ export const GroupTimelineTrends = memo(
     } else if (getGroupTimelineTrends.data == null) {
       component = <LoadScreen />;
     } else if (getGroupTimelineTrends.data.trends.length == 0) {
-      component = <ErrorScreen error={new ApiError(999, t("trends.noData"))} />;
+      component = (
+        <ErrorScreen error={new ApiError(999, t("generic.noData"))} />
+      );
     } else if (display == GroupTimelineDisplayType.Cumulative) {
       component = (
         <RenderCumulativeGraph
@@ -63,26 +64,12 @@ export const GroupTimelineTrends = memo(
     }
 
     return (
-      <>
-        <div
-          className="vertical"
-          style={{ height: getGroupTimelineHeight(users) }}
-        >
-          {component}
-        </div>
-        <div className="horizontal gap-4 flex-wrap border border-gray! rounded-md mt-2 p-2 w-fit text-sm md:text-base">
-          {attendanceOptions.map((it) => (
-            <div className="horizontal gap-2 items-center">
-              <div className={`w-4 h-4 rounded-sm ${it.background}`}></div>
-              <p className="text-fg2 text-sm md:text-base">
-                {t(it.labelKey) === "---"
-                  ? t("checkpoint.attendanceOptions.noData")
-                  : t(it.labelKey)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </>
+      <div
+        className="vertical"
+        style={{ height: getGroupTimelineHeight(users) }}
+      >
+        {component}
+      </div>
     );
   },
 );
