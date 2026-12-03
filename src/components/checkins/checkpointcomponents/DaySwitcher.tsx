@@ -6,45 +6,41 @@ import { parseWeekDay, parseWeekDayMobile } from "../../../js/utils/timeUtils";
 import { parseScrumdappDate } from "../../../js/utils/scrumdappDate";
 import { memo } from "react";
 
-const DaySwitcher = memo(
-  ({
-    date,
-    currentDate,
-    previousUrl,
-    nextUrl,
-  }: {
-    date: string;
-    currentDate: string;
-    previousUrl: string;
-    nextUrl: string;
-  }) => {
-    const { t } = useTranslation();
-    return (
-      <div className="horizontal items-center sm:gap-2">
-        <Link to={previousUrl} className="btn">
-          <FontAwesomeIcon icon={faChevronDown} className="rotate-90" />
+export default memo(function DaySwitcher({
+  date,
+  currentDate,
+  previousUrl,
+  nextUrl,
+}: {
+  date: string;
+  currentDate: string;
+  previousUrl: string;
+  nextUrl: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="horizontal items-center sm:gap-2">
+      <Link to={previousUrl} className="btn">
+        <FontAwesomeIcon icon={faChevronDown} className="rotate-90" />
+      </Link>
+      <h2 className="text-xl md:text-2xl w-fit md:w-3xs flex justify-center">
+        <span className="md:hidden">
+          {t(parseWeekDayMobile(parseScrumdappDate(date).getUTCDay()))}
+        </span>
+        <span className="hidden md:inline">
+          {t(parseWeekDay(parseScrumdappDate(date).getUTCDay()))}
+        </span>
+        &nbsp;{date}
+      </h2>
+      {date === currentDate ? (
+        <div className={`btn opacity-50 pointer-events-none`}>
+          <FontAwesomeIcon icon={faChevronDown} className="rotate-270" />
+        </div>
+      ) : (
+        <Link to={nextUrl} className="btn">
+          <FontAwesomeIcon icon={faChevronDown} className="rotate-270" />
         </Link>
-        <h2 className="text-xl md:text-2xl w-fit md:w-3xs flex justify-center">
-          <span className="md:hidden">
-            {t(parseWeekDayMobile(parseScrumdappDate(date).getUTCDay()))}
-          </span>
-          <span className="hidden md:inline">
-            {t(parseWeekDay(parseScrumdappDate(date).getUTCDay()))}
-          </span>
-          &nbsp;{date}
-        </h2>
-        {date === currentDate ? (
-          <div className={`btn opacity-50 pointer-events-none`}>
-            <FontAwesomeIcon icon={faChevronDown} className="rotate-270" />
-          </div>
-        ) : (
-          <Link to={nextUrl} className="btn">
-            <FontAwesomeIcon icon={faChevronDown} className="rotate-270" />
-          </Link>
-        )}
-      </div>
-    );
-  },
-);
-
-export default DaySwitcher;
+      )}
+    </div>
+  );
+});

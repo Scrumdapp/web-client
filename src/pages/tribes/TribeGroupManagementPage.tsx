@@ -47,7 +47,6 @@ export function TribeGroupManagementPage() {
             labelTranslationKey="groups.newgroup"
             icon={faPlus}
             onClick={createGroupModalState.open}
-            className="w-full sm:w-fit"
           />
         </div>
       </div>

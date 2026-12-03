@@ -1,7 +1,5 @@
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHourglass } from "@fortawesome/free-solid-svg-icons";
-import { useTranslation } from "react-i18next";
+import IconButton from "./IconButton";
 import { cn } from "../../../js/utils/tw";
 
 /*
@@ -29,22 +27,17 @@ const ActionButton = ({
   formId?: string;
   type?: "submit" | "button";
 }) => {
-  const { t } = useTranslation();
   return (
-    <button
-      className={cn("btn btn-secondary border min-h-10 min-w-20", className)}
+    <IconButton
+      labelTranslationKey={labelTranslationKey}
       type={type}
-      form={formId}
-      disabled={disabled}
+      icon={icon}
+      formId={formId}
       onClick={onClick}
-    >
-      {icon && !loading && <FontAwesomeIcon icon={icon} className="icon" />}
-      {loading ? (
-        <FontAwesomeIcon icon={faHourglass} className="loading-spinner" />
-      ) : (
-        t(labelTranslationKey)
-      )}
-    </button>
+      disabled={disabled}
+      loading={loading}
+      className={cn("btn-secondary min-h-10 min-w-20", className)}
+    />
   );
 };
 
