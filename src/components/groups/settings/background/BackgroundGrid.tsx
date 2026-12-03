@@ -36,7 +36,7 @@ function BackgroundTile({
 
       <img
         src={`/backgrounds/thumbnails/${id}.webp`}
-        alt={`${t("settings.background.alt")} ${id}`}
+        alt={t("settings.background.alt", { id })}
         className="inset-0 h-full w-full object-cover transition-opacity duration-300 rounded-lg"
         onLoad={() => setIsLoaded(true)}
       />
