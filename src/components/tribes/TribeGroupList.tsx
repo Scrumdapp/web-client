@@ -1,14 +1,10 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Group, PartialGroupUser } from "../../js/models/group";
+import { Group } from "../../js/models/group";
 import { useApi } from "../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
 import { LoadScreen } from "../generic/LoadScreen";
 import { ErrorScreen } from "../generic/ErrorScreen";
-import { RemoveTribeGroupModal } from "../modals/tribes/RemoveTribeGroupModal";
-import { useModalState } from "../../js/hooks/useModalState";
-import AddUsersToTribeModal from "../modals/tribes/AddUsersToTribeModal";
-import { DeleteGroupUserModal } from "../modals/DeleteGroupUserModal";
 import TribeGroupListRow from "./TribeGroupListRow";
 
 const TribeGroupList = ({
@@ -18,46 +14,19 @@ const TribeGroupList = ({
   tribeId: number;
   groups: Group[];
 }) => {
-  const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
-  const [userToRemove, setUserToRemove] = useState<PartialGroupUser | null>(
-    null,
-  );
-  const removeGroupModalState = useModalState();
-  const addUsersModalState = useModalState();
-  const removeUserModalState = useModalState();
   const { t } = useTranslation();
 
   const getTribeUsersByGroup = useApi(ScrumdappApi.getTribeUsers(), {
     fetchOnCreated: [tribeId],
   });
 
-  const openRemoveUserModal = useCallback(
-    (user: PartialGroupUser) => {
-      setUserToRemove(user);
-      removeUserModalState.open();
-    },
-    [removeUserModalState.open],
-  );
-
   const moveUser = () => {
     return true;
   };
 
-  const openAddUsersModal = useCallback(
-    (group: Group) => {
-      setSelectedGroup(group);
-      addUsersModalState.open();
-    },
-    [addUsersModalState.open],
-  );
-
-  const openRemoveGroupModal = useCallback(
-    (group: Group) => {
-      setSelectedGroup(group);
-      removeGroupModalState.open();
-    },
-    [removeGroupModalState.open],
-  );
+  const onUserDeleted = useCallback(() => {
+    getTribeUsersByGroup.runCommand(tribeId).catch(() => {});
+  }, [getTribeUsersByGroup, tribeId]);
 
   const tribeUsersByGroup = getTribeUsersByGroup.data ?? [];
 
@@ -88,41 +57,16 @@ const TribeGroupList = ({
             return group ? (
               <TribeGroupListRow
                 key={group.id}
+                tribeId={tribeId}
                 group={group}
                 groupUsers={groupUsers}
-                openRemoveGroupModal={openRemoveGroupModal}
                 moveUser={moveUser}
-                deleteUser={openRemoveUserModal}
-                openAddUsersModal={openAddUsersModal}
+                onUserDeleted={onUserDeleted}
               />
             ) : null;
           })}
         </tbody>
       </table>
-      {selectedGroup && removeGroupModalState.isOpen && (
-        <RemoveTribeGroupModal
-          state={removeGroupModalState}
-          tribeId={tribeId}
-          groupId={selectedGroup.id}
-          groupName={selectedGroup.name}
-        />
-      )}
-      {selectedGroup && addUsersModalState.isOpen && (
-        <AddUsersToTribeModal
-          state={addUsersModalState}
-          group={selectedGroup}
-        />
-      )}
-      {userToRemove && removeUserModalState.isOpen && (
-        <DeleteGroupUserModal
-          groupUser={userToRemove}
-          state={removeUserModalState}
-          onUserDeleted={() => {
-            removeUserModalState.close();
-            getTribeUsersByGroup.runCommand(tribeId).catch(() => {});
-          }}
-        />
-      )}
     </>
   );
 };

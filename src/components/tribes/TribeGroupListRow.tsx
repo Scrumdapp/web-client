@@ -15,60 +15,77 @@ import {
 import { Collapse } from "../generic/Collapse";
 import ActionButton from "../generic/buttons/ActionButton";
 import IconButton from "../generic/buttons/IconButton";
+import { useModalState } from "../../js/hooks/useModalState";
+import { RemoveTribeGroupModal } from "../modals/tribes/RemoveTribeGroupModal";
+import AddUsersToTribeModal from "../modals/tribes/AddUsersToTribeModal";
+import { DeleteGroupUserModal } from "../modals/DeleteGroupUserModal";
 
 const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
   user,
-  group,
   isLast = false,
   moveUser,
-  deleteUser,
+  onUserDeleted,
 }: {
   user: PartialGroupUser;
-  group: Group;
   isLast?: boolean;
   moveUser: () => void;
-  deleteUser: (user: PartialGroupUser) => void;
+  onUserDeleted: () => void;
 }) {
+  const removeUserModalState = useModalState();
+
   return (
-    <li
-      className={cn(
-        "flex items-center justify-between py-2",
-        isLast ? "" : "border-b border-b-fg4",
-      )}
-    >
-      <span>{`${user.first_name} ${user.last_name}`}</span>
-      <div className="flex items-center gap-2">
-        <IconButton
-          icon={faArrowRightArrowLeft}
-          onClick={moveUser}
-          iconClassName="text-yellow"
-        />
-        <IconButton
-          icon={faTrashCan}
-          onClick={() => deleteUser({ ...user, group_id: group.id })}
-          iconClassName="text-red"
-        />
-      </div>
-    </li>
+    <>
+      <li
+        className={cn(
+          "flex items-center justify-between py-2",
+          isLast ? "" : "border-b border-b-fg4",
+        )}
+      >
+        <span>{`${user.first_name} ${user.last_name}`}</span>
+        <div className="flex items-center gap-2">
+          <IconButton
+            icon={faArrowRightArrowLeft}
+            onClick={moveUser}
+            iconClassName="text-yellow"
+          />
+          <IconButton
+            icon={faTrashCan}
+            onClick={() => {
+              removeUserModalState.open();
+            }}
+            iconClassName="text-red"
+          />
+        </div>
+      </li>
+      <DeleteGroupUserModal
+        groupUser={user}
+        state={removeUserModalState}
+        onUserDeleted={() => {
+          removeUserModalState.close();
+          onUserDeleted();
+        }}
+      />
+    </>
   );
 });
 
 export default memo(function TribeGroupListRow({
+  tribeId,
   group,
   groupUsers,
-  openRemoveGroupModal,
-  deleteUser,
   moveUser,
-  openAddUsersModal,
+  onUserDeleted,
 }: {
+  tribeId: number;
   group: Group;
   groupUsers: TribeUser[];
-  openRemoveGroupModal: (group: Group) => void;
-  deleteUser: (user: PartialGroupUser) => void;
   moveUser: () => void;
-  openAddUsersModal: (group: Group) => void;
+  onUserDeleted: () => void;
 }) {
   const { t } = useTranslation();
+  const removeGroupModalState = useModalState();
+  const addUsersModalState = useModalState();
+
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -119,7 +136,9 @@ export default memo(function TribeGroupListRow({
                 <ActionButton
                   labelTranslationKey="tribes.groups.list.add"
                   icon={faPlus}
-                  onClick={() => openAddUsersModal(group)}
+                  onClick={() => {
+                    addUsersModalState.open();
+                  }}
                 />
               </div>
               <ul>
@@ -128,9 +147,8 @@ export default memo(function TribeGroupListRow({
                     key={user.user_id}
                     isLast={idx === groupUsers.length - 1}
                     user={{ ...user, group_id: group.id }}
-                    group={group}
                     moveUser={moveUser}
-                    deleteUser={deleteUser}
+                    onUserDeleted={onUserDeleted}
                   />
                 ))}
               </ul>
@@ -138,7 +156,7 @@ export default memo(function TribeGroupListRow({
                 <IconButton
                   icon={faTrashCan}
                   labelTranslationKey="tribes.groups.delete"
-                  onClick={() => openRemoveGroupModal(group)}
+                  onClick={() => removeGroupModalState.open()}
                   className="text-red"
                 />
               </div>
@@ -146,6 +164,17 @@ export default memo(function TribeGroupListRow({
           </Collapse>
         </td>
       </tr>
+      {removeGroupModalState.isOpen && (
+        <RemoveTribeGroupModal
+          state={removeGroupModalState}
+          tribeId={tribeId}
+          groupId={group.id}
+          groupName={group.name}
+        />
+      )}
+      {addUsersModalState.isOpen && (
+        <AddUsersToTribeModal state={addUsersModalState} group={group} />
+      )}
     </>
   );
 });
