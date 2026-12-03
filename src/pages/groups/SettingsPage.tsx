@@ -15,8 +15,8 @@ export function SettingsPage() {
 
   return (
     <div className="vertical gap-4">
-      <title>{t("settings.title")}</title>
-      <div>
+      <title>{t("title.settings")}</title>
+      <div className="card">
         <h2>{t("settings.header")}</h2>
       </div>
       <UsersTable />

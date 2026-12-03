@@ -17,12 +17,12 @@ export default function HeaderMobile() {
   const location = useLocation();
 
   const links = [
-    { to: "/", label: t("header.home"), target: "_self" },
-    { to: "/groups", label: t("header.groups"), target: "_self" },
+    { to: "/", label: t("actions.navigation.home"), target: "_self" },
+    { to: "/groups", label: t("actions.navigation.groups"), target: "_self" },
     {
       to: "/tribes",
       coachOnly: true,
-      label: t("header.tribes"),
+      label: t("actions.navigation.tribes"),
       target: "_self",
     },
   ].filter((link) => !link.coachOnly || hasRole(user, Role.Coach));
@@ -71,7 +71,7 @@ export default function HeaderMobile() {
                 <span className="text-nowrap">{`${user.first_name} ${user.last_name}`}</span>
                 <img
                   src={user.avatar ?? "/Scrumdaddy.png"}
-                  alt={t("header.profileAlt")}
+                  alt={t("generic.profileAlt")}
                   className="nav-icon max-w-full"
                 />
               </div>
@@ -88,7 +88,7 @@ export default function HeaderMobile() {
             type="button"
             onClick={modal.isOpen ? modal.close : modal.open}
             className="btn aspect-square md:hidden"
-            aria-label={t("header.menuToggle")}
+            aria-label={t("actions.menuToggle")}
             aria-expanded={modal.isOpen}
           >
             <FontAwesomeIcon icon={modal.isOpen ? faXmark : faBars} />

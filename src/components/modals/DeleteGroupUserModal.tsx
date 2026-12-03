@@ -68,7 +68,7 @@ function ModalPage1({ onNextCalled, user }: ModalPageProps) {
         <ModalCancelButton />
         <button className="btn btn-red border" onClick={onNextCalled}>
           <FontAwesomeIcon icon={faArrowRight} />
-          {t("settings.users.delete.warn.next")}
+          {t("actions.continue")}
         </button>
       </ModalActionRow>
       <p className="muted text-right">
@@ -124,7 +124,7 @@ function ModalPage2({ onNextCalled, user }: ModalPageProps) {
           disabled={!canDelete || deleteGroupUser.loading}
         >
           <FontAwesomeIcon icon={faTrashCan} />
-          {t("settings.users.delete.confirm.next")}
+          {t("actions.delete")}
         </button>
       </ModalActionRow>
       <p className="muted text-right">
@@ -147,8 +147,12 @@ function ModalPage3({ onSucceedCalled, user }: ModalPageProps) {
         {t("settings.users.delete.deleted.desc", { user: fullName })}
       </p>
       <ModalActionRow>
-        <button className="btn border min-w-20" onClick={onSucceedCalled}>
-          {t("settings.users.delete.deleted.close")}
+        <button
+          className="btn btn-secondary border min-w-20"
+          onClick={onSucceedCalled}
+        >
+          <FontAwesomeIcon icon={faCheck} />
+          {t("actions.close")}
         </button>
       </ModalActionRow>
       <p className="muted text-right">

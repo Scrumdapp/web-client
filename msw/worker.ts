@@ -11,6 +11,7 @@ import { userCookieHandler } from "./handlers/userCookieHandler.ts";
 import { inviteHandlers } from "./handlers/inviteHandlers.ts";
 import { trendsHandlers } from "./handlers/trendsHandlers.ts";
 import { tribeCheckpointHandlers } from "./handlers/tribeCheckpointHandler.ts";
+import { wsHandlers } from "./handlers/wsHandler.ts";
 
 export const worker = setupWorker(
   ...userHandlers,
@@ -23,4 +24,5 @@ export const worker = setupWorker(
   ...trendsHandlers,
   ...tribeHandlers,
   ...tribeCheckpointHandlers,
+  ...wsHandlers,
 );

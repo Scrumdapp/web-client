@@ -7,7 +7,7 @@ import { IconProp } from "@fortawesome/fontawesome-svg-core";
 
 export default function ModalCancelButton({
   icon = faRotateLeft,
-  labelTranslationKey = "modal.cancel",
+  labelTranslationKey = "actions.cancel",
 }: {
   icon?: IconProp | null;
   labelTranslationKey?: string;

@@ -47,7 +47,7 @@ export default function InviteComponentModal({
     <Modal state={modal}>
       {createdInvite ? (
         <>
-          <h1>{t("invite.modal.header")}</h1>
+          <h1>{t("settings.invite.createPassword")}</h1>
           <InviteLinkResult invite={createdInvite} />
           <ModalActionRow>
             <ActionButton
