@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ModalState } from "../../../js/hooks/useModalState.ts";
 import ModalContext from "./components/ModalContext.tsx";
 import { cn } from "../../../js/utils/tw.ts";
@@ -22,6 +22,7 @@ export default function Modal({
 }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const [contextValue] = useState(() => ({ state, titleId }));
 
   useEffect(() => {
     if (ref.current == null) return;
@@ -42,7 +43,7 @@ export default function Modal({
   if (!state.isOpen) return null;
 
   return (
-    <ModalContext.Provider value={{ state, titleId }}>
+    <ModalContext.Provider value={contextValue}>
       <dialog
         className={cn(
           "flex p-2 backdrop-blur-lg bg-[unset] w-full h-full max-w-screen max-h-screen",
