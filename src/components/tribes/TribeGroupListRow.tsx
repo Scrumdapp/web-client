@@ -72,13 +72,13 @@ const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
 export default memo(function TribeGroupListRow({
   tribeId,
   group,
-  groupUsers,
+  tribeUsers,
   moveUser,
   onUserDeleted,
 }: {
   tribeId: number;
   group: Group;
-  groupUsers: TribeUser[];
+  tribeUsers: TribeUser[];
   moveUser: () => void;
   onUserDeleted: () => void;
 }) {
@@ -114,7 +114,7 @@ export default memo(function TribeGroupListRow({
         <td className=" p-2 border-t border-dotted border-bg4">
           <div className="py-auto h-full flex items-center justify-between">
             {t("tribes.groups.list.userCount", {
-              count: groupUsers.length,
+              count: tribeUsers.length,
             })}
 
             <FontAwesomeIcon
@@ -142,10 +142,10 @@ export default memo(function TribeGroupListRow({
                 />
               </div>
               <ul>
-                {groupUsers.map((user, idx) => (
+                {tribeUsers.map((user, idx) => (
                   <TribeGroupListUserRow
                     key={user.user_id}
-                    isLast={idx === groupUsers.length - 1}
+                    isLast={idx === tribeUsers.length - 1}
                     user={{ ...user, group_id: group.id }}
                     moveUser={moveUser}
                     onUserDeleted={onUserDeleted}

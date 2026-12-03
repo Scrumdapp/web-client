@@ -51,7 +51,7 @@ const TribeGroupList = ({
         </thead>
         <tbody>
           {groups.map((group) => {
-            const groupUsers =
+            const tribeUsers =
               tribeUsersByGroup.find((it) => it.group_id === group.id)?.users ??
               [];
             return group ? (
@@ -59,7 +59,7 @@ const TribeGroupList = ({
                 key={group.id}
                 tribeId={tribeId}
                 group={group}
-                groupUsers={groupUsers}
+                tribeUsers={tribeUsers}
                 moveUser={moveUser}
                 onUserDeleted={onUserDeleted}
               />
