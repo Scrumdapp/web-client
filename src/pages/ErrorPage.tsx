@@ -8,7 +8,7 @@ export default function ErrorPage() {
   return (
     <div className="app-container vertical gap-4">
       <title>{t("title.noPage")}</title>
-      <h1>{t("errors.generic.notFound.title")}</h1>
+      <h1 className="text-center">{t("errors.generic.notFound.title")}</h1>
       <img
         src="https://http.cat/images/404.jpg"
         alt=""

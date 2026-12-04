@@ -55,7 +55,7 @@ export function GroupSidebarMobile({
         to={`/groups/${group.id}/settings`}
         translationKey="actions.navigation.settings"
         icon={faGear}
-        className="text-red"
+        className="text-red-dim"
         onClick={onNavigate}
       />
     </nav>

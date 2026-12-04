@@ -29,6 +29,11 @@
     --color-green-dim:  #98971a;
     --color-yellow-dim: #d79921;
     --color-blue-dim:   #458588;
+
+    /* -deep fills carry --color-fg text and icons at 4.7:1 (WCAG 1.4.3);
+       the bright fills above are only 1.8-2.7:1 with the same text */
+    --color-green-deep: #6f6e13;
+    --color-blue-deep:  #3c7376;
     --color-purple-dim: #b16286;
     --color-aqua-dim:   #689d6a;
     --color-gray-dim:   #a89984;

@@ -51,7 +51,7 @@ export function GroupSidebar() {
         to={`/groups/${group.id}/settings`}
         translationKey="actions.navigation.settings"
         icon={faGear}
-        className="text-red"
+        className="text-red-dim"
       />
     </nav>
   );

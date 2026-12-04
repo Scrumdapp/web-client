@@ -33,7 +33,11 @@ export function SelectOption<T>({
   return (
     <ListboxOption
       value={value}
-      className={cn("btn-attendance-dropdown py-1", optionClassName, className)}
+      className={cn(
+        "btn-attendance-dropdown py-1.5",
+        optionClassName,
+        className,
+      )}
     >
       {children}
     </ListboxOption>
@@ -104,6 +108,21 @@ export function Select<T>({
             )}
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter") return;
+              // Headless UI opens the list from the click Enter produces, but it
+              // cancels that click in its own keypress handler and has no Enter
+              // case in its keydown handler, so Enter never opens the list.
+              // Replay it as Space, which it does handle.
+              event.preventDefault();
+              event.currentTarget.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                  key: " ",
+                  bubbles: true,
+                  cancelable: true,
+                }),
+              );
+            }}
           >
             {buttonContent ?? (
               <span

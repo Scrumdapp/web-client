@@ -61,7 +61,7 @@ export default function Invites({ groupId }: InvitesProps) {
         </div>
         <div className="w-full">
           {invites.length === 0 ? (
-            <p>{t("settings.invite.noinvites")}</p>
+            <p>{t("settings.invite.noInvites")}</p>
           ) : (
             <table className="table">
               <caption className="sr-only">{t("invite.header")}</caption>

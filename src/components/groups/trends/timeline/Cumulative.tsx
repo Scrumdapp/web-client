@@ -228,7 +228,9 @@ function RenderCumulativeTrend({
                 .map((it) => (
                   <div key={it.id}>
                     {t(getAttendanceLabelKeyTrends(it.id))}:{" "}
-                    <span className={it.color + " rounded-md text-bg_h px-1"}>
+                    <span
+                      className={`${it.fill ?? it.color} rounded-md px-1 ${it.fill ? "text-fg" : "text-bg_h"}`}
+                    >
                       {presenceData.get(it.id)}x
                     </span>
                   </div>

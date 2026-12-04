@@ -46,7 +46,7 @@ export default function ReadOnlyCheckpointModal({
               {notes}
             </p>
           ) : (
-            <span className="text-fg4 italic">{t("checkpoint.nonotes")}</span>
+            <span className="text-fg4 italic">{t("checkpoint.noNotes")}</span>
           )}
           <h3 className="mt-2">{t("checkpoint.obstacle")}</h3>
           {obstacle.length > 0 ? (
@@ -55,7 +55,7 @@ export default function ReadOnlyCheckpointModal({
             </p>
           ) : (
             <span className="text-fg4 italic">
-              {t("checkpoint.noobstacles")}
+              {t("checkpoint.noObstacles")}
             </span>
           )}
         </div>

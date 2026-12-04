@@ -1,5 +1,9 @@
 .calendar-table th {
-  @apply border-b-fg border-b-1 font-bold;
+  @apply font-bold;
+}
+
+.calendar-table thead th {
+  @apply border-b-fg border-b-1;
 }
 
 .calendar-table th,
