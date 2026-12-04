@@ -30,7 +30,7 @@ export default {
             "The service is currently unavailable. Please try again later.",
         },
         notFound: {
-          title: "Page not found | Scrumdapp",
+          title: "Page not found",
           description: "The requested page could not be found.",
         },
         unknown: {
@@ -192,7 +192,7 @@ export default {
             "De service is momenteel niet beschikbaar. Probeer het later opnieuw.",
         },
         notFound: {
-          title: "Pagina niet gevonden | Scrumdapp",
+          title: "Pagina niet gevonden",
           description: "De gevraagde pagina is niet gevonden.",
         },
         unknown: {

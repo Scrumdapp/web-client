@@ -46,9 +46,9 @@ export default {
     },
   },
   nl: {
-    action: {
+    actions: {
       addCheckpointName: "Voeg een nieuwe checkpoint naam toe",
-      apply: "Toepassen",
+      apply: "Opslaan",
       cancel: "Annuleer",
       changeBackground: "Wijzig achtergrond",
       close: "Sluiten",

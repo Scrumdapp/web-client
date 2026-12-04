@@ -1,9 +1,7 @@
-import { useId } from "react";
-import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCheck,
-  faChevronDown,
   faClock,
   faKitMedical,
   faXmark,
@@ -13,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { calendarColors } from "../../../js/utils/analyticsColors.ts";
 import type { CalStatus } from "../../../js/utils/analyticsUtils.ts";
 import { Legend } from "./AnalyticsCard.tsx";
+import { Select, SelectOption } from "../../generic/Select.tsx";
 
 const statusIcon: Record<CalStatus, IconDefinition> = {
   present: faCheck,
@@ -33,7 +32,8 @@ interface Props {
 export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
   const { t, i18n } = useTranslation();
   const idPrefix = useId();
-  // Short weekday labels (Mon-Fri) in the current language; 1 Jan 2024 was a Monday
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [tipDismissed, setTipDismissed] = useState(false);
   const weekdayFormat = new Intl.DateTimeFormat(i18n.language, {
     weekday: "short",
   });
@@ -45,6 +45,7 @@ export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
     day: "numeric",
     month: "long",
   });
+
   const statusLabel = (status: CalStatus | null) =>
     status == null ? t("generic.noData") : t(`generic.attendance.${status}`);
 
@@ -65,7 +66,6 @@ export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
           if (cell == null) return <div key={i} />;
           const status =
             cell.checkpoints.find((c) => c.name === checkpoint)?.status ?? null;
-          // Without data for the selected checkpoint, dots show the status of the other checkpoints that day
           const others =
             status == null
               ? cell.checkpoints.filter(
@@ -83,6 +83,29 @@ export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
               tabIndex={0}
               aria-label={`${statusLabel(status)}, ${dateFormat.format(cell.date)}`}
               aria-describedby={`${idPrefix}-${i}`}
+              data-active={activeIndex === i || undefined}
+              data-dismissed={tipDismissed || undefined}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setTipDismissed(true);
+              }}
+              onMouseEnter={() => {
+                setActiveIndex(i);
+                setTipDismissed(false);
+              }}
+              onMouseLeave={() =>
+                setActiveIndex((current) => (current === i ? null : current))
+              }
+              onFocus={() => {
+                setActiveIndex(i);
+                setTipDismissed(false);
+              }}
+              onBlur={() =>
+                setActiveIndex((current) => (current === i ? null : current))
+              }
+              onClick={() => {
+                setActiveIndex(i);
+                setTipDismissed(false);
+              }}
             >
               {/* Icon sized as WCAG "large text" so 3:1 background contrast is sufficient */}
               {/* At least 16x16 px, still recognizable at 200% zoom */}
@@ -170,32 +193,24 @@ export function CheckpointNameSelector({
 }) {
   const { t } = useTranslation();
   return (
-    <Menu as="div" className="relative min-w-0 max-w-full">
-      {/* Long checkpoint names are truncated so the button never grows wider than the card */}
-      <MenuButton
-        className="btn border min-w-32 max-w-full"
-        aria-label={t("analytics.calendarCheckpointAriaLabel")}
-        title={value}
-      >
-        <span className="min-w-0 truncate">{value}</span>
-        <FontAwesomeIcon icon={faChevronDown} className="shrink-0" />
-      </MenuButton>
-      <MenuItems
-        transition
-        className="absolute z-30 mt-2 border rounded-md bg-bg w-full"
-      >
-        {options.map((option) => (
-          <MenuItem
-            key={option}
-            as="button"
-            className="btn w-full"
-            title={option}
-            onClick={() => onChange(option)}
-          >
-            <span className="min-w-0 truncate">{option}</span>
-          </MenuItem>
-        ))}
-      </MenuItems>
-    </Menu>
+    <Select
+      label={t("analytics.calendarCheckpointAriaLabel")}
+      hideLabel
+      value={value}
+      onChange={(v) => {
+        if (v != null) onChange(v);
+      }}
+      buttonContent={
+        <span className="min-w-0 truncate" title={value}>
+          {value}
+        </span>
+      }
+    >
+      {options.map((option) => (
+        <SelectOption key={option} value={option}>
+          {option}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }
