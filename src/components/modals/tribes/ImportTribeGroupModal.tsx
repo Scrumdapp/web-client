@@ -8,12 +8,12 @@ import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi.ts";
 import { useApi } from "../../../js/hooks/api/useApi.ts";
 import { Tribe } from "../../../js/models/tribe.ts";
 import { useApiComponent } from "../../../js/hooks/api/useApiComponent.tsx";
-import { DefaultCheckbox } from "../../DefaultCheckbox.tsx";
 import { useEffect, useState } from "react";
 import { ApiErrorMessage } from "../../generic/FieldApiErrorMessage.tsx";
 import ActionButton from "../../generic/buttons/ActionButton.tsx";
 import { faFileImport } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "../../../js/utils/tw.ts";
+import { Checkbox } from "../../generic/Checkbox.tsx";
 
 export default function ImportTribeGroupModal({
   state,
@@ -79,16 +79,19 @@ export default function ImportTribeGroupModal({
                           : "",
                       )}
                     >
-                      <DefaultCheckbox
-                        name={`group_${group.id}`}
-                        label={group.name}
-                        subLabel={t("tribes.userCount", {
-                          count: group.user_count,
-                        })}
-                        checked={selectedIds.includes(group.id)}
-                        onChange={(e) => toggle(group.id, e.target.checked)}
-                        className="h-full"
-                      />
+                      <label className="flex items-center gap-3 py-1 h-full">
+                        <Checkbox
+                          name={`group_${group.id}`}
+                          checked={selectedIds.includes(group.id)}
+                          onChange={(e) => toggle(group.id, e.target.checked)}
+                        />
+                        <span className="flex flex-1 justify-between">
+                          <span>{group.name}</span>
+                          <span className="text-sm text-fg3">
+                            {t("tribes.userCount", { count: group.user_count })}
+                          </span>
+                        </span>
+                      </label>
                     </li>
                   ))}
                 </ul>
