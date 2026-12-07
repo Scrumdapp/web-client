@@ -41,7 +41,9 @@ export function CalendarDate({
   return (
     <td className={`${isDateInMonth ? "" : "outside-month"}`}>
       {isFuture ? (
-        <div className={`dropdown ${isWeekendDay ? "weekend-day" : ""}`}>
+        <div
+          className={`dropdown calendar-day ${isWeekendDay ? "weekend-day" : ""}`}
+        >
           <time dateTime={myScrumdappDate} aria-label={dateLabel}>
             {myDate.getUTCDate()}
           </time>
