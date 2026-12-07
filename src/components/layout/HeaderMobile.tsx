@@ -48,7 +48,12 @@ export default function HeaderMobile() {
 
           <h2 className="hidden md:flex gap-4">
             {links.map((link, i) => (
-              <Link key={i} to={link.to} className="btn py-1!">
+              <Link
+                key={i}
+                to={link.to}
+                aria-label={link.label}
+                className="btn py-1!"
+              >
                 {link.label}
               </Link>
             ))}

@@ -13,7 +13,7 @@ function LanguageSwitch() {
   return (
     <div
       role="group"
-      aria-label={t("header.language")}
+      aria-label={t("generic.language")}
       className="flex horizontal gap-4 justify-center items-center mb-2"
     >
       {(Object.keys(lngs) as LngKey[]).map((lng) => {

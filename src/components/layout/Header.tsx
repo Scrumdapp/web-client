@@ -44,6 +44,7 @@ export default function Header() {
                 key={i}
                 to={link.to}
                 target={link.target}
+                aria-label={link.label}
                 className="btn py-1!"
               >
                 {link.label}
