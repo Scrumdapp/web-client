@@ -62,18 +62,20 @@ export function CheckpointSession({
           </div>
         </button>
         <div className="flex items-center gap-3">
-          <button
-            className="btn border"
-            onClick={() =>
-              getCheckpointSessions
-                .runCommand(session.groupId, session.id)
-                .catch(console.error)
-            }
-            disabled={getCheckpointSessions.loading}
-          >
-            <FontAwesomeIcon icon={faArrowsRotate} className="text-blue" />{" "}
-            {t("actions.refresh")}
-          </button>
+          {!locked && (
+            <button
+              className="btn border"
+              onClick={() =>
+                getCheckpointSessions
+                  .runCommand(session.groupId, session.id)
+                  .catch(console.error)
+              }
+              disabled={getCheckpointSessions.loading}
+            >
+              <FontAwesomeIcon icon={faArrowsRotate} className="text-blue" />{" "}
+              {t("actions.refresh")}
+            </button>
+          )}
         </div>
       </div>
       <CheckpointTimer session={session} onLocked={() => setLocked(true)} />

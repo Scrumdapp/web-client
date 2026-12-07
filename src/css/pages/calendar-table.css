@@ -29,7 +29,7 @@
 }
 
 .calendar-table .highlight {
-  @apply bg-green-dim/50 hover:bg-green-dim/60 font-bold ring-1 ring-green text-fg;
+  @apply bg-green-dim/50 hover:bg-green-dim/60 font-bold text-fg;
 }
 
 .calendar-table .today {
