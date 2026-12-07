@@ -16,7 +16,7 @@ type CreateInviteProps = {
   onCreated: (invite: InviteResponse) => void;
 };
 
-const CreateInviteForm = ({
+export const CreateInviteForm = ({
   groupId,
   formId,
   onCreated,
@@ -73,10 +73,10 @@ const CreateInviteForm = ({
   );
 };
 
-function InviteLinkResult({ invite }: { invite: InviteResponse }) {
+export function InviteLinkResult({ invite }: { invite: InviteResponse }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 my-3 sm:my-3">
       <p>{t("settings.invite.modal.text")}</p>
       <span className="write-section block p-2! truncate">
         {inviteLink(invite)}
@@ -90,4 +90,16 @@ function InviteLinkResult({ invite }: { invite: InviteResponse }) {
   );
 }
 
-export { CreateInviteForm, InviteLinkResult };
+export function CopyFeedback({ copied }: { copied: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <div className="mr-auto">
+      <p
+        aria-live="polite"
+        className="sr-only sm:not-sr-only text-sm text-green"
+      >
+        {copied && t("settings.invite.modal.success")}
+      </p>
+    </div>
+  );
+}

@@ -6,13 +6,13 @@ import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import { ModalState } from "../../js/hooks/useModalState.ts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import useTempState from "../../js/hooks/useTempState.ts";
 import { InviteResponse } from "../../js/models/invites.tsx";
 import {
+  CopyFeedback,
   CreateInviteForm,
   InviteLinkResult,
 } from "../groups/settings/invites/CreateInviteForm.tsx";
-import { inviteLink } from "../../js/utils/invite.ts";
+import { useCopyInvite } from "../../js/hooks/useCopyInvite.ts";
 
 type InviteComponentModalProps = {
   modal: ModalState;
@@ -29,7 +29,6 @@ export default function InviteComponentModal({
   const [createdInvite, setCreatedInvite] = useState<InviteResponse | null>(
     null,
   );
-  const [copied, setCopied] = useTempState(false);
   const FORM_ID = `group-${groupId}-invite`;
 
   const handleCreated = (invite: InviteResponse) => {
@@ -37,11 +36,7 @@ export default function InviteComponentModal({
     onCreated();
   };
 
-  const handleCopy = () => {
-    if (!createdInvite) return;
-    navigator.clipboard.writeText(inviteLink(createdInvite));
-    setCopied(true);
-  };
+  const { copy, isCopied } = useCopyInvite();
 
   return (
     <Modal state={modal}>
@@ -50,12 +45,15 @@ export default function InviteComponentModal({
           <h1>{t("settings.invite.createPassword")}</h1>
           <InviteLinkResult invite={createdInvite} />
           <ModalActionRow>
+            <CopyFeedback copied={isCopied(createdInvite)} />
             <ActionButton
-              icon={copied ? faCheck : faCopy}
+              icon={isCopied(createdInvite) ? faCheck : faCopy}
               labelTranslationKey={
-                copied ? "settings.invite.modal.copied" : "actions.copy"
+                isCopied(createdInvite)
+                  ? "settings.invite.modal.copied"
+                  : "actions.copy"
               }
-              onClick={handleCopy}
+              onClick={() => copy(createdInvite)}
             />
             <ModalCancelButton icon={null} labelTranslationKey="actions.done" />
           </ModalActionRow>

@@ -6,6 +6,7 @@ import ModalCancelButton from "../../generic/modal/components/ModalCancelButton"
 import { useTranslation } from "react-i18next";
 import { Group } from "../../../js/models/group";
 import {
+  CopyFeedback,
   CreateInviteForm,
   InviteLinkResult,
 } from "../../groups/settings/invites/CreateInviteForm";
@@ -15,9 +16,9 @@ import { useEffect, useState } from "react";
 import { LoadScreen } from "../../generic/LoadScreen";
 import { InviteResponse } from "../../../js/models/invites";
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
-import useTempState from "../../../js/hooks/useTempState";
 import IconButton from "../../generic/buttons/IconButton";
 import ActionButton from "../../generic/buttons/ActionButton";
+import { useCopyInvite } from "../../../js/hooks/useCopyInvite";
 
 const AddUsersToTribeModal = ({
   state,
@@ -27,7 +28,6 @@ const AddUsersToTribeModal = ({
   group: Group;
 }) => {
   const { t } = useTranslation();
-  const [copiedId, setCopiedId] = useTempState<number>(null);
   const [createdInvite, setCreatedInvite] = useState<InviteResponse | null>(
     null,
   );
@@ -39,11 +39,7 @@ const AddUsersToTribeModal = ({
     getGroupInvites.runCommand(group.id);
   }, [group.id]);
 
-  const handleCopyInviteLink = (invite: InviteResponse) => {
-    const link = `${window.location.origin}/invites/${invite.id}?token=${invite.token}`;
-    navigator.clipboard.writeText(link);
-    setCopiedId(invite.id);
-  };
+  const { copy, isCopied } = useCopyInvite();
 
   const invites =
     getGroupInvites.data?.filter(
@@ -57,9 +53,9 @@ const AddUsersToTribeModal = ({
     >
       <span>{new Date(invite.expiresAt).toLocaleString()}</span>
       <IconButton
-        onClick={() => handleCopyInviteLink(invite)}
-        icon={copiedId === invite.id ? faCheck : faCopy}
-        iconClassName={copiedId === invite.id ? "text-green" : "text-blue"}
+        onClick={() => copy(invite)}
+        icon={isCopied(invite) ? faCheck : faCopy}
+        iconClassName={isCopied(invite) ? "text-green" : "text-blue"}
       />
     </li>
   );
@@ -70,7 +66,7 @@ const AddUsersToTribeModal = ({
 
   return (
     <Modal state={state}>
-      <div className="space-y-5">
+      <div>
         <ModalHeadText>
           {t("tribes.groups.users.modal.header", { groupName: group.name })}
         </ModalHeadText>
@@ -81,7 +77,7 @@ const AddUsersToTribeModal = ({
             {getGroupInvites.loading ? (
               <LoadScreen />
             ) : invites?.length > 0 ? (
-              <div>
+              <div className="mt-5">
                 <h4>{t("settings.invite.header")}</h4>
                 <div className="mt-2 text-fg4 px-2">
                   <span>{t("settings.invite.expire")}</span>
@@ -92,7 +88,7 @@ const AddUsersToTribeModal = ({
                 </ul>
               </div>
             ) : null}
-            <div>
+            <div className="mt-5">
               <h4>{t("actions.newInvite")}</h4>
               <CreateInviteForm
                 formId={FORM_ID}
@@ -105,14 +101,15 @@ const AddUsersToTribeModal = ({
         <ModalActionRow>
           {createdInvite ? (
             <>
+              <CopyFeedback copied={isCopied(createdInvite)} />
               <ActionButton
-                icon={copiedId === createdInvite.id ? faCheck : faCopy}
+                icon={isCopied(createdInvite) ? faCheck : faCopy}
                 labelTranslationKey={
-                  copiedId === createdInvite.id
+                  isCopied(createdInvite)
                     ? "settings.invite.modal.copied"
                     : "actions.copy"
                 }
-                onClick={() => handleCopyInviteLink(createdInvite)}
+                onClick={() => copy(createdInvite)}
               />
               <ModalCancelButton
                 icon={null}
