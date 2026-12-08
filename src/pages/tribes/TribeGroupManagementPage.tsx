@@ -44,7 +44,7 @@ export function TribeGroupManagementPage() {
 
   return (
     <div className="vertical gap-4">
-      <title>{t("titles.groupManagement")}</title>
+      <title>{t("title.groupManagement")}</title>
       <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
         <h2>{t("groupManagement.header")}</h2>
         <div className="w-full flex items-center gap-2 sm:w-fit">
