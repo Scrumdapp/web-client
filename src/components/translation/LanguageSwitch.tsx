@@ -24,7 +24,7 @@ function LanguageSwitch() {
             lang={lng}
             aria-pressed={isActive}
             className={`hover:cursor-pointer p-2 rounded-lg transition duration-200 ease-in-out ${
-              isActive ? "bg-bg2 scale-115" : "hover:bg-bg1"
+              isActive ? "bg-bg2" : "hover:bg-bg1"
             }`}
             type="button"
             aria-label={lngs[lng].nativeName}
