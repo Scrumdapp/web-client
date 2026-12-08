@@ -3,7 +3,7 @@ import { useTribe } from "../../js/context/tribe/useTribe";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFileImport, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { useModalState } from "../../js/hooks/useModalState";
-import { CreateGroupModal } from "../../components/modals/CreateGroupModal";
+import { CreateTribeGroupModal } from "../../components/modals/CreateGroupModals.tsx";
 import TribeGroupList from "../../components/tribes/TribeGroupList";
 import ActionButton from "../../components/generic/buttons/ActionButton";
 import { useCallback, useEffect } from "react";
@@ -86,11 +86,7 @@ export function TribeGroupManagementPage() {
           </p>
         </div>
       )}
-      <CreateGroupModal
-        state={createGroupModalState}
-        scope="tribe"
-        tribeId={tribe.id}
-      />
+      <CreateTribeGroupModal state={createGroupModalState} tribeId={tribe.id} />
       <ImportTribeGroupModal
         state={importGroupsModalState}
         tribe={tribe}

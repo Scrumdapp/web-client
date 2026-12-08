@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
-import { useApi } from "../../js/hooks/api/useApi";
+import { useEffect, useState } from "react";
 import { ModalState } from "../../js/hooks/useModalState";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
@@ -11,23 +9,26 @@ import { useTranslation } from "react-i18next";
 import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { CreateGroup } from "../../js/models/group";
+import { ApiError } from "../../js/hooks/api/apiError";
 
-export function CreateGroupModal({
+export function CreateGroupModalShell({
   state,
-  scope = "group",
-  tribeId,
+  onSubmit,
+  loading,
+  error,
 }: {
   state: ModalState;
-  scope: "tribe" | "group";
-  tribeId?: number;
+  onSubmit: (group: CreateGroup) => Promise<unknown>;
+  loading: boolean;
+  error: ApiError | null;
 }) {
   const { t } = useTranslation();
   const [name, setName] = useState("");
-  const createGroupCommand = useApi(
-    scope === "tribe"
-      ? ScrumdappApi.createTribeGroup()
-      : ScrumdappApi.createGroup(),
-  );
+
+  useEffect(() => {
+    if (!state.isOpen) setName("");
+  }, [state.isOpen]);
 
   return (
     <Modal state={state}>
@@ -36,19 +37,10 @@ export function CreateGroupModal({
         id="create-group-form"
         onSubmit={(e) => {
           e.preventDefault();
-
-          if (createGroupCommand.loading) return;
-
-          createGroupCommand
-            .runCommand(
-              {
-                name,
-              },
-              tribeId,
-            )
-            .then(() => {
-              state.accept();
-            });
+          if (loading) return;
+          onSubmit({ name })
+            .then(() => state.accept())
+            .catch(() => {});
         }}
       >
         <input
@@ -61,10 +53,7 @@ export function CreateGroupModal({
           onChange={(e) => setName(e.target.value)}
           required
         />
-        <FieldApiErrorMessage
-          errors={createGroupCommand.error?.errors ?? null}
-          field="name"
-        />
+        <FieldApiErrorMessage errors={error?.errors ?? null} field="name" />
       </form>
 
       <ModalActionRow>
@@ -75,11 +64,11 @@ export function CreateGroupModal({
           disabled={!name}
           className="btn border btn-secondary"
         >
-          {createGroupCommand.loading ? (
+          {loading ? (
             <LoadScreen />
           ) : (
             <>
-              <FontAwesomeIcon icon={faCheck} /> {t("actions.submit")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.create")}
             </>
           )}
         </button>
