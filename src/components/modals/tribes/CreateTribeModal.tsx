@@ -19,7 +19,7 @@ export function CreateTribeModal({ state }: { state: ModalState }) {
 
   return (
     <Modal state={state} className="mx-auto max-w-xs">
-      <ModalHeadText>{t("tribes.newtribe")}</ModalHeadText>
+      <ModalHeadText>{t("actions.newTribe")}</ModalHeadText>
       <form
         id="create-tribe-form"
         onSubmit={(e) => {
@@ -34,8 +34,8 @@ export function CreateTribeModal({ state }: { state: ModalState }) {
       >
         <input
           type="text"
-          placeholder={t("tribes.createtribe")}
-          alt={t("tribes.createtribe")}
+          placeholder={t("tribes.createTribePlaceholder")}
+          alt={t("tribes.createTribePlaceholder")}
           className="write-section mb-4 w-full!"
           value={name}
           maxLength={30}
@@ -60,7 +60,7 @@ export function CreateTribeModal({ state }: { state: ModalState }) {
             <LoadScreen />
           ) : (
             <>
-              <FontAwesomeIcon icon={faCheck} /> {t("tribes.submit")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.create")}
             </>
           )}
         </button>

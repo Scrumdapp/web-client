@@ -9,8 +9,6 @@ export default {
       searchAlt: "Search here for groups",
       createGroup: "Group Name",
       image: "Group image for {{groupname}}",
-      submit: "Submit",
-      userCount: "{{count}} members",
     },
   },
   nl: {
@@ -23,8 +21,6 @@ export default {
       searchAlt: "Zoek hier naar groepen",
       createGroup: "Groep Naam",
       image: "Groepsafbeelding voor {{groupname}}",
-      submit: "Maak aan",
-      userCount: "{{count}} leden",
     },
   },
 };

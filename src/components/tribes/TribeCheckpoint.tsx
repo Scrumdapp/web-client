@@ -54,7 +54,7 @@ function TribeCheckpoint({
         </button>
       </div>
       <p className="text-fg2">
-        {t("tribes.checkpoint.checkpointTitleDescription", {
+        {t("tribes.checkpointDescription", {
           activeGroupCount: session.group_sessions?.filter(
             (g) => g.session !== null,
           )?.length,

@@ -58,20 +58,20 @@ export default function MoveTribeUserModal({
     <Modal state={state}>
       <div className="space-y-5">
         <ModalHeadText>
-          {t("tribes.groups.users.move.header", {
+          {t("groupManagement.moveUser.header", {
             userName: groupUser.first_name,
           })}
         </ModalHeadText>
         {availableGroups.length === 0 ? (
           <p className="text-fg3">
-            {t("tribes.groups.users.move.noGroups", {
+            {t("groupManagement.moveUser.noGroups", {
               userName: groupUser.first_name,
             })}
           </p>
         ) : (
           <>
             <p>
-              {t("tribes.groups.users.move.description", {
+              {t("groupManagement.moveUser.description", {
                 userName: groupUser.first_name,
               })}
             </p>
@@ -97,7 +97,7 @@ export default function MoveTribeUserModal({
                     <span className="flex flex-1 justify-between">
                       <span>{group.name}</span>
                       <span className="text-sm text-fg3">
-                        {t("tribes.userCount", { count: group.users.length })}
+                        {t("generic.userCount", { count: group.users.length })}
                       </span>
                     </span>
                   </label>
@@ -113,7 +113,7 @@ export default function MoveTribeUserModal({
           <ActionButton
             onClick={handleApply}
             disabled={moveTribeUser.loading || !selectedGroupId}
-            labelTranslationKey="tribes.groups.users.move.submit"
+            labelTranslationKey="actions.move"
             icon={faArrowRightArrowLeft}
           />
         </ModalActionRow>

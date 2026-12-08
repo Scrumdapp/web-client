@@ -51,7 +51,7 @@ export default function ImportTribeGroupModal({
     <Modal state={state}>
       <div className="space-y-5">
         <ModalHeadText>
-          {t("tribes.groups.modal.import.header", { tribeName: tribe.name })}
+          {t("groupManagement.import.header", { tribeName: tribe.name })}
         </ModalHeadText>
         <GetGroupsComponent input={[]}>
           {(groups) => {
@@ -61,13 +61,13 @@ export default function ImportTribeGroupModal({
             if (available.length === 0)
               return (
                 <p className="text-fg3">
-                  {t("tribes.groups.modal.import.noGroups")}
+                  {t("groupManagement.import.noGroups")}
                 </p>
               );
 
             return (
               <>
-                <p>{t("tribes.groups.modal.import.description")}</p>
+                <p>{t("groupManagement.import.description")}</p>
                 <ul className="flex flex-col">
                   {available.map((group, idx) => (
                     <li
@@ -88,7 +88,9 @@ export default function ImportTribeGroupModal({
                         <span className="flex flex-1 justify-between">
                           <span>{group.name}</span>
                           <span className="text-sm text-fg3">
-                            {t("tribes.userCount", { count: group.user_count })}
+                            {t("generic.userCount", {
+                              count: group.user_count,
+                            })}
                           </span>
                         </span>
                       </label>
@@ -106,7 +108,7 @@ export default function ImportTribeGroupModal({
           <ActionButton
             onClick={handleApply}
             disabled={addGroups.loading || selectedIds.length === 0}
-            labelTranslationKey="tribes.groups.modal.import.submit"
+            labelTranslationKey="actions.import"
             icon={faFileImport}
           />
         </ModalActionRow>

@@ -22,8 +22,8 @@ export function TribeCard({ tribe }: TribeCardProps) {
         <p className="text-lg">{tribe.name}</p>
 
         <span className="text-sm text-fg3">
-          {t("tribes.groupCount", { count: tribe.group_count })} •{" "}
-          {t("tribes.userCount", { count: tribe.user_count })}
+          {t("generic.groupCount", { count: tribe.group_count })} •{" "}
+          {t("generic.userCount", { count: tribe.user_count })}
         </span>
       </div>
     </div>

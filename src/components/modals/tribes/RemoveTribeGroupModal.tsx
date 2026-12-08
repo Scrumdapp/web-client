@@ -37,10 +37,12 @@ export function RemoveTribeGroupModal({
   return (
     <Modal state={state}>
       <ModalHeadText>
-        {t("tribes.groups.modal.remove.header", { groupName: groupName })}
+        {t("groupManagement.remove.header", { groupName: groupName })}
       </ModalHeadText>
       <p className="mb-4">
-        {t("tribes.groups.modal.remove.description", { groupName: groupName })}
+        {t("groupManagement.remove.description", {
+          groupName: groupName,
+        })}
       </p>
       <ApiErrorMessage error={removeGroupFromTribe.error} />
 
@@ -52,7 +54,7 @@ export function RemoveTribeGroupModal({
           disabled={removeGroupFromTribe.loading}
         >
           <FontAwesomeIcon icon={faTrashCan} />
-          {t("tribes.groups.modal.remove.confirm")}
+          {t("actions.remove")}
         </button>
       </ModalActionRow>
     </Modal>

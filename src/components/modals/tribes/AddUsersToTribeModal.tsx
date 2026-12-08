@@ -68,7 +68,7 @@ const AddUsersToTribeModal = ({
     <Modal state={state}>
       <div>
         <ModalHeadText>
-          {t("tribes.groups.users.modal.header", { groupName: group.name })}
+          {t("actions.addMembersToGroup", { groupName: group.name })}
         </ModalHeadText>
         {createdInvite ? (
           <InviteLinkResult invite={createdInvite} />

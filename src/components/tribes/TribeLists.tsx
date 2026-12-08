@@ -45,7 +45,7 @@ export function TribeLists({
         </ul>
       ) : (
         !onlyArchivedMatches && (
-          <p className="text-fg2">{t("tribes.notribes")}</p>
+          <p className="text-fg2">{t("tribes.noresults")}</p>
         )
       )}
 

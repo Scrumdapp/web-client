@@ -19,10 +19,10 @@ const TribeGroupList = ({
         <thead>
           <tr className="h-12">
             <th className="w-2/3 sm:w-1/3 p-1 md:p-2 text-left">
-              {t("tribes.groups.list.group")}
+              {t("groupManagement.list.group")}
             </th>
             <th className="w-1/3 sm:w-2/3 p-1 md:p-2 text-left border-l border-l-bg4 border-dotted truncate">
-              {t("tribes.groups.list.users")}
+              {t("groupManagement.list.users")}
             </th>
           </tr>
         </thead>

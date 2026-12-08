@@ -124,7 +124,7 @@ export default memo(function TribeGroupListRow({
         </td>
         <td className=" p-2 border-t border-dotted border-bg4">
           <div className="py-auto h-full flex items-center justify-between">
-            {t("tribes.groups.list.userCount", {
+            {t("generic.userCount", {
               count: tribeUsers.length,
             })}
 
@@ -143,9 +143,9 @@ export default memo(function TribeGroupListRow({
           <Collapse open={isExpanded}>
             <div className="bg-bg pt-2 p-4 mb-4 rounded-b-md">
               <div className="flex items-center justify-between py-2">
-                <h4>{t("tribes.groups.list.users")}</h4>
+                <h4>{t("groupManagement.list.users")}</h4>
                 <ActionButton
-                  labelTranslationKey="tribes.groups.list.add"
+                  labelTranslationKey="actions.addMembers"
                   icon={faPlus}
                   onClick={() => {
                     addUsersModalState.open();
@@ -167,7 +167,7 @@ export default memo(function TribeGroupListRow({
               <div className="w-full flex items-center justify-center">
                 <IconButton
                   icon={faTrashCan}
-                  labelTranslationKey="tribes.groups.delete"
+                  labelTranslationKey="actions.removeGroupFromTribe"
                   onClick={() => removeGroupModalState.open()}
                   className="text-red"
                 />

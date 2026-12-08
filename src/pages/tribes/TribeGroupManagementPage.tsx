@@ -44,9 +44,9 @@ export function TribeGroupManagementPage() {
 
   return (
     <div className="vertical gap-4">
-      <title>{t("tribes.groups.title")}</title>
+      <title>{t("titles.groupManagement")}</title>
       <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
-        <h2>{t("tribes.groups.header")}</h2>
+        <h2>{t("groupManagement.header")}</h2>
         <div className="w-full flex items-center gap-2 sm:w-fit">
           <button
             onClick={importGroupsModalState.open}
@@ -54,10 +54,10 @@ export function TribeGroupManagementPage() {
           >
             <FontAwesomeIcon icon={faFileImport} />
 
-            {t("tribes.groups.import")}
+            {t("actions.importGroups")}
           </button>
           <ActionButton
-            labelTranslationKey="groups.newgroup"
+            labelTranslationKey="actions.newGroup"
             icon={faPlus}
             onClick={createGroupModalState.open}
             className="w-1/2 sm:w-fit"
@@ -67,9 +67,9 @@ export function TribeGroupManagementPage() {
       {groups && groups.length > 0 ? (
         <div className="card p-4">
           <div className="flex justify-between">
-            <h2>{t("tribes.groups.list.header")}</h2>
+            <h2>{t("groupManagement.list.header")}</h2>
             <span className="text-fg3 text-sm">
-              {t("tribes.groups.list.groupCount", { count: groups.length })}
+              {t("generic.groupCount", { count: groups.length })}
             </span>
           </div>
           <hr className="mt-2 mr-0" />
@@ -81,9 +81,9 @@ export function TribeGroupManagementPage() {
         </div>
       ) : (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
-          <h2>{t("tribes.groups.noResults.title")}</h2>
+          <h2>{t("groupManagement.noResults.title")}</h2>
           <p className="text-center">
-            {t("tribes.groups.noResults.description")}
+            {t("groupManagement.noResults.description")}
           </p>
         </div>
       )}
