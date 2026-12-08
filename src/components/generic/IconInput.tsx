@@ -3,6 +3,7 @@ import {
   FontAwesomeIcon,
   FontAwesomeIconProps,
 } from "@fortawesome/react-fontawesome";
+import { cn } from "../../js/utils/tw.ts";
 
 export type IconInputProps = React.DetailedHTMLProps<
   React.InputHTMLAttributes<HTMLInputElement>,
@@ -15,24 +16,29 @@ export type IconInputProps = React.DetailedHTMLProps<
 export function IconInput({
   icon,
   iconProps = {},
+  alt,
   className,
   ...inputProps
 }: IconInputProps) {
-  // @ts-ignore
-  iconProps.icon = icon;
-  iconProps.className =
-    "absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" +
-    (iconProps.className ?? "");
-  iconProps.size = iconProps.size ?? "lg";
+  const resolvedIconProps: FontAwesomeIconProps = {
+    ...iconProps,
+    icon,
+    className: cn(
+      "absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none",
+      iconProps.className,
+    ),
+    size: iconProps.size ?? "lg",
+    "aria-hidden": true,
+  };
 
   return (
     <div className="relative">
       <input
-        className={`write-section pr-9! ${className ?? ""}`}
+        className={cn("write-section pr-9!", className)}
+        aria-label={alt}
         {...inputProps}
       />
-      {/* @ts-ignore */}
-      <FontAwesomeIcon {...iconProps} />
+      <FontAwesomeIcon {...resolvedIconProps} />
     </div>
   );
 }

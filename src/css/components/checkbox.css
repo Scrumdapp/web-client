@@ -7,23 +7,23 @@
 }
 
 .checkmark {
-  @apply transition duration-150 absolute top-0 bottom-0 right-0 w-6 h-6 bg-red-dim border rounded-md flex;
+  @apply transition duration-150 absolute top-0 bottom-0 right-0 w-6 h-6 bg-red-deep border rounded-md flex;
 }
 
 .checkbox-container input:checked ~ .checkmark {
-  @apply bg-green-dim;
+  @apply bg-green-deep;
 }
 
 .checkbox-container:hover input ~ .checkmark {
-  @apply bg-red;
+  @apply bg-red-deep/75;
 }
 
 .checkbox-container:hover input:checked ~ .checkmark {
-  @apply bg-green;
+  @apply bg-green-deep/75;
 }
 
-.checkbox-container input:focus ~ .checkmark {
-  @apply outline-fg outline-dotted outline-2;
+.checkbox-container input:focus-visible ~ .checkmark {
+  @apply outline-fg outline-dotted outline-2 outline-offset-2;
 }
 
 .checkmark > * {

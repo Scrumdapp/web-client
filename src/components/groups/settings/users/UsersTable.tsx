@@ -7,16 +7,21 @@ export function UsersTable() {
   const groupUsers = useGroupUsers();
 
   return (
-    <div className="card">
+    <div id="members" tabIndex={-1} className="card">
       <h3>{t("settings.users.title")}</h3>
       <table className="table-fixed">
+        <caption className="sr-only">{t("settings.users.title")}</caption>
         <thead>
           <tr>
-            <th className="text-left p-2">{t("settings.users.name")}</th>
-            <th className="text-left p-2">
+            <th scope="col" className="text-left p-2">
+              {t("settings.users.name")}
+            </th>
+            <th scope="col" className="text-left p-2">
               {t("settings.users.ghost.labelTable")}
             </th>
-            <th className="text-right p-2">{t("settings.users.actions")}</th>
+            <th scope="col" className="text-right p-2">
+              {t("settings.users.actions")}
+            </th>
           </tr>
         </thead>
         <tbody>
