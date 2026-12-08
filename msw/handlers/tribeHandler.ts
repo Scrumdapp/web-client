@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw";
-import { Tribe, TribeGroupUsers } from "../../src/js/models/tribe";
+import { Tribe, TribeGroup } from "../../src/js/models/tribe";
 import { groupData } from "./groupHandlers";
 import { groupUserData } from "./groupUserHandler";
 
@@ -87,7 +87,7 @@ export const tribeHandlers = [
       },
     );
   }),
-  http.get("/api/tribes/:tid/users", ({ params }) => {
+  http.get("/api/tribes/:tid/groups", ({ params }) => {
     const tribe = tribeData.find(
       (t) => t.id === parseInt(params.tid as string),
     );
@@ -104,9 +104,10 @@ export const tribeHandlers = [
         },
       );
 
-    return HttpResponse.json<TribeGroupUsers[]>(
+    return HttpResponse.json<TribeGroup[]>(
       tribe.groups.map((group) => ({
-        group_id: group.id,
+        id: group.id,
+        name: group.name,
         users: (
           groupUserData.find((it) => it.groupId === group.id)?.users ?? []
         ).map(({ user_id, first_name, last_name }) => ({

@@ -4,7 +4,6 @@ import ModalHeadText from "../../generic/modal/components/ModalHeadText";
 import ModalActionRow from "../../generic/modal/components/ModalActionRow";
 import ModalCancelButton from "../../generic/modal/components/ModalCancelButton";
 import { useTranslation } from "react-i18next";
-import { Group } from "../../../js/models/group";
 import {
   CopyFeedback,
   CreateInviteForm,
@@ -19,13 +18,14 @@ import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import IconButton from "../../generic/buttons/IconButton";
 import ActionButton from "../../generic/buttons/ActionButton";
 import { useCopyInvite } from "../../../js/hooks/useCopyInvite";
+import { TribeGroup } from "../../../js/models/tribe";
 
 const AddUsersToTribeModal = ({
   state,
   group,
 }: {
   state: ModalState;
-  group: Group;
+  group: TribeGroup;
 }) => {
   const { t } = useTranslation();
   const [createdInvite, setCreatedInvite] = useState<InviteResponse | null>(

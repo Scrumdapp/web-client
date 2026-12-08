@@ -3,24 +3,24 @@ import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import {
-  Tribe,
   TribeCheckpoint as TribeCheckpointInterface,
+  TribeGroup,
 } from "../../js/models/tribe";
 import TribeCheckpointTable from "./TribeCheckpointTable";
 import { Collapse } from "../generic/Collapse";
 
 function TribeCheckpoint({
-  tribe,
   session,
   groupCount,
   userCount,
   isMostRecent,
+  groups,
 }: {
-  tribe: Tribe;
   session: TribeCheckpointInterface;
   groupCount: number;
   userCount: number;
   isMostRecent?: boolean;
+  groups: TribeGroup[];
 }) {
   const { t } = useTranslation();
 
@@ -66,8 +66,8 @@ function TribeCheckpoint({
       <Collapse open={isExpanded}>
         <hr className="mt-2 mr-0" />
         <TribeCheckpointTable
-          tribe={tribe}
           groupSessions={session.group_sessions}
+          groups={groups}
         />
       </Collapse>
     </div>

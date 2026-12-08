@@ -31,6 +31,10 @@ export function TribeCheckpointPage({
   next.setDate(next.getDate() + 1);
   const nextDate = toScrumdappDate(next);
 
+  const getTribeGroups = useApi(ScrumdappApi.getTribeGroups(), {
+    fetchOnCreated: [tribe.id],
+  });
+
   const getTribeCheckpoints = useApi(ScrumdappApi.getTribeCheckpoints(), {
     fetchOnCreated: [tribe.id, date],
   });
@@ -77,11 +81,11 @@ export function TribeCheckpointPage({
           {checkpointSessions.map((session, index) => (
             <div key={session.session_name} className="w-full">
               <TribeCheckpoint
-                tribe={tribe}
                 session={session}
                 groupCount={tribe.group_count}
                 userCount={tribe.user_count}
                 isMostRecent={index === 0}
+                groups={getTribeGroups.data ?? []}
               />
             </div>
           ))}

@@ -18,17 +18,17 @@ import { Checkbox } from "../../generic/Checkbox.tsx";
 export default function ImportTribeGroupModal({
   state,
   tribe,
+  tribeGroupIds,
 }: {
   state: ModalState;
   tribe: Tribe;
+  tribeGroupIds: number[];
 }) {
   const { t } = useTranslation();
 
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const GetGroupsComponent = useApiComponent(ScrumdappApi.getGroups());
   const addGroups = useApi(ScrumdappApi.addGroupsToTribe());
-
-  const tribeGroupIds = tribe.groups.map((it) => it.id);
 
   const toggle = (groupId: number, checked: boolean) => {
     setSelectedIds((prev) =>

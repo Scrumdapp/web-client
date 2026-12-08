@@ -5,7 +5,7 @@ import {
   PartialTribe,
   TribeCheckpoint,
   TribeCheckpointDates,
-  TribeGroupUsers,
+  TribeGroup,
 } from "../../../models/tribe.ts";
 import { SessionDates } from "../../../models/checkpoint.ts";
 import { CreateGroup, Group } from "../../../models/group.ts";
@@ -40,9 +40,9 @@ export function getTribe() {
   });
 }
 
-export function getTribeUsers() {
-  return createProcessor("getTribeUsers", (tribeId: number) => {
-    return makeApiRequest<TribeGroupUsers[]>("GET", "/tribes/{id}/users", {
+export function getTribeGroups() {
+  return createProcessor("getTribeGroups", (tribeId: number) => {
+    return makeApiRequest<TribeGroup[]>("GET", "/tribes/{id}/groups", {
       params: { "{id}": tribeId.toString() },
     });
   });

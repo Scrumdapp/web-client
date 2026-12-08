@@ -9,29 +9,28 @@ import { useTranslation } from "react-i18next";
 import { useApi } from "../../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi";
 import { ApiErrorMessage } from "../../generic/FieldApiErrorMessage";
-import { useRefreshTribe } from "../../../js/context/tribe/useTribe";
 
 export function RemoveTribeGroupModal({
   state,
   tribeId,
   groupId,
   groupName,
+  onRemoved,
 }: {
   state: ModalState;
   tribeId: number;
   groupId: number;
   groupName: string;
+  onRemoved: () => void;
 }) {
   const removeGroupFromTribe = useApi(ScrumdappApi.removeGroupFromTribe());
 
   const { t } = useTranslation();
 
-  const refreshTribe = useRefreshTribe();
-
   const removeGroup = () => {
     removeGroupFromTribe.runCommand(tribeId, groupId).then(() => {
       state.close();
-      refreshTribe();
+      onRemoved();
     });
   };
 

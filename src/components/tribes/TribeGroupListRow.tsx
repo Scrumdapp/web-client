@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
-import { Group, PartialGroupUser } from "../../js/models/group";
-import { TribeUser } from "../../js/models/tribe";
+import { PartialGroupUser } from "../../js/models/group";
+import { TribeGroup, TribeUser } from "../../js/models/tribe";
 import { useTranslation } from "react-i18next";
 import { cn } from "../../js/utils/tw";
 import { Link } from "react-router-dom";
@@ -74,13 +74,13 @@ export default memo(function TribeGroupListRow({
   group,
   tribeUsers,
   moveUser,
-  onUserDeleted,
+  onGroupChanged,
 }: {
   tribeId: number;
-  group: Group;
+  group: TribeGroup;
   tribeUsers: TribeUser[];
   moveUser: () => void;
-  onUserDeleted: () => void;
+  onGroupChanged: () => void;
 }) {
   const { t } = useTranslation();
   const removeGroupModalState = useModalState();
@@ -148,7 +148,7 @@ export default memo(function TribeGroupListRow({
                     isLast={idx === tribeUsers.length - 1}
                     user={{ ...user, group_id: group.id }}
                     moveUser={moveUser}
-                    onUserDeleted={onUserDeleted}
+                    onUserDeleted={onGroupChanged}
                   />
                 ))}
               </ul>
@@ -170,6 +170,7 @@ export default memo(function TribeGroupListRow({
           tribeId={tribeId}
           groupId={group.id}
           groupName={group.name}
+          onRemoved={onGroupChanged}
         />
       )}
       {addUsersModalState.isOpen && (

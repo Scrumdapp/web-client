@@ -6,8 +6,9 @@ export enum SessionStatus {
   NOT_STARTED = "NOT_STARTED",
 }
 
-export interface TribeGroupUsers {
-  group_id: number;
+export interface TribeGroup {
+  id: number;
+  name: string;
   users: TribeUser[];
 }
 

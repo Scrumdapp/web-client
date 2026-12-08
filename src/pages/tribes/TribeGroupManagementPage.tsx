@@ -1,13 +1,16 @@
 import { useTranslation } from "react-i18next";
-import { useRefreshTribe, useTribe } from "../../js/context/tribe/useTribe";
+import { useTribe } from "../../js/context/tribe/useTribe";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFileImport, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { useModalState } from "../../js/hooks/useModalState";
 import { CreateGroupModal } from "../../components/modals/CreateGroupModal";
 import TribeGroupList from "../../components/tribes/TribeGroupList";
 import ActionButton from "../../components/generic/buttons/ActionButton";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import ImportTribeGroupModal from "../../components/modals/tribes/ImportTribeGroupModal";
+import { useApi } from "../../js/hooks/api/useApi";
+import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
+import { LoadScreen } from "../../components/generic/LoadScreen";
 
 /*
 
@@ -20,14 +23,24 @@ export function TribeGroupManagementPage() {
   const tribe = useTribe();
   const createGroupModalState = useModalState();
   const importGroupsModalState = useModalState();
-  const refreshTribe = useRefreshTribe();
+  const getTribeGroups = useApi(ScrumdappApi.getTribeGroups(), {
+    fetchOnCreated: [tribe.id],
+  });
+
+  const refreshTribeGroups = useCallback(() => {
+    getTribeGroups.runCommand(tribe.id).catch(() => {});
+  }, [getTribeGroups.runCommand, tribe.id]);
 
   useEffect(() => {
-    createGroupModalState.onAccepted(refreshTribe);
-    importGroupsModalState.onAccepted(refreshTribe);
-  }, [refreshTribe]);
+    createGroupModalState.onAccepted(refreshTribeGroups);
+    importGroupsModalState.onAccepted(refreshTribeGroups);
+  }, [refreshTribeGroups]);
 
-  const groups = tribe.groups;
+  useEffect(refreshTribeGroups, [refreshTribeGroups]);
+
+  const groups = getTribeGroups.data ?? [];
+
+  if (getTribeGroups.loading && !getTribeGroups.data) return <LoadScreen />;
 
   return (
     <div className="vertical gap-4">
@@ -50,7 +63,7 @@ export function TribeGroupManagementPage() {
           />
         </div>
       </div>
-      {groups.length > 0 ? (
+      {groups && groups.length > 0 ? (
         <div className="card p-4">
           <div className="flex justify-between">
             <h2>{t("tribes.groups.list.header")}</h2>
@@ -59,7 +72,11 @@ export function TribeGroupManagementPage() {
             </span>
           </div>
           <hr className="mt-2 mr-0" />
-          <TribeGroupList tribeId={tribe.id} groups={groups} />
+          <TribeGroupList
+            tribeId={tribe.id}
+            groups={groups}
+            onGroupChanged={refreshTribeGroups}
+          />
         </div>
       ) : (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
@@ -74,7 +91,11 @@ export function TribeGroupManagementPage() {
         scope="tribe"
         tribeId={tribe.id}
       />
-      <ImportTribeGroupModal state={importGroupsModalState} tribe={tribe} />
+      <ImportTribeGroupModal
+        state={importGroupsModalState}
+        tribe={tribe}
+        tribeGroupIds={groups.map((it) => it.id)}
+      />
     </div>
   );
 }

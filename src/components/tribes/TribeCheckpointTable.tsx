@@ -1,8 +1,7 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
-import { Group } from "../../js/models/group";
 import { getAverageStarsColor } from "../../js/utils/colorUtils";
-import { Tribe, TribeGroupCheckpoint } from "../../js/models/tribe";
+import { TribeGroup, TribeGroupCheckpoint } from "../../js/models/tribe";
 import { cn } from "../../js/utils/tw";
 import { getTribeCheckpointStatus } from "../../js/utils/tribeUtils";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -15,7 +14,7 @@ const TribeCheckpointTableRow = memo(
     group,
     groupSession,
   }: {
-    group: Group;
+    group: TribeGroup;
     groupSession: TribeGroupCheckpoint;
   }) => {
     const { t } = useTranslation();
@@ -78,11 +77,11 @@ const TribeCheckpointTableRow = memo(
 );
 
 const TribeCheckpointTable = ({
-  tribe,
   groupSessions,
+  groups,
 }: {
-  tribe: Tribe;
   groupSessions: TribeGroupCheckpoint[];
+  groups: TribeGroup[];
 }) => {
   const { t } = useTranslation();
   return (
@@ -108,7 +107,7 @@ const TribeCheckpointTable = ({
       </thead>
       <tbody>
         {groupSessions.map((session) => {
-          const group = tribe.groups.find((g) => g.id === session.group_id);
+          const group = groups.find((g) => g.id === session.group_id);
           return group ? (
             <TribeCheckpointTableRow
               key={session.group_id}

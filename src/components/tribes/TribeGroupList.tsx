@@ -1,40 +1,21 @@
-import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Group } from "../../js/models/group";
-import { useApi } from "../../js/hooks/api/useApi";
-import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
-import { LoadScreen } from "../generic/LoadScreen";
-import { ErrorScreen } from "../generic/ErrorScreen";
 import TribeGroupListRow from "./TribeGroupListRow";
+import { TribeGroup } from "../../js/models/tribe";
 
 const TribeGroupList = ({
   tribeId,
   groups,
+  onGroupChanged,
 }: {
   tribeId: number;
-  groups: Group[];
+  groups: TribeGroup[];
+  onGroupChanged: () => void;
 }) => {
   const { t } = useTranslation();
-
-  const getTribeUsersByGroup = useApi(ScrumdappApi.getTribeUsers(), {
-    fetchOnCreated: [tribeId],
-  });
 
   const moveUser = () => {
     return true;
   };
-
-  const onUserDeleted = useCallback(() => {
-    getTribeUsersByGroup.runCommand(tribeId).catch(() => {});
-  }, [getTribeUsersByGroup, tribeId]);
-
-  const tribeUsersByGroup = getTribeUsersByGroup.data ?? [];
-
-  if (getTribeUsersByGroup.error)
-    return <ErrorScreen error={getTribeUsersByGroup.error} />;
-
-  if (getTribeUsersByGroup.loading || getTribeUsersByGroup.data == null)
-    return <LoadScreen />;
 
   return (
     <>
@@ -51,17 +32,14 @@ const TribeGroupList = ({
         </thead>
         <tbody>
           {groups.map((group) => {
-            const tribeUsers =
-              tribeUsersByGroup.find((it) => it.group_id === group.id)?.users ??
-              [];
             return group ? (
               <TribeGroupListRow
                 key={group.id}
                 tribeId={tribeId}
                 group={group}
-                tribeUsers={tribeUsers}
+                tribeUsers={group.users}
                 moveUser={moveUser}
-                onUserDeleted={onUserDeleted}
+                onGroupChanged={onGroupChanged}
               />
             ) : null;
           })}
