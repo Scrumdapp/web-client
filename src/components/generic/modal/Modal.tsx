@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ModalState } from "../../../js/hooks/useModalState.ts";
 import ModalContext from "./components/ModalContext.tsx";
 import { cn } from "../../../js/utils/tw.ts";
@@ -9,6 +9,7 @@ interface ModalProps {
   children: React.ReactNode;
   className?: string;
   dialogClassName?: string;
+  ariaLabel?: string;
 }
 
 export default function Modal({
@@ -17,28 +18,46 @@ export default function Modal({
   children,
   className,
   dialogClassName,
+  ariaLabel,
 }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const [contextValue] = useState(() => ({ state, titleId }));
 
   useEffect(() => {
     if (ref.current == null) return;
     if (!state.isOpen) return;
 
-    ref.current.showModal();
-    return () => ref.current?.close();
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const dialog = ref.current;
+
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (previouslyFocused?.isConnected) {
+        previouslyFocused.focus();
+      }
+    };
   }, [state.isOpen]);
 
   if (!state.isOpen) return null;
 
   return (
-    <ModalContext.Provider value={state}>
+    <ModalContext.Provider value={contextValue}>
       <dialog
         className={cn(
           "flex p-2 backdrop-blur-lg bg-[unset] w-full h-full max-w-screen max-h-screen",
           dialogClassName,
         )}
+        aria-labelledby={ariaLabel ? undefined : titleId}
+        aria-label={ariaLabel}
         onClick={() => backgroundClickClose && state.close()}
         onClose={(e) => e.preventDefault()}
+        onKeyDown={(e) => {
+          if (e.key !== "Escape" || e.defaultPrevented) return;
+          e.preventDefault();
+          state.close();
+        }}
         closedby="none"
         ref={ref}
         open={false}

@@ -25,7 +25,7 @@ export default {
         newCheckpoint: "New checkpoint",
         error: "No names have been added to the list, add them ",
         errorLink: "here",
-        type: "Checkpoint type",
+        type: "Chose Checkpoint",
         menuClose: "Close menu",
       },
       invalidDate: {
@@ -61,7 +61,7 @@ export default {
         newCheckpoint: "Nieuwe checkpoint",
         error: "Er zijn geen namen toegevoegd aan de lijst, bewerk deze ",
         errorLink: "hier",
-        type: "Checkpoint soort",
+        type: "Kies Checkpoint",
         menuClose: "Sluit menu",
       },
       invalidDate: {

@@ -18,8 +18,10 @@ export function GroupSidebarMobile({
 }) {
   const group = useGroup();
 
+  const { t } = useTranslation();
+
   return (
-    <div className="vertical gap-1">
+    <nav aria-label={t("a11y.nav.group")} className="vertical gap-1">
       <SidebarLink
         to={`/groups/${group.id}`}
         translationKey="actions.navigation.today"
@@ -53,10 +55,10 @@ export function GroupSidebarMobile({
         to={`/groups/${group.id}/settings`}
         translationKey="actions.navigation.settings"
         icon={faGear}
-        className="text-red"
+        className="text-red-dim"
         onClick={onNavigate}
       />
-    </div>
+    </nav>
   );
 }
 

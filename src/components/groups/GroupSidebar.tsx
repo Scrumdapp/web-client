@@ -13,9 +13,15 @@ import { IconProp } from "@fortawesome/fontawesome-svg-core";
 
 export function GroupSidebar() {
   const group = useGroup();
+  const { t } = useTranslation();
 
   return (
-    <div className="card vertical gap-1">
+    <nav
+      id="groupmenu"
+      tabIndex={-1}
+      aria-label={t("a11y.nav.group")}
+      className="card vertical gap-1"
+    >
       <SidebarLink
         to={`/groups/${group.id}`}
         translationKey="actions.navigation.today"
@@ -45,9 +51,9 @@ export function GroupSidebar() {
         to={`/groups/${group.id}/settings`}
         translationKey="actions.navigation.settings"
         icon={faGear}
-        className="text-red"
+        className="text-red-dim"
       />
-    </div>
+    </nav>
   );
 }
 

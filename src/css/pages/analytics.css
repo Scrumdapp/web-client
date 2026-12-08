@@ -7,11 +7,12 @@
 }
 
 .analytics-cal-cell.no-status {
-    @apply border border-dashed border-bg2 text-gray
+    /* border-fg4 keeps the cell boundary >=3:1 against the card (WCAG 1.4.11); bg2 would be 1.86:1 */
+    @apply border border-dashed border-fg4 text-gray
 }
 
 .analytics-cal-tip {
-    @apply hidden absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 z-20 min-w-44 max-w-64 p-2 rounded-lg bg-bg border border-bg2 text-fg4 text-xs font-medium text-left shadow-lg pointer-events-none
+    @apply hidden absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 z-20 min-w-44 max-w-64 p-2 rounded-lg bg-bg border border-fg4 text-fg4 text-xs font-medium text-left shadow-lg pointer-events-none
 }
 
 .analytics-cal-tip.left {
@@ -22,7 +23,8 @@
     @apply left-auto right-0 translate-x-0
 }
 
-.analytics-cal-cell:hover .analytics-cal-tip,
-.analytics-cal-cell:focus .analytics-cal-tip {
+/* Only the active cell (hover/focus/click) shows its tooltip, so at most one is visible.
+   :not([data-dismissed]) lets Escape dismiss the tooltip (WCAG 1.4.13) */
+.analytics-cal-cell[data-active]:not([data-dismissed]) .analytics-cal-tip {
     @apply block
 }
