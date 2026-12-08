@@ -93,8 +93,8 @@ export default {
       v1_3: {
         personalTrends: "Personal trends geïntroduceerd",
         WCAG: "Gehele website verbeterd volgens WCAG AA richtlijnen (web-toegankelijkheid)",
-        betterTranslations: "Improved translations(-logic)",
-        reworkInvites: "Reworked and improved invites",
+        betterTranslations: "Verbeterde vertalingen(-logica)",
+        reworkInvites: "Uitnodigingen verbeterd",
         uiChanges: uiChangesNl,
         minorBugs: otherMinorBugsNl,
       },
