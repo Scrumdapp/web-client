@@ -19,19 +19,23 @@ import { useModalState } from "../../js/hooks/useModalState";
 import { RemoveTribeGroupModal } from "../modals/tribes/RemoveTribeGroupModal";
 import AddUsersToTribeModal from "../modals/tribes/AddUsersToTribeModal";
 import { DeleteGroupUserModal } from "../modals/DeleteGroupUserModal";
+import MoveTribeUserModal from "../modals/tribes/MoveTribeUserModal";
 
 const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
+  tribeId,
   user,
+  groups,
   isLast = false,
-  moveUser,
-  onUserDeleted,
+  onChanged,
 }: {
+  tribeId: number;
   user: PartialGroupUser;
+  groups: TribeGroup[];
   isLast?: boolean;
-  moveUser: () => void;
-  onUserDeleted: () => void;
+  onChanged: () => void;
 }) {
   const removeUserModalState = useModalState();
+  const moveUserModalState = useModalState();
 
   return (
     <>
@@ -45,14 +49,12 @@ const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
         <div className="flex items-center gap-2">
           <IconButton
             icon={faArrowRightArrowLeft}
-            onClick={moveUser}
+            onClick={() => moveUserModalState.open()}
             iconClassName="text-yellow"
           />
           <IconButton
             icon={faTrashCan}
-            onClick={() => {
-              removeUserModalState.open();
-            }}
+            onClick={() => removeUserModalState.open()}
             iconClassName="text-red"
           />
         </div>
@@ -62,9 +64,18 @@ const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
         state={removeUserModalState}
         onUserDeleted={() => {
           removeUserModalState.close();
-          onUserDeleted();
+          onChanged();
         }}
       />
+      {moveUserModalState.isOpen && (
+        <MoveTribeUserModal
+          state={moveUserModalState}
+          tribeId={tribeId}
+          groups={groups}
+          groupUser={user}
+          onUserMoved={onChanged}
+        />
+      )}
     </>
   );
 });
@@ -72,14 +83,14 @@ const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
 export default memo(function TribeGroupListRow({
   tribeId,
   group,
+  groups,
   tribeUsers,
-  moveUser,
   onGroupChanged,
 }: {
   tribeId: number;
   group: TribeGroup;
+  groups: TribeGroup[];
   tribeUsers: TribeUser[];
-  moveUser: () => void;
   onGroupChanged: () => void;
 }) {
   const { t } = useTranslation();
@@ -145,10 +156,11 @@ export default memo(function TribeGroupListRow({
                 {tribeUsers.map((user, idx) => (
                   <TribeGroupListUserRow
                     key={user.user_id}
+                    tribeId={tribeId}
+                    groups={groups}
                     isLast={idx === tribeUsers.length - 1}
                     user={{ ...user, group_id: group.id }}
-                    moveUser={moveUser}
-                    onUserDeleted={onGroupChanged}
+                    onChanged={onGroupChanged}
                   />
                 ))}
               </ul>

@@ -13,10 +13,6 @@ const TribeGroupList = ({
 }) => {
   const { t } = useTranslation();
 
-  const moveUser = () => {
-    return true;
-  };
-
   return (
     <>
       <table className="table-fixed w-full">
@@ -37,8 +33,8 @@ const TribeGroupList = ({
                 key={group.id}
                 tribeId={tribeId}
                 group={group}
+                groups={groups}
                 tribeUsers={group.users}
-                moveUser={moveUser}
                 onGroupChanged={onGroupChanged}
               />
             ) : null;

@@ -6,6 +6,12 @@ export enum SessionStatus {
   NOT_STARTED = "NOT_STARTED",
 }
 
+export interface TribeUserMove {
+  user_id: number;
+  current_group: number;
+  target_group: number;
+}
+
 export interface TribeGroup {
   id: number;
   name: string;

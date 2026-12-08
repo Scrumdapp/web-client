@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw";
-import { Tribe, TribeGroup } from "../../src/js/models/tribe";
+import { Tribe, TribeGroup, TribeUserMove } from "../../src/js/models/tribe";
 import { groupData } from "./groupHandlers";
 import { groupUserData } from "./groupUserHandler";
 
@@ -117,6 +117,36 @@ export const tribeHandlers = [
         })),
       })),
     );
+  }),
+  http.put("/api/tribes/:tid/users/move", async ({ params, request }) => {
+    const tribe = tribeData.find(
+      (t) => t.id === parseInt(params.tid as string),
+    );
+    if (!tribe)
+      return HttpResponse.json(
+        {
+          status: 404,
+          code: "TRIBE_NOT_FOUND",
+          titleTranslationKey: "errors.tribe.notFound.title",
+          descriptionTranslationKey: "errors.tribe.notFound.description",
+        } as object,
+        {
+          status: 404,
+        },
+      );
+
+    const { user_id, current_group, target_group } =
+      (await request.json()) as TribeUserMove;
+
+    const from = groupUserData.find((it) => it.groupId === current_group);
+    const to = groupUserData.find((it) => it.groupId === target_group);
+    const user = from?.users.find((it) => it.user_id === user_id);
+    if (!from || !to || !user) return new HttpResponse(null, { status: 404 });
+
+    from.users = from.users.filter((it) => it.user_id !== user_id);
+    to.users = [...to.users, { ...user, group_id: target_group }];
+
+    return new HttpResponse(null, { status: 204 });
   }),
   http.patch("/api/tribes/:tid", ({ params }) => {
     // @ts-ignore

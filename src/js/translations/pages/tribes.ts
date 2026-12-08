@@ -42,6 +42,14 @@ export default {
             header: "Add members to {{groupName}}",
             description: "",
           },
+          move: {
+            header: "Move {{userName}} to another group",
+            description:
+              "Select a group to move {{userName}} to. The user will be removed from the current group and added to the selected group.",
+            noGroups:
+              "There are no other groups available to move {{userName}} to.",
+            submit: "Move",
+          },
         },
         delete: "Remove group from tribe",
         modal: {
@@ -105,6 +113,14 @@ export default {
           modal: {
             header: "Leden toevoegen aan {{groupName}}",
             description: "",
+          },
+          move: {
+            header: "Verplaats {{userName}} naar een andere groep",
+            description:
+              "Selecteer een groep waar {{userName}} naartoe verplaatst moet worden. De gebruiker wordt verwijderd uit de huidige groep en toegevoegd aan de geselecteerde groep.",
+            noGroups:
+              "Er zijn geen andere groepen beschikbaar om {{userName}} naartoe te verplaatsen.",
+            submit: "Verplaats",
           },
         },
         delete: "Verwijder groep uit tribe",

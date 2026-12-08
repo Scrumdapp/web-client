@@ -6,6 +6,7 @@ import {
   TribeCheckpoint,
   TribeCheckpointDates,
   TribeGroup,
+  TribeUserMove,
 } from "../../../models/tribe.ts";
 import { SessionDates } from "../../../models/checkpoint.ts";
 import { CreateGroup, Group } from "../../../models/group.ts";
@@ -126,6 +127,18 @@ export function removeGroupFromTribe() {
           params: { "{tribeId}": tribeId, "{groupId}": groupId },
         },
       );
+    },
+  );
+}
+
+export function moveTribeUser() {
+  return createProcessor(
+    "moveTribeUser",
+    (tribeId: number, move: TribeUserMove) => {
+      return makeApiRequest<void>("PUT", "/tribes/{tribeId}/users/move", {
+        params: { "{tribeId}": tribeId },
+        body: move,
+      });
     },
   );
 }

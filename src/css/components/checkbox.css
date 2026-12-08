@@ -34,3 +34,7 @@ label:has(.checkbox) {
 .checkbox input:disabled + .checkbox-mark {
   @apply opacity-50 cursor-not-allowed;
 }
+
+.checkbox input[type="radio"] + .checkbox-mark {
+  @apply rounded-full;
+}
