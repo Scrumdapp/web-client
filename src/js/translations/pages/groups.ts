@@ -10,7 +10,6 @@ export default {
       searchResults: "{{count}} results",
       createGroup: "Group Name",
       image: "Group image for {{groupname}}",
-      memberCount: "{{count}} members",
     },
   },
   nl: {
@@ -24,7 +23,6 @@ export default {
       searchResults: "{{count}} resultaten",
       createGroup: "Groep Naam",
       image: "Groepsafbeelding voor {{groupname}}",
-      memberCount: "{{count}} leden",
     },
   },
 };

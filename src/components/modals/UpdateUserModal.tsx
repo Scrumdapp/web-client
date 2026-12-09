@@ -57,17 +57,17 @@ export function UpdateGroupUserModal({
       </ModalHeadText>
 
       <div className="vertical gap-4 mb-4">
-        <div className="horizontal gap-2 flex-1">
+        <label className="flex justify-between w-full">
+          {t("settings.users.ghost.labelInput")}
           <Checkbox
             name="is_ghost"
-            labelKey="settings.users.ghost.labelInput"
             checked={isHidden}
             onChange={(it) => {
               setIsHidden(it.target.checked);
               setUpdated(true);
             }}
           />
-        </div>
+        </label>
       </div>
 
       <ModalActionRow>

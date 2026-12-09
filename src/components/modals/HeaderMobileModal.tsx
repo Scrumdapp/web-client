@@ -1,4 +1,4 @@
-import { LogoutButton } from "../generic/LogoutButton.tsx";
+import { LogoutButton } from "../generic/buttons/LogoutButton.tsx";
 import Modal from "../generic/modal/Modal.tsx";
 import LanguageSwitch from "../translation/LanguageSwitch.tsx";
 import { NavLink } from "react-router-dom";

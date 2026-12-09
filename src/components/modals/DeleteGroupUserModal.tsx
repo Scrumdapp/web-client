@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { ModalState } from "../../js/hooks/useModalState";
 import Modal from "../generic/modal/Modal";
-import { GroupUser } from "../../js/models/group";
+import { PartialGroupUser } from "../../js/models/group";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -22,7 +22,7 @@ export function DeleteGroupUserModal({
   onUserDeleted,
 }: {
   state: ModalState;
-  groupUser: GroupUser;
+  groupUser: PartialGroupUser;
   onUserDeleted: () => void;
 }) {
   const [viewIndex, setViewIndex] = useState(0);
@@ -48,7 +48,7 @@ export function DeleteGroupUserModal({
 }
 
 interface ModalPageProps {
-  user: GroupUser;
+  user: PartialGroupUser;
   onNextCalled: () => void;
   onSucceedCalled: () => void;
 }
@@ -161,7 +161,10 @@ function ModalPage3({ onSucceedCalled, user }: ModalPageProps) {
         {t("settings.users.delete.deleted.desc", { user: fullName })}
       </p>
       <ModalActionRow>
-        <button className="btn btn-secondary border" onClick={onSucceedCalled}>
+        <button
+          className="btn btn-secondary border min-w-20"
+          onClick={onSucceedCalled}
+        >
           <FontAwesomeIcon icon={faCheck} />
           {t("actions.close")}
         </button>

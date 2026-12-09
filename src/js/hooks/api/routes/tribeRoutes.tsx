@@ -5,8 +5,11 @@ import {
   PartialTribe,
   TribeCheckpoint,
   TribeCheckpointDates,
+  TribeGroup,
+  TribeUserMove,
 } from "../../../models/tribe.ts";
 import { SessionDates } from "../../../models/checkpoint.ts";
+import { CreateGroup, Group } from "../../../models/group.ts";
 
 function toSessionDates(it: TribeCheckpointDates): SessionDates {
   return {
@@ -33,6 +36,14 @@ export function createTribe() {
 export function getTribe() {
   return createProcessor("getTribe", (tribeId: number) => {
     return makeApiRequest<Tribe>("GET", "/tribes/{id}", {
+      params: { "{id}": tribeId.toString() },
+    });
+  });
+}
+
+export function getTribeGroups() {
+  return createProcessor("getTribeGroups", (tribeId: number) => {
+    return makeApiRequest<TribeGroup[]>("GET", "/tribes/{id}/groups", {
       params: { "{id}": tribeId.toString() },
     });
   });
@@ -80,4 +91,54 @@ export function getTribeCheckpointMonths() {
       },
     );
   });
+}
+export function createTribeGroup() {
+  return createProcessor(
+    "createTribeGroup",
+    (group: CreateGroup, tribeId: number | undefined) => {
+      return makeApiRequest<Group>("POST", "/tribes/{tribeId}/groups", {
+        body: group,
+        params: { "{tribeId}": tribeId },
+      });
+    },
+  );
+}
+
+export function addGroupsToTribe() {
+  return createProcessor(
+    "addGroupsToTribe",
+    (groupIds: number[], tribeId: number) => {
+      return makeApiRequest<Group>("POST", "/tribes/{tribeId}/groups/add", {
+        body: { group_ids: groupIds },
+        params: { "{tribeId}": tribeId },
+      });
+    },
+  );
+}
+
+export function removeGroupFromTribe() {
+  return createProcessor(
+    "removeGroupFromTribe",
+    (tribeId: number, groupId: number) => {
+      return makeApiRequest<Group>(
+        "DELETE",
+        "/tribes/{tribeId}/groups/{groupId}",
+        {
+          params: { "{tribeId}": tribeId, "{groupId}": groupId },
+        },
+      );
+    },
+  );
+}
+
+export function moveTribeUser() {
+  return createProcessor(
+    "moveTribeUser",
+    (tribeId: number, move: TribeUserMove) => {
+      return makeApiRequest<void>("PUT", "/tribes/{tribeId}/users/move", {
+        params: { "{tribeId}": tribeId },
+        body: move,
+      });
+    },
+  );
 }

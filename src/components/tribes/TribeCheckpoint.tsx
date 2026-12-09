@@ -3,27 +3,28 @@ import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import {
-  Tribe,
   TribeCheckpoint as TribeCheckpointInterface,
+  TribeGroup,
 } from "../../js/models/tribe";
 import TribeCheckpointTable from "./TribeCheckpointTable";
+import { Collapse } from "../generic/Collapse";
 
 function TribeCheckpoint({
-  tribe,
   session,
   groupCount,
-  memberCount,
+  userCount,
   isMostRecent,
+  groups,
 }: {
-  tribe: Tribe;
   session: TribeCheckpointInterface;
   groupCount: number;
-  memberCount: number;
+  userCount: number;
   isMostRecent?: boolean;
+  groups: TribeGroup[];
 }) {
   const { t } = useTranslation();
 
-  const [isExpanded, setIsExpanded] = useState(isMostRecent);
+  const [isExpanded, setIsExpanded] = useState(!!isMostRecent);
 
   const handleToggle = () => {
     setIsExpanded((prev) => !prev);
@@ -53,28 +54,22 @@ function TribeCheckpoint({
         </button>
       </div>
       <p className="text-fg2">
-        {t("tribes.checkpoint.checkpointTitleDescription", {
+        {t("tribes.checkpointDescription", {
           activeGroupCount: session.group_sessions?.filter(
             (g) => g.session !== null,
           )?.length,
           activeUserCount: filledInTotal,
           groupCount,
-          memberCount,
+          userCount,
         })}
       </p>
-      <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
-          isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <hr className="mt-2 mr-0" />
-          <TribeCheckpointTable
-            tribe={tribe}
-            groupSessions={session.group_sessions}
-          />
-        </div>
-      </div>
+      <Collapse open={isExpanded}>
+        <hr className="mt-2 mr-0" />
+        <TribeCheckpointTable
+          groupSessions={session.group_sessions}
+          groups={groups}
+        />
+      </Collapse>
     </div>
   );
 }

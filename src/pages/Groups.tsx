@@ -7,11 +7,11 @@ import { GroupCard } from "../components/groups/GroupCard.tsx";
 import { useApiComponent } from "../js/hooks/api/useApiComponent.tsx";
 import { Link } from "react-router-dom";
 import { IconInput } from "../components/generic/IconInput.tsx";
-import { CreateGroupModal } from "../components/modals/CreateGroupModal.tsx";
 import { useUser } from "../js/context/user/useUser.ts";
 import { ShowIf } from "../components/utility/Conditional.tsx";
 import { hasRole, Role } from "../js/utils/userPermissions.ts";
 import { useTranslation } from "react-i18next";
+import { CreateGroupModal } from "../components/modals/CreateGroupModals.tsx";
 
 export default function Groups() {
   const { t } = useTranslation();
@@ -76,13 +76,13 @@ export default function Groups() {
             <>
               <p role="status" className="sr-only">
                 {noGroups
-                  ? t("groups.nogroups")
+                  ? t("groups.noGroups")
                   : t("groups.searchResults", {
                       count: filteredGroups.length,
                     })}
               </p>
               {noGroups ? (
-                <p aria-hidden="true">{t("groups.nogroups")}</p>
+                <p aria-hidden="true">{t("groups.noGroups")}</p>
               ) : (
                 <ul className="grid gap-2 md:gap-4 grid-cols-2 md:grid-cols-3 justify-center">
                   {filteredGroups.map((group) => (

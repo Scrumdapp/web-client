@@ -9,7 +9,7 @@ import { useUser } from "../js/context/user/useUser.ts";
 import { ShowIf } from "../components/utility/Conditional.tsx";
 import { hasRole, Role } from "../js/utils/userPermissions.ts";
 import { useTranslation } from "react-i18next";
-import { CreateTribeModal } from "../components/modals/CreateTribeModal.tsx";
+import { CreateTribeModal } from "../components/modals/tribes/CreateTribeModal.tsx";
 import ErrorPage from "./ErrorPage.tsx";
 import { TribeLists } from "../components/tribes/TribeLists.tsx";
 
@@ -35,7 +35,7 @@ const Tribes = () => {
 
   return (
     <div className="app-container vertical gap-8 px-2! md:px-4 pt-0! md:pt-4">
-      <title>{t("tribes.title")}</title>
+      <title>{t("title.tribes")}</title>
       <div className="flex flex-wrap justify-between gap-2 md:grid md:grid-cols-3">
         <div className="basis-full">
           <h1>{t("tribes.pageTitle")}</h1>
@@ -60,7 +60,7 @@ const Tribes = () => {
               className="btn btn-red border max-h-fit"
               onClick={modal.open}
             >
-              {t("tribes.newtribe")}
+              {t("actions.newTribe")}
               <FontAwesomeIcon icon={faPlus} />
             </button>
           </ShowIf>

@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { NavigationSidebar } from "../generic/NavigationSidebar.tsx";
 import { tribeContext } from "../../js/context/tribe/tribeContext.ts";
 import { TribeRouter } from "../../router/TribeRouter.tsx";
-import { SidebarDates } from "../generic/navigation/SidebarDates.tsx";
+import { TribeSidebarDates } from "../generic/navigation/SidebarDates.tsx";
 import { BackgroundOverride } from "../../js/context/background/BackgroundOverride.tsx";
 import ErrorPage from "../../pages/ErrorPage.tsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -53,7 +53,7 @@ export function TribeLayout() {
               <NavigationSidebarModal
                 modal={modal}
                 title={ctx!!.tribe!!.name}
-                ariaLabel={ctx!!.tribe!!.name}
+                ariaLabel={`${t("a11y.nav.tribe")}: ${ctx?.tribe?.name}`}
               >
                 <NavigationSidebar
                   scope="tribe"
@@ -71,7 +71,7 @@ export function TribeLayout() {
               basePath={navigationBasePath}
               className="card"
             />
-            <SidebarDates scope="tribe" entityId={tribeId} />
+            <TribeSidebarDates tribeId={tribeId} />
           </div>
           <div className="flex-1 flex flex-col">
             <TribeRouter />

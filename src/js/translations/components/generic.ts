@@ -1,6 +1,7 @@
 export default {
   en: {
     generic: {
+      actions: "Actions",
       attendance: {
         present: "Present",
         onTime: "On time",
@@ -19,10 +20,13 @@ export default {
       profileAlt: "Profile photo",
       rights: "© {{year}} Scrumdapp | All rights reserved",
       unknown: "Unknown",
+      userCount: "{{count}} members",
+      groupCount: "{{count}} groups",
     },
   },
   nl: {
     generic: {
+      actions: "Acties",
       attendance: {
         present: "Present",
         onTime: "Op Tijd",
@@ -41,6 +45,8 @@ export default {
       profileAlt: "Profielfoto",
       rights: "© {{year}} Scrumdapp | Alle rechten voorbehouden",
       unknown: "Onbekend",
+      userCount: "{{count}} leden",
+      groupCount: "{{count}} groepen",
     },
   },
 };

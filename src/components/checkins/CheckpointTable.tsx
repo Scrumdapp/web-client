@@ -38,7 +38,7 @@ export function CheckpointTable({
             {t("checkpoint.obstacle")}
           </th>
           <th className="p-1 md:p-2 pl-0 text-right w-12 md:w-20 truncate">
-            {t("checkpoint.actions")}
+            {t("generic.actions")}
           </th>
         </tr>
       </thead>

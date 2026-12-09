@@ -18,7 +18,7 @@ import settings from "./pages/settings";
 import trends from "./pages/trends";
 import a11y from "./pages/a11y";
 import tribes from "./pages/tribes";
-import navigation from "./pages/navigation";
+import groupManagement from "./pages/groupManagement";
 
 type TranslationStrings = Record<string, unknown>;
 type PageModule = Record<string, TranslationStrings>;
@@ -41,7 +41,7 @@ const pages: PageModule[] = [
   trends,
   a11y,
   tribes,
-  navigation,
+  groupManagement,
 ];
 
 const resources = pages.reduce<Resources>((acc, page) => {

@@ -1,6 +1,8 @@
 export default {
   en: {
     checkpoint: {
+      create: "Create checkpoint",
+      refresh: "Refresh",
       tribe: {
         name: "Groep",
         status: "Status",
@@ -17,7 +19,6 @@ export default {
         name: "Naam",
       },
       name: "Name",
-      actions: "Actions",
       modalHeader: "Edit Checkpoint for {{name}}",
       modalHeaderReadOnly: "View Checkpoint for {{name}}",
       attendance: "Attendance",
@@ -52,6 +53,8 @@ export default {
   },
   nl: {
     checkpoint: {
+      create: "Nieuw checkpoint",
+      refresh: "Herlaad",
       tribe: {
         name: "Groep",
         status: "Status",
@@ -74,7 +77,6 @@ export default {
       noNotes: "Geen opmerkingen beschikbaar",
       obstacle: "Obstakel",
       noObstacles: "Geen obstakels beschikbaar",
-      actions: "Acties",
       modalHeader: "Bewerk checkpoint voor {{name}}",
       modalHeaderReadOnly: "Bekijk checkpoint van {{name}}",
       closed: "Checkpoint gesloten",
