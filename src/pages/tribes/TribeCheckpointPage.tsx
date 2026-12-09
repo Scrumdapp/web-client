@@ -69,7 +69,7 @@ export function TribeCheckpointPage({
               disabled={getTribeCheckpoints.loading}
             >
               <FontAwesomeIcon icon={faArrowsRotate} className="text-blue" />{" "}
-              {t("checkpoint.refresh")}
+              {t("actions.refresh")}
             </button>
           </div>
         </ShowIf>

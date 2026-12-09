@@ -31,8 +31,8 @@ export default {
       navigation: {
         about: "About",
         calendar: "Calendar",
-        tribes: "Tribes",
         groups: "Groups",
+        tribes: "Tribes",
         home: "Home",
         myTrends: "My trends",
         privacy: "Privacy",
@@ -84,8 +84,8 @@ export default {
       navigation: {
         about: "Over",
         calendar: "Kalender",
-        tribes: "Tribes",
         groups: "Groepen",
+        tribes: "Tribes",
         home: "Hoofdpagina",
         myTrends: "Mijn trends",
         privacy: "Privacy",
