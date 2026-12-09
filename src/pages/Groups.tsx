@@ -73,16 +73,6 @@ export default function Groups() {
           );
           const noGroups = filteredGroups.length === 0;
           return (
-            <ul className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 justify-center">
-              {filteredGroups.length === 0 && t("groups.noGroups")}
-              {filteredGroups.map((group) => (
-                <li key={group.id}>
-                  <Link to={`/groups/${group.id}`} className="block">
-                    <GroupCard group={group} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
             <>
               <p role="status" className="sr-only">
                 {noGroups

@@ -51,6 +51,8 @@ export function TribeCheckpointPage({
       <div className="px-2 card flex justify-between w-full min-h-19 items-center sm:px-4">
         <DaySwitcher
           date={date}
+          prevDate={prevDate}
+          nextDate={nextDate}
           currentDate={currentDate}
           previousUrl={`/tribes/${tribe.id}?date=${prevDate}`}
           nextUrl={`/tribes/${tribe.id}?date=${nextDate}`}
@@ -102,7 +104,7 @@ export function TribeCheckpointPage({
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
           <h2>{t("checkpoint.noCheckpoint.past")}</h2>
           <p className="text-center">
-            {t("checkpoint.noCheckpoint.pastdescription")}
+            {t("checkpoint.noCheckpoint.pastDescription")}
           </p>
         </div>
       )}

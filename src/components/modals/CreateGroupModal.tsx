@@ -33,7 +33,7 @@ export function CreateGroupModalShell({
     if (!state.isOpen) setName("");
   }, [state.isOpen]);
   const nameError = "create-group-name-error";
-  const hasNameError = hasFieldError(createGroupCommand.error?.errors, "name");
+  const hasNameError = hasFieldError(error?.errors, "name");
 
   return (
     <Modal state={state}>
@@ -65,7 +65,7 @@ export function CreateGroupModalShell({
           aria-describedby={hasNameError ? nameError : undefined}
         />
         <FieldApiErrorMessage
-          errors={createGroupCommand.error?.errors ?? null}
+          errors={error?.errors ?? null}
           field="name"
           id={nameError}
         />

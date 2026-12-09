@@ -21,7 +21,7 @@ export default function ModalCancelButton({
     <IconButton
       icon={icon}
       labelTranslationKey={labelTranslationKey}
-      onClick={modal.close}
+      onClick={modal.state.close}
       iconClassName="text-gray"
     />
   );

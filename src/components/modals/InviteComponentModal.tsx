@@ -13,6 +13,7 @@ import {
   InviteLinkResult,
 } from "../groups/settings/invites/CreateInviteForm.tsx";
 import { useCopyInvite } from "../../js/hooks/useCopyInvite.ts";
+import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
 
 type InviteComponentModalProps = {
   modal: ModalState;
@@ -39,10 +40,10 @@ export default function InviteComponentModal({
   const { copy, isCopied } = useCopyInvite();
 
   return (
-    <Modal state={modal}>
+    <Modal state={modal} backgroundClickClose={false}>
       {createdInvite ? (
         <>
-          <h1>{t("settings.invite.createPassword")}</h1>
+          <ModalHeadText>{t("settings.invite.modal.header")}</ModalHeadText>
           <InviteLinkResult invite={createdInvite} />
           <ModalActionRow>
             <CopyFeedback copied={isCopied(createdInvite)} />
@@ -60,7 +61,7 @@ export default function InviteComponentModal({
         </>
       ) : (
         <>
-          <h1>{t("settings.invite.createPassword")}</h1>
+          <ModalHeadText>{t("settings.invite.createPassword")}</ModalHeadText>
           <CreateInviteForm
             formId={FORM_ID}
             groupId={groupId}

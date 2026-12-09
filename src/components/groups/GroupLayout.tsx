@@ -60,6 +60,7 @@ export function GroupLayout() {
                 </div>
                 <NavigationSidebarModal
                   modal={modal}
+                  ariaLabel={`${t("a11y.nav.group")}: ${ctx?.group?.name}`}
                   title={ctx!!.group!!.name}
                 >
                   <NavigationSidebar

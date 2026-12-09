@@ -9,6 +9,7 @@ import { useApi } from "../../../../js/hooks/api/useApi.ts";
 import { ScrumdappApi } from "../../../../js/hooks/api/scrumdappApi.ts";
 import { InviteResponse } from "../../../../js/models/invites.tsx";
 import { inviteLink } from "../../../../js/utils/invite.ts";
+import { Input } from "../../../generic/Input.tsx";
 
 type CreateInviteProps = {
   groupId: number;
@@ -40,10 +41,10 @@ export const CreateInviteForm = ({
   return (
     <form id={formId} onSubmit={handleSubmit}>
       <div className="flex justify-between py-2">
-        <input
-          className="write-section w-full! mr-2 flex-5"
-          placeholder={t("settings.invite.password")}
-          alt={t("settings.invite.createPassword")}
+        <Input
+          label={t("settings.invite.password")}
+          className="mr-2 flex-5"
+          inputClassName="write-section w-full! h-10.5!"
           value={password}
           maxLength={32}
           onChange={(e) => {
@@ -54,6 +55,7 @@ export const CreateInviteForm = ({
         />
         <div className="flex flex-3">
           <InviteTimeDurationDropdownMenu
+            label={t("a11y.invite.duration")}
             onChange={(v) => setExpireHours(v ?? 12)}
           />
         </div>
