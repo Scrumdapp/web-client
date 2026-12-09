@@ -12,11 +12,6 @@ import { useApi } from "../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
 import { LoadScreen } from "../../components/generic/LoadScreen";
 
-/*
-
-Arialabels not done yet
-
-*/
 
 export function TribeGroupManagementPage() {
   const { t } = useTranslation();
