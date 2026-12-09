@@ -7,22 +7,20 @@ import { useTranslation } from "react-i18next";
 type NavigationLayoutModalProps = {
   modal: ModalState;
   title: string;
+  ariaLabel: string;
   children: React.ReactNode;
 };
 
 export default function NavigationSidebarModal({
   modal,
   title,
+  ariaLabel,
   children,
 }: NavigationLayoutModalProps) {
   const { t } = useTranslation();
 
   return (
-    <Modal
-      state={modal}
-      ariaLabel={`${t("a11y.nav.group")}: ${groupName}`}
-      className="mx-2 w-full"
-    >
+    <Modal state={modal} ariaLabel={ariaLabel} className="mx-2 w-full">
       <div className="flex flex-col divide-y">
         <div className="p-2">
           <div className="flex justify-between">

@@ -1,7 +1,6 @@
 export default {
   en: {
     groups: {
-      noGroups: "No groups have been found...",
       title: "Groups | Scrumdapp",
       pageTitle: "Groups",
       newgroup: "New group",

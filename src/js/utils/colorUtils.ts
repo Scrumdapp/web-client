@@ -71,9 +71,7 @@ export function getAttendanceLabelKey(
   returnNoData = false,
 ): string {
   if (value == null) {
-    return returnNoData
-      ? "generic.attendance.noData"
-      : "generic.attendance.none";
+    return returnNoData ? "generic.noData" : "generic.attendance.none";
   }
   return (
     attendanceOptions.find((opt) => opt.value === value)?.labelKey ??

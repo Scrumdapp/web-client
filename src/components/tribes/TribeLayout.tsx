@@ -50,7 +50,11 @@ export function TribeLayout() {
                 </div>
                 <h1> {ctx!!.tribe!!.name} </h1>
               </div>
-              <NavigationSidebarModal modal={modal} title={ctx!!.tribe!!.name}>
+              <NavigationSidebarModal
+                modal={modal}
+                title={ctx!!.tribe!!.name}
+                ariaLabel={ctx!!.tribe!!.name}
+              >
                 <NavigationSidebar
                   scope="tribe"
                   basePath={navigationBasePath}

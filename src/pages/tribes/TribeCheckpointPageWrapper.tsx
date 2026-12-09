@@ -4,7 +4,6 @@ import {
   parseScrumdappDate,
   toScrumdappDate,
 } from "../../js/utils/scrumdappDate.ts";
-import { useModalState } from "../../js/hooks/useModalState.ts";
 import { TribeCheckpointPage } from "./TribeCheckpointPage.tsx";
 import { useTranslation } from "react-i18next";
 import CustomErrorScreen from "../../components/generic/CustomErrorScreen.tsx";
@@ -12,7 +11,6 @@ import { isDateInFuture } from "../../js/utils/timeUtils.ts";
 
 export function TribeCheckpointPageWrapper() {
   const tribe = useTribe();
-  const modal = useModalState();
   const [searchParams] = useSearchParams();
 
   const { t } = useTranslation();
@@ -42,7 +40,6 @@ export function TribeCheckpointPageWrapper() {
         tribe,
         date: parsedDateStr,
         currentDate,
-        modal,
       }}
     />
   );
