@@ -4,6 +4,7 @@ import {
   StompdappListener,
 } from "./stompdappSubscriberFactory";
 import { jsonBodyConverter } from "./converters/jsonBodyConverter";
+import { createCheckpointSubscriptions } from "./subscriptions/checkpointSubscriptions";
 
 export interface Test {
   userId: number;
@@ -18,4 +19,5 @@ export const StompdappApi = {
         jsonBodyConverter(cb),
       ),
   ),
+  ...createCheckpointSubscriptions()
 };
