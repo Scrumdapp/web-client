@@ -45,6 +45,7 @@ export const CreateInviteForm = ({
       <div className="flex justify-between py-2">
         <Input
           label={t("settings.invite.password")}
+          placeholder={t("settings.invite.password")}
           className="mr-2 flex-5"
           inputClassName="write-section w-full! h-10.5!"
           value={password}
