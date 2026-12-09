@@ -60,12 +60,12 @@ export function GroupCheckpointPage({
     },
   );
 
-  if (getCheckpointSessions.loading) {
-    return <LoadScreen />;
-  }
-
   if (getCheckpointSessions.error != null) {
     return <ErrorScreen error={getCheckpointSessions.error} />;
+  }
+
+  if (getCheckpointSessions.loading || checkpointSessions == null) {
+    return <LoadScreen />;
   }
 
   const groupCreated = () => {
