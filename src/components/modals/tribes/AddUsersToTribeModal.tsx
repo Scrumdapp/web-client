@@ -81,7 +81,7 @@ const AddUsersToTribeModal = ({
               <LoadScreen />
             ) : invites?.length > 0 ? (
               <div className="mt-5">
-                <h4>{t("settings.invite.header")}</h4>
+                <h3>{t("settings.invite.header")}</h3>
                 <div className="mt-2 text-fg4 px-2">
                   <span>{t("settings.invite.expire")}</span>
                 </div>
@@ -92,7 +92,7 @@ const AddUsersToTribeModal = ({
               </div>
             ) : null}
             <div className="mt-5">
-              <h4>{t("actions.newInvite")}</h4>
+              <h3>{t("actions.newInvite")}</h3>
               <CreateInviteForm
                 formId={FORM_ID}
                 groupId={group.id}

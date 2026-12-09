@@ -103,6 +103,8 @@ export default memo(function TribeGroupListRow({
 
   const [isExpanded, setIsExpanded] = useState(false);
 
+  const usersId = `tribe-group-${group.id}-users`;
+
   return (
     <>
       <tr
@@ -112,7 +114,10 @@ export default memo(function TribeGroupListRow({
           isExpanded && "bg-bg",
         )}
       >
-        <td className="p-2 border-r border-t border-dotted border-bg4">
+        <th
+          scope="row"
+          className="text-left p-2 border-r border-t border-dotted border-bg4"
+        >
           <Link
             to={`/groups/${group.id}`}
             onClick={(e) => e.stopPropagation()}
@@ -120,14 +125,24 @@ export default memo(function TribeGroupListRow({
             className="w-fit flex gap-2 items-center border-b border-b-transparent border-dotted hover:border-b-fg2 transition-colors duration-100"
           >
             {group.name}
+            <span className="sr-only"> {t("a11y.opensInNewTab")}</span>
             <FontAwesomeIcon
               icon={faExternalLink}
               className="icon text-blue text-xs"
             />
           </Link>
-        </td>
+        </th>
         <td className=" p-2 border-t border-dotted border-bg4">
-          <div className="py-auto h-full flex items-center justify-between">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsExpanded((prev) => !prev);
+            }}
+            aria-expanded={isExpanded}
+            aria-controls={usersId}
+            className="w-full h-full flex items-center justify-between cursor-pointer"
+          >
             {t("generic.userCount", {
               count: tribeUsers.length,
             })}
@@ -139,17 +154,20 @@ export default memo(function TribeGroupListRow({
                 isExpanded ? "rotate-180" : "",
               )}
             />
-          </div>
+          </button>
         </td>
       </tr>
       <tr>
-        <td colSpan={3} className="p-0">
-          <Collapse open={isExpanded}>
+        <td colSpan={2} className="p-0">
+          <Collapse id={usersId} open={isExpanded}>
             <div className="bg-bg pt-2 p-4 mb-4 rounded-b-md">
               <div className="flex items-center justify-between py-2">
-                <h4>{t("groupManagement.list.users")}</h4>
+                <h3>{t("groupManagement.list.users")}</h3>
                 <ActionButton
                   labelTranslationKey="actions.addMembers"
+                  ariaLabel={t("a11y.groupManagement.addMembers", {
+                    groupName: group.name,
+                  })}
                   icon={faPlus}
                   onClick={() => {
                     addUsersModalState.open();
@@ -172,6 +190,9 @@ export default memo(function TribeGroupListRow({
                 <IconButton
                   icon={faTrashCan}
                   labelTranslationKey="actions.removeGroupFromTribe"
+                  ariaLabel={t("a11y.groupManagement.removeGroup", {
+                    groupName: group.name,
+                  })}
                   onClick={() => removeGroupModalState.open()}
                   className="text-red"
                 />

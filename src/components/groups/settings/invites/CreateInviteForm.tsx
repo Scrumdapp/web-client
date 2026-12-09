@@ -38,6 +38,8 @@ export const CreateInviteForm = ({
       .catch(() => {});
   };
 
+  const passwordErrorId = "invite-password-error";
+
   return (
     <form id={formId} onSubmit={handleSubmit}>
       <div className="flex justify-between py-2">
@@ -51,6 +53,8 @@ export const CreateInviteForm = ({
             setShowWarning(!/^[a-zA-Z0-9 !@#$%^&]{1,32}$/.test(e.target.value));
             setPassword(e.target.value);
           }}
+          invalid={showWarning}
+          describedBy={showWarning ? passwordErrorId : undefined}
           required
         />
         <div className="flex flex-3">
@@ -61,7 +65,9 @@ export const CreateInviteForm = ({
         </div>
       </div>
       {showWarning && (
-        <p className="text-red text-sm">{t("settings.invite.modal.error")}</p>
+        <p id={passwordErrorId} role="alert" className="text-red text-sm">
+          {t("settings.invite.modal.error")}
+        </p>
       )}
       {createInvite.error?.errors && createInvite.error.errors.length > 1 ? (
         <FieldApiErrorMessageList errors={createInvite.error.errors} />

@@ -85,6 +85,10 @@ export default {
       group: {
         name: "Group name",
       },
+      groupManagement: {
+        addMembers: "Add members to {{groupName}}",
+        removeGroup: "Remove {{groupName}} from tribe",
+      },
       changelogEntries: "Changelog entries",
       changelogLegend: "Legend",
     },
@@ -175,6 +179,10 @@ export default {
       },
       group: {
         name: "Groepsnaam",
+      },
+      groupManagement: {
+        addMembers: "Leden toevoegen aan {{groupName}}",
+        removeGroup: "Verwijder {{groupName}} uit de tribe",
       },
       changelogEntries: "Wijzigingen",
       changelogLegend: "Legenda",

@@ -14,34 +14,33 @@ const TribeGroupList = ({
   const { t } = useTranslation();
 
   return (
-    <>
-      <table className="table-fixed w-full">
-        <thead>
-          <tr className="h-12">
-            <th className="w-2/3 sm:w-1/3 p-1 md:p-2 text-left">
-              {t("groupManagement.list.group")}
-            </th>
-            <th className="w-1/3 sm:w-2/3 p-1 md:p-2 text-left border-l border-l-bg4 border-dotted truncate">
-              {t("groupManagement.list.users")}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {groups.map((group) => {
-            return group ? (
-              <TribeGroupListRow
-                key={group.id}
-                tribeId={tribeId}
-                group={group}
-                groups={groups}
-                tribeUsers={group.users}
-                onGroupChanged={onGroupChanged}
-              />
-            ) : null;
-          })}
-        </tbody>
-      </table>
-    </>
+    <table className="table-fixed w-full">
+      <thead>
+        <tr className="h-12">
+          <th scope="col" className="w-2/3 sm:w-1/3 p-1 md:p-2 text-left">
+            {t("groupManagement.list.group")}
+          </th>
+          <th
+            scope="col"
+            className="w-1/3 sm:w-2/3 p-1 md:p-2 text-left border-l border-l-bg4 border-dotted truncate"
+          >
+            {t("groupManagement.list.users")}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {groups.map((group) => (
+          <TribeGroupListRow
+            key={group.id}
+            tribeId={tribeId}
+            group={group}
+            groups={groups}
+            tribeUsers={group.users}
+            onGroupChanged={onGroupChanged}
+          />
+        ))}
+      </tbody>
+    </table>
   );
 };
 
