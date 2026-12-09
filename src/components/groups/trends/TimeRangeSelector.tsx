@@ -1,10 +1,8 @@
-import { Menu, MenuItems, MenuItem, MenuButton } from "@headlessui/react";
 import { useEffect, useState } from "react";
 import { toScrumdappDate } from "../../../js/utils/scrumdappDate";
 import { getWeekStart } from "../../../js/utils/timeUtils";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
+import { Select, SelectOption } from "../../generic/Select.tsx";
 
 export function TimeRangeSelector({
   onRangeSelected = () => {},
@@ -17,13 +15,13 @@ export function TimeRangeSelector({
 
   const options = [
     {
-      name: t("trends.twoweeks"),
+      name: t("time.week", { count: 2 }),
       from: () =>
         getWeekStart(new Date(new Date().getTime() - 14 * 24 * 60 * 60 * 1000)),
       to: () => new Date(),
     },
     {
-      name: t("trends.sixmonths"),
+      name: t("time.month", { count: 6 }),
       from: () =>
         getWeekStart(
           new Date(new Date().getTime() - 6 * 4 * 7 * 24 * 60 * 60 * 1000),
@@ -51,26 +49,20 @@ export function TimeRangeSelector({
   }, []);
 
   return (
-    <Menu as="div" className="relative">
-      <MenuButton className="btn border md:min-w-32 text-sm md:text-base">
-        {options[selectedOption].name}
-        <FontAwesomeIcon icon={faChevronDown} className={`shrink-0`} />
-      </MenuButton>
-      <MenuItems
-        transition
-        className="absolute z-10 mt-2 border rounded-md bg-bg w-full"
-      >
-        {options.map((it, i) => (
-          <MenuItem
-            key={i}
-            as="button"
-            className="btn w-full text-sm md:text-base"
-            onClick={() => selectOption(i)}
-          >
-            {it.name}
-          </MenuItem>
-        ))}
-      </MenuItems>
-    </Menu>
+    <Select
+      label={t("a11y.trends.timeRange")}
+      hideLabel
+      className="w-auto"
+      value={selectedOption}
+      onChange={selectOption}
+      buttonClassName="md:min-w-32 text-sm md:text-base gap-2"
+      optionClassName="text-sm md:text-base py-2"
+    >
+      {options.map((it, i) => (
+        <SelectOption key={i} value={i}>
+          {it.name}
+        </SelectOption>
+      ))}
+    </Select>
   );
 }

@@ -17,12 +17,12 @@ export default function HeaderMobile() {
   const location = useLocation();
 
   const links = [
-    { to: "/", label: t("header.home"), target: "_self" },
-    { to: "/groups", label: t("header.groups"), target: "_self" },
+    { to: "/", label: t("actions.navigation.home"), target: "_self" },
+    { to: "/groups", label: t("actions.navigation.groups"), target: "_self" },
     {
       to: "/tribes",
       coachOnly: true,
-      label: t("header.tribes"),
+      label: t("actions.navigation.tribes"),
       target: "_self",
     },
   ].filter((link) => !link.coachOnly || hasRole(user, Role.Coach));
@@ -34,15 +34,19 @@ export default function HeaderMobile() {
   return (
     <>
       <header className="flex flex-col mx-2 fixed top-0 left-0 right-0 z-50">
-        <nav className="relative z-20 bg-bg_h mt-2 flex px-1 rounded-full border shadow-xl w-full justify-between items-center">
+        <nav
+          aria-label={t("a11y.nav.main")}
+          className="relative z-20 bg-bg_h mt-2 flex px-1 rounded-full border shadow-xl w-full justify-between items-center"
+        >
           <div className="flex-1 min-w-0 text-fg font-bold text-xl">
             <Link
               to="/groups"
+              tabIndex={-1}
               className="horizontal gap-1 items-center max-w-fit"
             >
               <img
                 src="/ScrumdappLogoTransparent.webp"
-                alt={t("about.logo")}
+                alt=""
                 className="nav-icon max-w-full"
               />
               Scrumdapp
@@ -54,6 +58,7 @@ export default function HeaderMobile() {
               <NavLink
                 key={link.to}
                 to={link.to}
+                aria-label={link.label}
                 end
                 target={link.target}
                 className={({ isActive }) =>
@@ -71,7 +76,7 @@ export default function HeaderMobile() {
                 <span className="text-nowrap">{`${user.first_name} ${user.last_name}`}</span>
                 <img
                   src={user.avatar ?? "/Scrumdaddy.png"}
-                  alt={t("header.profileAlt")}
+                  alt={t("generic.profileAlt")}
                   className="nav-icon max-w-full"
                 />
               </div>
@@ -88,7 +93,7 @@ export default function HeaderMobile() {
             type="button"
             onClick={modal.isOpen ? modal.close : modal.open}
             className="btn aspect-square md:hidden"
-            aria-label={t("header.menuToggle")}
+            aria-label={t("actions.menuToggle")}
             aria-expanded={modal.isOpen}
           >
             <FontAwesomeIcon icon={modal.isOpen ? faXmark : faBars} />

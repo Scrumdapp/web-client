@@ -1,10 +1,6 @@
 export default {
   en: {
     errors: {
-      title: "Page not found | Scrumdapp",
-      goback: "Go back",
-      notfound: "404 error, page not found",
-
       generic: {
         badRequest: {
           title: "Bad request",
@@ -36,7 +32,6 @@ export default {
         notFound: {
           title: "Page not found",
           description: "The requested page could not be found.",
-          goback: "Go back",
         },
         unknown: {
           title: "Unknown error",
@@ -214,7 +209,6 @@ export default {
         notFound: {
           title: "Pagina niet gevonden",
           description: "De gevraagde pagina is niet gevonden.",
-          goback: "Ga terug",
         },
         unknown: {
           title: "Onbekende fout",

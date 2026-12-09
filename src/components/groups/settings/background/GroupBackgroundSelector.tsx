@@ -17,7 +17,7 @@ export function BackgroundSelector() {
   const modalState = useModalState();
 
   return (
-    <div className="card vertical gap-2">
+    <div id="backgrounds" tabIndex={-1} className="card vertical gap-2">
       <h3>{t("settings.background.header")}</h3>
       <p>{t("settings.background.text")}</p>
       <img
@@ -27,11 +27,11 @@ export function BackgroundSelector() {
       />
       <Button
         onClick={modalState.open}
-        aria-label={t("settings.background.change")}
+        aria-label={t("actions.changeBackground")}
         className="mr-auto btn border"
       >
         <FontAwesomeIcon icon={faImages} className="text-green" />
-        {t("settings.background.change")}
+        {t("actions.changeBackground")}
       </Button>
 
       <GroupBackgroundSelectorModal modal={modalState} />

@@ -81,13 +81,13 @@ export function UpdateGroupUserModal({
             <LoadScreen />
           ) : (
             <>
-              <FontAwesomeIcon icon={faCheck} /> {t("settings.users.save")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.save")}
             </>
           )}
         </button>
       </ModalActionRow>
       <ShowIf condition={errorValue != null}>
-        <p className="text-red text-right">
+        <p role="alert" className="text-red text-right">
           {errorValue?.status}: {errorValue?.message}
         </p>
       </ShowIf>

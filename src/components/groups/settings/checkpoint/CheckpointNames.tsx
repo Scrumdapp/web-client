@@ -97,7 +97,7 @@ export function CheckpointNamesLayout({
   const { t } = useTranslation();
 
   return (
-    <div className="card">
+    <div id="checkpointnames" tabIndex={-1} className="card">
       <div className="flex flex-row w-full justify-between items-center">
         <h3>{t("settings.checkpointNames.header")}</h3>
         {showButton && (
@@ -106,7 +106,7 @@ export function CheckpointNamesLayout({
             className="btn btn-secondary border"
           >
             <FontAwesomeIcon icon={faPencil} />
-            {t("settings.checkpointNames.edit")}
+            {t("actions.edit")}
           </button>
         )}
       </div>

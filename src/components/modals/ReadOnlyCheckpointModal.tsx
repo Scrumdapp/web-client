@@ -10,27 +10,27 @@ import { SessionCheckpointRow } from "../../js/models/checkpoint.ts";
 import { useTranslation } from "react-i18next";
 
 type ReadOnlyCheckpointModalProps = {
-  modal: ModalState;
-  row: SessionCheckpointRow | null;
+  state: ModalState;
+  checkpoint: SessionCheckpointRow;
 };
 
 export default function ReadOnlyCheckpointModal({
-  modal,
-  row,
+  state,
+  checkpoint,
 }: ReadOnlyCheckpointModalProps) {
   const { t } = useTranslation();
 
-  const userName = row ? `${row.first_name} ${row.last_name}` : "";
-  const presence = row?.presence ? String(row.presence) : null;
-  const stars = row?.stars ?? 0;
-  const notes = row?.comment ?? "";
-  const obstacle = row?.impediment ?? "";
+  const userName = `${checkpoint.first_name} ${checkpoint.last_name}`;
+  const presence = checkpoint.presence ? String(checkpoint.presence) : null;
+  const stars = checkpoint.stars ?? 0;
+  const notes = checkpoint.comment ?? "";
+  const obstacle = checkpoint.impediment ?? "";
 
   return (
-    <Modal state={modal}>
+    <Modal state={state}>
       <div className="space-y-5">
         <ModalHeadText>
-          {t("checkpoint.modalheaderreadonly", { name: userName })}
+          {t("checkpoint.modalHeaderReadOnly", { name: userName })}
         </ModalHeadText>
         <div className="flex flex-col space-y-2 w-full">
           <div className="grid grid-cols-2 gap-x-8 space-y-2 w-full">
@@ -46,7 +46,7 @@ export default function ReadOnlyCheckpointModal({
               {notes}
             </p>
           ) : (
-            <span className="text-fg4 italic">{t("checkpoint.nonotes")}</span>
+            <span className="text-fg4 italic">{t("checkpoint.noNotes")}</span>
           )}
           <h3 className="mt-2">{t("checkpoint.obstacle")}</h3>
           {obstacle.length > 0 ? (
@@ -55,17 +55,17 @@ export default function ReadOnlyCheckpointModal({
             </p>
           ) : (
             <span className="text-fg4 italic">
-              {t("checkpoint.noobstacles")}
+              {t("checkpoint.noObstacles")}
             </span>
           )}
         </div>
         <ModalActionRow>
           <button
             className="btn border"
-            onClick={() => modal.close()}
+            onClick={() => state.close()}
             type="button"
           >
-            {t("checkpoint.modal.close")}
+            {t("actions.close")}
           </button>
         </ModalActionRow>
       </div>

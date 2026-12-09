@@ -71,7 +71,7 @@ function ModalPage1({ onNextCalled, user }: ModalPageProps) {
         <ModalCancelButton />
         <button className="btn btn-red border" onClick={onNextCalled}>
           <FontAwesomeIcon icon={faArrowRight} />
-          {t("settings.users.delete.warn.next")}
+          {t("actions.continue")}
         </button>
       </ModalActionRow>
       <p className="muted text-right">
@@ -86,6 +86,10 @@ function ModalPage2({ onNextCalled, user }: ModalPageProps) {
   const [name, setName] = useState("");
   const { t } = useTranslation();
   const fullName = `${user.first_name} ${user.last_name}`;
+  const inputId = "delete-group-user-name";
+  const hasNameError = deleteGroupUser.error?.errors?.some(
+    (field) => field.field === "name",
+  );
 
   const canDelete = name.toLowerCase() == user.first_name.toLowerCase();
 
@@ -108,15 +112,22 @@ function ModalPage2({ onNextCalled, user }: ModalPageProps) {
             target: user.first_name,
           })}
         </p>
+        <label className="sr-only" htmlFor={inputId}>
+          {t("settings.users.delete.confirm.placeholder")}
+        </label>
         <input
+          id={inputId}
           placeholder={t("settings.users.delete.confirm.placeholder")}
           className="write-section w-full"
           onChange={(e) => setName(e.target.value)}
+          aria-invalid={hasNameError || undefined}
+          aria-describedby={hasNameError ? `${inputId}-error` : undefined}
         />
       </div>
       <FieldApiErrorMessage
         errors={deleteGroupUser.error?.errors ?? null}
         field="name"
+        id={`${inputId}-error`}
       />
 
       <ModalActionRow>
@@ -127,7 +138,7 @@ function ModalPage2({ onNextCalled, user }: ModalPageProps) {
           disabled={!canDelete || deleteGroupUser.loading}
         >
           <FontAwesomeIcon icon={faTrashCan} />
-          {t("settings.users.delete.confirm.next")}
+          {t("actions.delete")}
         </button>
       </ModalActionRow>
       <p className="muted text-right">
@@ -152,7 +163,7 @@ function ModalPage3({ onSucceedCalled, user }: ModalPageProps) {
       <ModalActionRow>
         <button className="btn btn-secondary border" onClick={onSucceedCalled}>
           <FontAwesomeIcon icon={faCheck} />
-          {t("settings.users.delete.deleted.close")}
+          {t("actions.close")}
         </button>
       </ModalActionRow>
       <p className="muted text-right">

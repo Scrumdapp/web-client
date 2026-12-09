@@ -7,10 +7,12 @@ export default function ErrorPage() {
 
   return (
     <div className="app-container vertical gap-4">
-      <title>{t("errors.generic.notFound.title")}</title>
+      <title>{t("title.noPage")}</title>
+      <h1 className="text-center">{t("errors.generic.notFound.title")}</h1>
       <img
         src="https://http.cat/images/404.jpg"
-        alt={t("errors.generic.notFound.description")}
+        alt=""
+        aria-hidden="true"
         className="border rounded-2xl mx-auto max-w-full"
       />
       <a
@@ -21,7 +23,7 @@ export default function ErrorPage() {
           navigate(-1);
         }}
       >
-        {t("errors.generic.notFound.goback")}
+        {t("actions.goBack")}
       </a>
     </div>
   );

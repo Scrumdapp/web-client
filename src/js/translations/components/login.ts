@@ -2,18 +2,16 @@ export default {
   en: {
     login: {
       modal: {
-        headtext: "Log in with your account",
         expired: "Your session has expired. Please log-in again",
-        login: "Login",
+        headtext: "Log in with your account",
       },
     },
   },
   nl: {
     login: {
       modal: {
-        headtext: "Log in met je account",
         expired: "Je sessie is verlopen. Log opnieuw in",
-        login: "Login",
+        headtext: "Log in met je account",
       },
     },
   },

@@ -15,9 +15,23 @@ export function SettingsPage() {
 
   return (
     <div className="vertical gap-4">
-      <title>{t("settings.title")}</title>
-      <div className="card">
+      <title>{t("title.settings")}</title>
+      <div className="card horizontal items-center flex-wrap gap-2">
         <h2>{t("settings.header")}</h2>
+        <a className="skip-link-group-settings" href="#members">
+          {t("a11y.skipToContentMembers")}
+        </a>
+        <a className="skip-link-group-settings" href="#checkpointnames">
+          {t("a11y.skipToContentCheckpointNames")}
+        </a>
+        <ShowIf condition={hasRole(user, Role.Coach)}>
+          <a className="skip-link-group-settings" href="#invites">
+            {t("a11y.skipToContentInvites")}
+          </a>
+        </ShowIf>
+        <a className="skip-link-group-settings" href="#backgrounds">
+          {t("a11y.skipToContentBackgrounds")}
+        </a>
       </div>
       <UsersTable />
       <CheckpointNames />

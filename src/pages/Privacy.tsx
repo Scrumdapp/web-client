@@ -6,7 +6,7 @@ export default function Privacy() {
   return (
     <div className="mx-2 md:mx-0">
       <div className="app-container mx-2 md:mx-auto card horizontal gap-3 mb-4">
-        <title>{t("privacy.title")}</title>
+        <title>{t("title.privacy")}</title>
         <div>
           <h1>{t("privacy.header")}</h1>
           <br />
@@ -62,16 +62,20 @@ export default function Privacy() {
               className="text-link"
               href="mailto:info@scrumdapp.com"
               target="_blank"
+              rel="noopener noreferrer"
             >
               {t("privacy.link1")}
+              <span className="sr-only"> {t("a11y.opensInNewTab")}</span>
             </a>
             {t("privacy.text13")}
             <a
               className="text-link"
               href="https://scrumdapp.com/#Contact"
               target="_blank"
+              rel="noopener noreferrer"
             >
               {t("privacy.link2")}
+              <span className="sr-only"> {t("a11y.opensInNewTab")}</span>
             </a>
           </p>
         </div>

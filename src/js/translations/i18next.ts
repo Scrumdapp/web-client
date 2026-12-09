@@ -2,22 +2,21 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
-import privacy from "./pages/privacy";
+import actions from "./components/actions";
+import changelog from "./components/changelogs";
+import error from "./components/errors.ts";
+import generic from "./components/generic";
+import login from "./components/login.ts";
+import timeAndCalendar from "./components/time-and-calendar.ts";
+import titles from "./components/titles";
 import about from "./pages/about";
-import settings from "./pages/settings";
-import invite from "./pages/invite";
-import groups from "./pages/groups";
-import checkpoint from "./pages/checkpoint";
-import calendar from "./pages/calendar";
-import trends from "./pages/trends";
 import analytics from "./pages/analytics";
-import error from "./pages/error";
-import header from "./pages/header";
-import footer from "./pages/footer";
-import date from "./pages/date";
-import modal from "./pages/modal";
-import login from "./pages/login";
-import changelog from "./pages/changelog";
+import checkpoint from "./pages/checkpoint";
+import groups from "./pages/groups";
+import privacy from "./pages/privacy";
+import settings from "./pages/settings";
+import trends from "./pages/trends";
+import a11y from "./pages/a11y";
 import tribes from "./pages/tribes";
 import navigation from "./pages/navigation";
 
@@ -26,22 +25,21 @@ type PageModule = Record<string, TranslationStrings>;
 type Resources = Record<string, { translation: TranslationStrings }>;
 
 const pages: PageModule[] = [
-  privacy,
-  about,
-  settings,
-  invite,
-  groups,
-  checkpoint,
-  calendar,
-  trends,
-  analytics,
-  error,
-  header,
-  footer,
-  date,
-  modal,
-  login,
+  actions,
   changelog,
+  error,
+  generic,
+  login,
+  timeAndCalendar,
+  titles,
+  about,
+  analytics,
+  checkpoint,
+  groups,
+  privacy,
+  settings,
+  trends,
+  a11y,
   tribes,
   navigation,
 ];
@@ -53,6 +51,16 @@ const resources = pages.reduce<Resources>((acc, page) => {
   });
   return acc;
 }, {});
+
+const titleSuffix = " | Scrumdapp";
+Object.values(resources).forEach(({ translation }) => {
+  const titles = translation.title as Record<string, string> | undefined;
+  if (titles) {
+    for (const key of Object.keys(titles)) {
+      titles[key] += titleSuffix;
+    }
+  }
+});
 
 i18n
   .use(LanguageDetector)
@@ -67,3 +75,11 @@ i18n
   });
 
 export default i18n;
+
+const syncDocumentLanguage = (lng?: string) => {
+  if (typeof document !== "undefined" && lng) {
+    document.documentElement.lang = lng.split("-")[0];
+  }
+};
+i18n.on("languageChanged", syncDocumentLanguage);
+syncDocumentLanguage(i18n.resolvedLanguage ?? i18n.language);
