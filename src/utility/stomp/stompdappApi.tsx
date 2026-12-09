@@ -19,5 +19,5 @@ export const StompdappApi = {
         jsonBodyConverter(cb),
       ),
   ),
-  ...createCheckpointSubscriptions()
+  ...createCheckpointSubscriptions(),
 };
