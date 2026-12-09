@@ -21,7 +21,7 @@ import {
 import { parseLocalYearMonth } from "../../js/utils/analyticsUtils.ts";
 
 const monthNavBtn =
-  "btn flex-none bg-bg1 rounded-full size-7 p-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-bg1 disabled:active:bg-bg1";
+  "btn flex-none bg-bg1 rounded-full size-8 p-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-bg1 disabled:active:bg-bg1";
 
 export function MyTrendsPage() {
   const { t, i18n } = useTranslation();
@@ -60,7 +60,7 @@ export function MyTrendsPage() {
   return (
     <div className="vertical gap-4">
       <title>{t("title.myTrends")}</title>
-      <h2>{t("analytics.header")}</h2>
+      <h2 className="card">{t("analytics.header")}</h2>
 
       {/* The 3 stat tiles at the top of the page */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">

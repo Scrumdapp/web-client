@@ -6,14 +6,15 @@ import { BackgroundOverride } from "../../js/context/background/BackgroundOverri
 import ErrorPage from "../../pages/ErrorPage.tsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
-import { t } from "i18next";
 import { useModalState } from "../../js/hooks/useModalState.ts";
 import { NavigationSidebar } from "../generic/NavigationSidebar.tsx";
 import NavigationSidebarModal from "../modals/NavigationSidebarModal.tsx";
 import { GroupUsersProvider } from "../../utility/groupUsers/GroupUsersProvider.tsx";
+import { useTranslation } from "react-i18next";
 import { SidebarDates } from "../generic/navigation/SidebarDates.tsx";
 
 export function GroupLayout() {
+  const { t } = useTranslation();
   const modal = useModalState();
   const params = useParams();
   const groupId = parseInt(params.groupId ?? "nan");
@@ -32,7 +33,7 @@ export function GroupLayout() {
             {(ctx) => (
               <>
                 <BackgroundOverride
-                  background={ctx!.group!.background_preference ?? "1"}
+                  background={ctx!!.group!!.background_preference ?? "1"}
                 />
                 <div className="flex horizontal justify-start gap-1 mt-6 md:mt-0">
                   <div>
@@ -41,11 +42,21 @@ export function GroupLayout() {
                       onClick={modal.open}
                       className="btn aspect-square md:hidden"
                       aria-label={t("actions.menuToggle")}
+                      aria-expanded={modal.isOpen}
                     >
                       <FontAwesomeIcon icon={faBars} />
                     </button>
                   </div>
                   <h1> {ctx!!.group!!.name} </h1>
+                  <a className="skip-link-group" href="#groupmenu">
+                    {t("a11y.skipToContentGroupMenu")}
+                  </a>
+                  <a className="skip-link-group" href="#recent">
+                    {t("a11y.skipToContentRecent")}
+                  </a>
+                  <a className="skip-link-group" href="#checkpoint">
+                    {t("a11y.skipToContentCheckpoint")}
+                  </a>
                 </div>
                 <NavigationSidebarModal
                   modal={modal}

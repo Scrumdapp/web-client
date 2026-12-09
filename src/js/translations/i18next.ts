@@ -16,6 +16,7 @@ import groups from "./pages/groups";
 import privacy from "./pages/privacy";
 import settings from "./pages/settings";
 import trends from "./pages/trends";
+import a11y from "./pages/a11y";
 import tribes from "./pages/tribes";
 import groupManagement from "./pages/groupManagement";
 
@@ -38,6 +39,7 @@ const pages: PageModule[] = [
   privacy,
   settings,
   trends,
+  a11y,
   tribes,
   groupManagement,
 ];
@@ -73,3 +75,11 @@ i18n
   });
 
 export default i18n;
+
+const syncDocumentLanguage = (lng?: string) => {
+  if (typeof document !== "undefined" && lng) {
+    document.documentElement.lang = lng.split("-")[0];
+  }
+};
+i18n.on("languageChanged", syncDocumentLanguage);
+syncDocumentLanguage(i18n.resolvedLanguage ?? i18n.language);

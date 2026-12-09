@@ -61,7 +61,7 @@ export default {
       addMembers: "Voeg leden toe",
       addMembersToGroup: "Voeg leden toe aan {{groupName}}",
       addCheckpointName: "Voeg een nieuwe checkpoint naam toe",
-      apply: "Toepassen",
+      apply: "Opslaan",
       cancel: "Annuleer",
       changeBackground: "Wijzig achtergrond",
       close: "Sluiten",

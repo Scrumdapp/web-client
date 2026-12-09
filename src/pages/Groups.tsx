@@ -38,7 +38,7 @@ export default function Groups() {
       <div className="gap-4 vertical md:horizontal justify-between">
         <div className="flex flex-wrap justify-between gap-2 md:grid md:grid-cols-3">
           <div className="basis-full">
-            <h1>{t("groups.pageTitle")}</h1>
+            <h1 className="sr-only md:not-sr-only">{t("groups.pageTitle")}</h1>
           </div>
           <div className="flex-1 md:col-start-2">
             <div className="flex justify-start md:justify-center align-top w-fit md:w-full">
@@ -71,6 +71,7 @@ export default function Groups() {
           const filteredGroups = groups.filter((group) =>
             group.name.toLowerCase().includes(search.toLowerCase().trim()),
           );
+          const noGroups = filteredGroups.length === 0;
           return (
             <ul className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 justify-center">
               {filteredGroups.length === 0 && t("groups.noGroups")}
@@ -82,6 +83,28 @@ export default function Groups() {
                 </li>
               ))}
             </ul>
+            <>
+              <p role="status" className="sr-only">
+                {noGroups
+                  ? t("groups.noGroups")
+                  : t("groups.searchResults", {
+                      count: filteredGroups.length,
+                    })}
+              </p>
+              {noGroups ? (
+                <p aria-hidden="true">{t("groups.noGroups")}</p>
+              ) : (
+                <ul className="grid gap-2 md:gap-4 grid-cols-2 md:grid-cols-3 justify-center">
+                  {filteredGroups.map((group) => (
+                    <li key={group.id}>
+                      <Link to={`/groups/${group.id}`} className="block">
+                        <GroupCard group={group} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           );
         }}
       </GetGroupsComponent>

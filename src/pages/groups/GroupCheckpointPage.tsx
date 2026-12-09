@@ -1,6 +1,13 @@
 import { CheckpointSession } from "../../components/checkins/CheckpointSession.tsx";
 import { toScrumdappDate } from "../../js/utils/scrumdappDate.ts";
 import { faAdd } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
+import {
+  parseScrumdappDate,
+  toScrumdappDate,
+} from "../../js/utils/scrumdappDate.ts";
+import { faChevronDown, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
 import { LoadScreen } from "../../components/generic/LoadScreen.tsx";
 import { useApi } from "../../js/hooks/api/useApi.ts";
@@ -50,12 +57,15 @@ export function GroupCheckpointPage({
     getCheckpointSessions.runCommand(group.id, { date });
   };
 
+  const isCurrent = date === currentDate;
+
   return (
     <div className="space-y-3">
       <title>{group.name ? `${group.name} | Scrumdapp` : "Scrumdapp"}</title>
       <div className="px-2 card flex justify-between w-full min-h-19 items-center sm:px-4">
         <DaySwitcher
           date={date}
+          prevDate={prevDate}
           currentDate={currentDate}
           previousUrl={`/groups/${group.id}?date=${prevDate}`}
           nextUrl={`/groups/${group.id}?date=${nextDate}`}
@@ -81,15 +91,18 @@ export function GroupCheckpointPage({
       ) : currentDate == date ? (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
           <h2>{t("checkpoint.noCheckpoint.today")}</h2>
+          <h2>{t("checkpoint.noCheckpoint.today")}</h2>
           <p className="text-center">
+            {t("checkpoint.noCheckpoint.todayDescription")}
             {t("checkpoint.noCheckpoint.todayDescription")}
           </p>
         </div>
       ) : (
         <div className="py-4 flex flex-col items-center text-center justify-center gap-2">
           <h2>{t("checkpoint.noCheckpoint.past")}</h2>
+          <h2>{t("checkpoint.noCheckpoint.past")}</h2>
           <p className="text-center">
-            {t("checkpoint.noCheckpoint.pastdescription")}
+            {t("checkpoint.noCheckpoint.pastDescription")}
           </p>
         </div>
       )}
