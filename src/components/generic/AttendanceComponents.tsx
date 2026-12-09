@@ -34,9 +34,12 @@ export const AttendanceCircle = ({
 }) => {
   const option = getAttendanceOption(value);
   return option.value === null ? (
-    <div className={cn("size-3 rounded-full bg-bg2 border", option.border)} />
+    <div
+      className={cn("size-3 rounded-full bg-bg2 border", option.border)}
+      aria-hidden
+    />
   ) : (
-    <div className={cn("size-3 rounded-full", option.background)} />
+    <div className={cn("size-3 rounded-full", option.background)} aria-hidden />
   );
 };
 
@@ -48,10 +51,6 @@ export const AttendanceCircleBar = memo(
     groupName: string;
     presences: TribeCheckpointPresence[];
   }) => {
-    // Not finished here:
-    // Does the API response include members without data?
-    // If not, frontend should add extra circles for missing members
-
     const { t } = useTranslation();
     const sorted = [...presences].sort(
       (a, b) =>
@@ -68,15 +67,28 @@ export const AttendanceCircleBar = memo(
       }))
       .filter((row) => row.names.length > 0);
 
+    const summary = tooltipRows
+      .map(
+        (row) =>
+          `${t(row.labelKey)} (${row.names.length}): ${row.names.join(", ")}`,
+      )
+      .join("; ");
+
     return (
       <div
         tabIndex={0}
+        role="img"
+        aria-label={`${groupName}: ${summary}`}
+        onKeyDown={(e) => e.key === "Escape" && e.currentTarget.blur()}
         className="attendance-bar w-fit flex flex-wrap items-center justify-center gap-1 p-2 rounded-lg outline-none transition-colors hover:bg-bg2 focus-visible:bg-bg2"
       >
         {sorted.map((p, i) => (
           <AttendanceCircle key={i} value={p.presence} />
         ))}
-        <div className="attendance-tooltip w-64 p-3 bg-bg border border-fg4 rounded-lg shadow-lg text-sm text-fg">
+        <div
+          className="attendance-tooltip w-64 p-3 bg-bg border border-fg4 rounded-lg shadow-lg text-sm text-fg"
+          aria-hidden
+        >
           <span className="block font-bold mb-1.5">{groupName}</span>
           <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5">
             {tooltipRows.map((row) => (

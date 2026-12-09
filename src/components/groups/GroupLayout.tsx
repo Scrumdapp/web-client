@@ -11,7 +11,7 @@ import { NavigationSidebar } from "../generic/NavigationSidebar.tsx";
 import NavigationSidebarModal from "../modals/NavigationSidebarModal.tsx";
 import { GroupUsersProvider } from "../../utility/groupUsers/GroupUsersProvider.tsx";
 import { useTranslation } from "react-i18next";
-import { SidebarDates } from "../generic/navigation/SidebarDates.tsx";
+import { GroupSidebarDates } from "../generic/navigation/SidebarDates.tsx";
 
 export function GroupLayout() {
   const { t } = useTranslation();
@@ -79,7 +79,7 @@ export function GroupLayout() {
                 basePath={navigationBasePath}
                 className="card"
               />
-              <SidebarDates scope="group" entityId={groupId} />
+              <GroupSidebarDates groupId={groupId} />
             </div>
             <div className="flex-1 flex flex-col">
               <GroupRouter />

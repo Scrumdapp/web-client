@@ -1,25 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi";
 import { useApiComponent } from "../../../js/hooks/api/useApiComponent";
 import { useTranslation } from "react-i18next";
-import { SidebarScope } from "../../../constants/navigation";
+import { SessionDates } from "../../../js/models/checkpoint";
+import { PropsWithChildren } from "react";
 
-export function SidebarDates({
-  scope,
-  entityId,
-}: {
-  scope: SidebarScope;
-  entityId: number;
-}) {
+function SidebarDatesShell({ children }: PropsWithChildren) {
   const { t } = useTranslation();
-  const GetDatesApiComponent = useApiComponent(
-    scope === "tribe"
-      ? ScrumdappApi.getRecentTribeCheckpointDates()
-      : ScrumdappApi.getRecentGroupCheckpointDates(),
-  );
-
   return (
-    <div
+    <nav
       id="recent"
       tabIndex={-1}
       aria-label={t("a11y.nav.recentDates")}
@@ -27,19 +16,59 @@ export function SidebarDates({
     >
       <span>{t("actions.navigation.recent")}</span>
       <hr className="text-gray my-2" />
-      <GetDatesApiComponent input={[entityId, 5]}>
-        {(dates) =>
-          dates.dates.map((date) => (
-            <Link
-              key={date.date}
-              to={`/${scope === "tribe" ? "tribes" : "groups"}/${entityId}?date=${date.date}`}
-              className="btn text-gray! py-1!"
-            >
-              {date.date}
-            </Link>
-          ))
-        }
-      </GetDatesApiComponent>
-    </div>
+      {children}
+    </nav>
+  );
+}
+
+function SidebarDateLinks({
+  dates,
+  basePath,
+}: {
+  dates: SessionDates;
+  basePath: string;
+}) {
+  const [searchParams] = useSearchParams();
+  const activeDate = searchParams.get("date");
+
+  return dates.dates.map(({ date }) => (
+    <Link
+      key={date}
+      to={`${basePath}?date=${date}`}
+      aria-current={date === activeDate ? "date" : undefined}
+      className="btn text-gray! py-1! aria-[current=date]:text-fg! aria-[current=date]:font-bold"
+    >
+      {date}
+    </Link>
+  ));
+}
+
+export function GroupSidebarDates({ groupId }: { groupId: number }) {
+  const GetDates = useApiComponent(
+    ScrumdappApi.getRecentGroupCheckpointDates(),
+  );
+  return (
+    <SidebarDatesShell>
+      <GetDates input={[groupId, 5]}>
+        {(dates) => (
+          <SidebarDateLinks dates={dates} basePath={`/groups/${groupId}`} />
+        )}
+      </GetDates>
+    </SidebarDatesShell>
+  );
+}
+
+export function TribeSidebarDates({ tribeId }: { tribeId: number }) {
+  const GetDates = useApiComponent(
+    ScrumdappApi.getRecentTribeCheckpointDates(),
+  );
+  return (
+    <SidebarDatesShell>
+      <GetDates input={[tribeId, 5]}>
+        {(dates) => (
+          <SidebarDateLinks dates={dates} basePath={`/tribes/${tribeId}`} />
+        )}
+      </GetDates>
+    </SidebarDatesShell>
   );
 }

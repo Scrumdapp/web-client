@@ -28,8 +28,8 @@ export function TribeCheckpointPageWrapper() {
   } catch {
     return (
       <CustomErrorScreen
-        errorTitle={t("checkpoint.invaliddate.title")}
-        errorDescription={t("checkpoint.invaliddate.description")}
+        errorTitle={t("checkpoint.invalidDate.title")}
+        errorDescription={t("checkpoint.invalidDate.description")}
       />
     );
   }

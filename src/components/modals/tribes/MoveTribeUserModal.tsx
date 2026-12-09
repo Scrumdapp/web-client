@@ -70,40 +70,44 @@ export default function MoveTribeUserModal({
           </p>
         ) : (
           <>
-            <p>
-              {t("groupManagement.moveUser.description", {
-                userName: groupUser.first_name,
-              })}
-            </p>
-            <ul className="flex flex-col">
-              {availableGroups.map((group, idx) => (
-                <li
-                  key={group.id}
-                  className={cn(
-                    "h-12 p-1 transition-colors hover:bg-bg2",
-                    group.id === selectedGroupId ? "bg-bg2" : "",
-                    idx + 1 !== availableGroups.length
-                      ? "border-b border-b-bg2"
-                      : "",
-                  )}
-                >
-                  <label className="flex items-center gap-3 py-1 h-full">
-                    <Radio
-                      name="target_group"
-                      value={group.id}
-                      checked={group.id === selectedGroupId}
-                      onChange={() => setSelectedGroupId(group.id)}
-                    />
-                    <span className="flex flex-1 justify-between">
-                      <span>{group.name}</span>
-                      <span className="text-sm text-fg3">
-                        {t("generic.userCount", { count: group.users.length })}
+            <fieldset>
+              <legend className="mb-2">
+                {t("groupManagement.moveUser.description", {
+                  userName: groupUser.first_name,
+                })}
+              </legend>
+              <ul className="flex flex-col">
+                {availableGroups.map((group, idx) => (
+                  <li
+                    key={group.id}
+                    className={cn(
+                      "h-12 p-1 transition-colors hover:bg-bg2",
+                      group.id === selectedGroupId ? "bg-bg2" : "",
+                      idx + 1 !== availableGroups.length
+                        ? "border-b border-b-bg2"
+                        : "",
+                    )}
+                  >
+                    <label className="flex items-center gap-3 py-1 h-full">
+                      <Radio
+                        name="target_group"
+                        value={group.id}
+                        checked={group.id === selectedGroupId}
+                        onChange={() => setSelectedGroupId(group.id)}
+                      />
+                      <span className="flex flex-1 justify-between">
+                        <span>{group.name}</span>
+                        <span className="text-sm text-fg3">
+                          {t("generic.userCount", {
+                            count: group.users.length,
+                          })}
+                        </span>
                       </span>
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
           </>
         )}
         <ApiErrorMessage error={moveTribeUser.error} />

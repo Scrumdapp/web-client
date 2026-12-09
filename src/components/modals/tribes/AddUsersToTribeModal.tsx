@@ -53,6 +53,9 @@ const AddUsersToTribeModal = ({
     >
       <span>{new Date(invite.expiresAt).toLocaleString()}</span>
       <IconButton
+        ariaLabel={t("a11y.invite.copy", {
+          date: new Date(invite.expiresAt).toLocaleString(),
+        })}
         onClick={() => copy(invite)}
         icon={isCopied(invite) ? faCheck : faCopy}
         iconClassName={isCopied(invite) ? "text-green" : "text-blue"}

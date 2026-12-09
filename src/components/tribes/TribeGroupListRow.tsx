@@ -37,6 +37,8 @@ const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
   const removeUserModalState = useModalState();
   const moveUserModalState = useModalState();
 
+  const { t } = useTranslation();
+  const fullName = `${user.first_name} ${user.last_name}`;
   return (
     <>
       <li
@@ -45,14 +47,16 @@ const TribeGroupListUserRow = memo(function TribeGroupListUserRow({
           isLast ? "" : "border-b border-b-fg4",
         )}
       >
-        <span>{`${user.first_name} ${user.last_name}`}</span>
+        <span>{fullName}</span>
         <div className="flex items-center gap-2">
           <IconButton
+            ariaLabel={t("a11y.users.move", { name: fullName })}
             icon={faArrowRightArrowLeft}
             onClick={() => moveUserModalState.open()}
             iconClassName="text-yellow"
           />
           <IconButton
+            ariaLabel={t("a11y.users.delete", { name: fullName })}
             icon={faTrashCan}
             onClick={() => removeUserModalState.open()}
             iconClassName="text-red"

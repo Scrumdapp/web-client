@@ -48,6 +48,7 @@ export default {
       users: {
         edit: "Edit {{name}}",
         delete: "Remove {{name}} from group",
+        move: "Move {{name}} to a different group",
       },
       checkpointNames: {
         field: "Checkpoint name {{index}}",
@@ -75,6 +76,7 @@ export default {
         duration: "Duration",
         actions: "Actions",
         copied: "Invite link copied to clipboard",
+        copy: "Copy invite link, valid until {{date}}",
       },
       checkpointModal: {
         name: "Checkpoint name",
@@ -137,6 +139,7 @@ export default {
       users: {
         edit: "Bewerk {{name}}",
         delete: "Verwijder {{name}} uit de groep",
+        move: "Verplaats {{name}} naar een andere groep",
       },
       checkpointNames: {
         field: "Checkpoint naam {{index}}",
@@ -164,6 +167,7 @@ export default {
         duration: "Duur",
         actions: "Acties",
         copied: "Uitnodigingslink gekopieerd naar klembord",
+        copy: "Kopieer uitnodigingslink, geldig tot {{date}}",
       },
       checkpointModal: {
         name: "Checkpoint naam",

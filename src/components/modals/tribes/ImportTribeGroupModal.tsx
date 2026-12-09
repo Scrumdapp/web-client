@@ -67,36 +67,40 @@ export default function ImportTribeGroupModal({
 
             return (
               <>
-                <p>{t("groupManagement.import.description")}</p>
-                <ul className="flex flex-col">
-                  {available.map((group, idx) => (
-                    <li
-                      key={group.id}
-                      className={cn(
-                        "h-12 p-1 transition-colors hover:bg-bg2",
-                        idx + 1 !== available.length
-                          ? "border-b border-b-bg2"
-                          : "",
-                      )}
-                    >
-                      <label className="flex items-center gap-3 py-1 h-full">
-                        <Checkbox
-                          name={`group_${group.id}`}
-                          checked={selectedIds.includes(group.id)}
-                          onChange={(e) => toggle(group.id, e.target.checked)}
-                        />
-                        <span className="flex flex-1 justify-between">
-                          <span>{group.name}</span>
-                          <span className="text-sm text-fg3">
-                            {t("generic.userCount", {
-                              count: group.user_count,
-                            })}
+                <fieldset>
+                  <legend className="mb-2">
+                    {t("groupManagement.import.description")}
+                  </legend>
+                  <ul className="flex flex-col">
+                    {available.map((group, idx) => (
+                      <li
+                        key={group.id}
+                        className={cn(
+                          "h-12 p-1 transition-colors hover:bg-bg2",
+                          idx + 1 !== available.length
+                            ? "border-b border-b-bg2"
+                            : "",
+                        )}
+                      >
+                        <label className="flex items-center gap-3 py-1 h-full">
+                          <Checkbox
+                            name={`group_${group.id}`}
+                            checked={selectedIds.includes(group.id)}
+                            onChange={(e) => toggle(group.id, e.target.checked)}
+                          />
+                          <span className="flex flex-1 justify-between">
+                            <span>{group.name}</span>
+                            <span className="text-sm text-fg3">
+                              {t("generic.userCount", {
+                                count: group.user_count,
+                              })}
+                            </span>
                           </span>
-                        </span>
-                      </label>
-                    </li>
-                  ))}
-                </ul>
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
               </>
             );
           }}

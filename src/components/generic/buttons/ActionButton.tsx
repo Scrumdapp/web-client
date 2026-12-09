@@ -2,12 +2,6 @@ import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import IconButton from "./IconButton";
 import { cn } from "../../../js/utils/tw";
 
-/*
-
-aria label props required
-
-*/
-
 const ActionButton = ({
   labelTranslationKey,
   onClick,
@@ -17,6 +11,7 @@ const ActionButton = ({
   type = "button",
   formId,
   className,
+  ariaLabel,
 }: {
   labelTranslationKey: string;
   onClick?: () => void;
@@ -26,10 +21,12 @@ const ActionButton = ({
   className?: string;
   formId?: string;
   type?: "submit" | "button";
+  ariaLabel?: string;
 }) => {
   return (
     <IconButton
       labelTranslationKey={labelTranslationKey}
+      ariaLabel={ariaLabel}
       type={type}
       icon={icon}
       formId={formId}
