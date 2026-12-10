@@ -39,7 +39,7 @@ function ChangelogLink({
       target="_blank"
       rel="noopener noreferrer"
     >
-      {children} <FontAwesomeIcon icon={faExternalLinkAlt} className="ml-1" />
+      {children}<FontAwesomeIcon icon={faExternalLinkAlt} className="ml-1" />
       <span className="sr-only"> {t("a11y.opensInNewTab")}</span>
     </a>
   );

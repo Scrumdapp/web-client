@@ -9,6 +9,7 @@ const items: ChangelogItem[] = [
     link: "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
   },
   { type: "feature", key: "exportTrends" },
+  { type: "feature", key: "snow" },
   { type: "enrichment", key: "betterTranslations" },
   { type: "enrichment", key: "reworkInvites" },
   { type: "enrichment", key: "uiChanges" },
