@@ -29,7 +29,7 @@ type ExportOptionProps = {
   iconClassName: string;
   title: string;
   description: string;
-  format: string;
+  format: ExportFormat;
   loading: boolean;
   disabled: boolean;
   onClick: () => void;
@@ -157,7 +157,9 @@ export function ExportAnalyticsModal({
       <fieldset>
         <legend className="mb-1">
           {t("analytics.export.period")}{" "}
-          <span className="text-fg4 text-sm">({t("generic.optional")})</span>
+          <span className="text-fg4 text-sm">
+            ({t("generic.optional")}: {t("analytics.export.periodHint")})
+          </span>
         </legend>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -171,7 +173,7 @@ export function ExportAnalyticsModal({
               max={toDate || today}
               invalid={invalidRange || fromDateApiError}
               describedBy={describedBy(
-                invalidRange ? "export-range-error" : "export-range-hint",
+                invalidRange && "export-range-error",
                 fromDateApiError && "export-from-error",
               )}
               labelClassName="text-fg2"
@@ -193,7 +195,7 @@ export function ExportAnalyticsModal({
               max={today}
               invalid={invalidRange || toDateApiError}
               describedBy={describedBy(
-                invalidRange ? "export-range-error" : "export-range-hint",
+                invalidRange && "export-range-error",
                 toDateApiError && "export-to-error",
               )}
               labelClassName="text-fg2"
@@ -206,20 +208,13 @@ export function ExportAnalyticsModal({
             />
           </div>
 
-          {invalidRange ? (
+          {invalidRange && (
             <p
               id="export-range-error"
               role="alert"
               className="text-sm text-red sm:col-span-2"
             >
               {t("analytics.export.invalidRange")}
-            </p>
-          ) : (
-            <p
-              id="export-range-hint"
-              className="text-sm text-fg3 sm:col-span-2"
-            >
-              {t("analytics.export.periodHint")}
             </p>
           )}
         </div>
