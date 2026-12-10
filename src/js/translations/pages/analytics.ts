@@ -59,7 +59,7 @@ export default {
         summaryDescription: "Overzicht van de hele periode",
         dump: "Ruwe data",
         dumpDescription: "Gedetailleerde checkpoints per dag",
-        downloading: "Je download wordt voorbereid…",
+        downloading: "De download wordt voorbereid…",
         error: "Er ging iets mis bij het exporteren. Probeer het opnieuw.",
         fromDate: "Van",
         toDate: "Tot en met",
