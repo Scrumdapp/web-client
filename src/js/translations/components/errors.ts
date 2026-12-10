@@ -171,7 +171,7 @@ export default {
           failed: {
             title: "Export failed",
             description:
-              "Your data could not be exported. Please try again later",
+              "The data could not be exported. Please try again later",
           },
         },
       },
