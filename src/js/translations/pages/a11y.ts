@@ -114,7 +114,7 @@ export default {
       accountMenu: "Accountmenu",
       currentLanguage: "huidige taal",
       snow: {
-        toggle: "Sneeuw aan/uit",
+        toggle: "Zet sneeuw aan/uit",
       },
       social: {
         linkedin: "Scrumdapp op LinkedIn",
