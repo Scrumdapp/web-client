@@ -46,6 +46,7 @@ export function GroupCheckpointPage({
   const [checkpointSessions, setCheckpointSessions] = useEditableApiData(
     getCheckpointSessions.data,
   );
+
   useStompdappSubscription(
     StompdappApi.checkpointSessionCreated(group.id),
     (msg) => {
@@ -54,6 +55,7 @@ export function GroupCheckpointPage({
       }
       setCheckpointSessions((it) => {
         if (it == null) return null;
+        if (it.find((s) => s.id == msg.id)) return it; // already in list
         it.push(msg);
         return it;
       });
