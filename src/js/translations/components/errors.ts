@@ -352,7 +352,7 @@ export default {
           failed: {
             title: "Exporteren mislukt",
             description:
-              "Je data kon niet worden geëxporteerd. Probeer het later opnieuw.",
+              "De data kon niet worden geëxporteerd. Probeer het later opnieuw.",
           },
         },
       },
