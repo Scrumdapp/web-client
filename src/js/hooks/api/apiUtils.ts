@@ -1,5 +1,5 @@
 import { EventBus } from "../../events/eventBus.ts";
-import { isErrorDto, isExportErrorDto } from "../../models/dto/errorDto.ts";
+import { isErrorDto } from "../../models/dto/errorDto.ts";
 import { ApiError, RequestException } from "./apiError.ts";
 
 type CacheEntry = {
@@ -114,12 +114,12 @@ export async function makeApiRequest<T>(
   const requestPromise = fetch(actualUrl, init)
     .then(async (it) => {
       if (it.status >= 400) {
-        const json: unknown = await it.json().catch(() => undefined);
+        const json = await it.json();
 
-        if (isErrorDto(json) || isExportErrorDto(json)) {
-          throw new ApiError(it.status, json);
+        if (!isErrorDto(json)) {
+          throw new ApiError(it.status, "Unkown error");
         }
-        throw new ApiError(it.status, "Unknown error");
+        throw new ApiError(json.status, json);
       }
       if (it.status == 204) {
         return null;
