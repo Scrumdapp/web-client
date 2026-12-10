@@ -112,7 +112,7 @@ export default {
       opensInNewTab: "(opent in een nieuw tabblad)",
       analytics: {
         export: {
-          pdf: "Download een samenvatting van jouw data als PDF",
+          pdf: "Download een samenvatting van de data als PDF",
           csv: "Download jouw gedetailleerde checkpoints als CSV",
         },
       },
