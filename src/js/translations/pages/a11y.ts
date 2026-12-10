@@ -113,7 +113,7 @@ export default {
       analytics: {
         export: {
           pdf: "Download een samenvatting van de data als PDF",
-          csv: "Download jouw gedetailleerde checkpoints als CSV",
+          csv: "Download de gedetailleerde checkpoints als CSV",
         },
       },
       nav: {
