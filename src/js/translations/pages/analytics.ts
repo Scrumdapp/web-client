@@ -4,6 +4,7 @@ export default {
       header: "My trends",
       calendarTitlePrefix: "Attendance:",
       calendarCheckpointAriaLabel: "Choose which checkpoint to show",
+      export: {},
       mood: "Self-reflection",
       moodAxisLabel: "Stars (0–5)",
       yearly: "Attendance over the year",

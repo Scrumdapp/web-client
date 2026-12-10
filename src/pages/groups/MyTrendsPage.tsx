@@ -19,6 +19,10 @@ import {
   useTrendSummary,
 } from "../../js/hooks/analytics/useMyAnalytics.ts";
 import { parseLocalYearMonth } from "../../js/utils/analyticsUtils.ts";
+import ActionButton from "../../components/generic/buttons/ActionButton.tsx";
+import { faDownload } from "@fortawesome/free-solid-svg-icons";
+import { useModalState } from "../../js/hooks/useModalState.ts";
+import { ExportAnalyticsModal } from "../../components/modals/ExportAnalyticsModal.tsx";
 
 const monthNavBtn =
   "btn flex-none bg-bg1 rounded-full size-8 p-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-bg1 disabled:active:bg-bg1";
@@ -26,6 +30,7 @@ const monthNavBtn =
 export function MyTrendsPage() {
   const { t, i18n } = useTranslation();
   const group = useGroup();
+  const exportModalState = useModalState();
 
   const summary = useTrendSummary(group.id);
   const mood = useMoodTrend(group.id);
@@ -60,7 +65,15 @@ export function MyTrendsPage() {
   return (
     <div className="vertical gap-4">
       <title>{t("title.myTrends")}</title>
-      <h2 className="card">{t("analytics.header")}</h2>
+
+      <div className="card flex items-center justify-between">
+        <h2>{t("analytics.header")}</h2>
+        <ActionButton
+          onClick={exportModalState.open}
+          labelTranslationKey="actions.export"
+          icon={faDownload}
+        />
+      </div>
 
       {/* The 3 stat tiles at the top of the page */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -184,6 +197,7 @@ export function MyTrendsPage() {
       >
         {(data) => <YearlyAttendanceBlock {...data} />}
       </AnalyticsCard>
+      <ExportAnalyticsModal state={exportModalState} />
     </div>
   );
 }
