@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
 import { LoadScreen } from "../../components/generic/LoadScreen";
 import { ErrorScreen } from "../../components/generic/ErrorScreen";
@@ -7,13 +7,12 @@ import { InGroup } from "./InGroup";
 import AcceptInvite from "./AcceptInvite";
 
 export function InviteRouter() {
-  const [searchParams] = useSearchParams();
-  const { inviteId: unparsedInviteId } = useParams();
+  const { groupId: unparsedInviteId, token: rawToken } = useParams();
 
-  const token = searchParams.get("token") ?? "";
+  const token = rawToken ?? "";
   const inviteId = parseInt(unparsedInviteId!);
 
-  const getGroupInvite = useApi(ScrumdappApi.GetGroupInvite(), {
+  const getGroupInvite = useApi(ScrumdappApi.getGroupInvite(), {
     fetchOnCreated: [inviteId, token],
   });
   const getUserGroups = useApi(ScrumdappApi.getGroups(), {
@@ -45,7 +44,7 @@ export function InviteRouter() {
   }
 
   const group = getUserGroups.data!.find(
-    (it) => it.id == getGroupInvite.data?.groupId,
+    (it) => it.id == getGroupInvite.data?.group_id,
   );
   if (group) {
     return <InGroup group={group} />;

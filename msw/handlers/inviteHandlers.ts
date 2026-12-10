@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw";
-import { InviteResponse } from "../../src/js/models/invites.tsx";
+import { GroupInviteResponse } from "../../src/js/models/invites.tsx";
 import { groupData } from "./groupHandlers";
 import { Group } from "../../src/js/models/group";
 import {
@@ -7,7 +7,7 @@ import {
   toScrumdappDate,
 } from "../../src/js/utils/scrumdappDate";
 
-export type InviteResponseDB = InviteResponse & {
+export type InviteResponseDB = GroupInviteResponse & {
   password: string;
 };
 
@@ -40,11 +40,11 @@ function createInviteData(group: Group, count = -1) {
 
     const invite = {
       id: 0,
-      groupId: group.id,
+      group_id: group.id,
       token: generateInsecureTestToken(),
-      expiresAt: toScrumdappDate(expires),
+      expires_at: toScrumdappDate(expires),
       password: "123",
-      isActive: !expired,
+      is_active: !expired,
     };
     const id = inviteDataById.push(invite);
     invite.id = id;
@@ -63,22 +63,21 @@ function generateInsecureTestToken() {
 }
 
 export const inviteHandlers = [
-  http.post("/api/invites", async ({ request }) => {
+  http.post("/api/invites/groups/:groupId", async ({ request, params }) => {
     const json = (await request.json()!) as object;
-    const params = new URL(request.url).searchParams;
     const group = groupData.find(
-      (it) => it.id == parseInt(params.get("group") as string),
+      (it) => it.id == parseInt(params["groupId"] as string),
     )!;
 
     const expires = "expiresAt" in json ? (json.expiresAt as string) : "";
     const password = "password" in json ? (json.password as string) : "";
     const invite: InviteResponseDB = {
       id: 0,
-      groupId: group.id,
+      group_id: group.id,
       token: generateInsecureTestToken(),
-      expiresAt: expires,
+      expires_at: expires,
       password: password,
-      isActive: true,
+      is_active: true,
     };
 
     const id = inviteDataById.push(invite);
@@ -87,20 +86,20 @@ export const inviteHandlers = [
 
     return HttpResponse.json(invite);
   }),
-  http.get("/api/invites", ({ request }) => {
-    const params = new URL(request.url).searchParams;
+  http.get("/api/invites/groups/:groupId", ({ params }) => {
     const group = groupData.find(
-      (it) => it.id == parseInt(params.get("group") as string),
+      (it) => it.id == parseInt(params["groupId"] as string),
     )!;
     return HttpResponse.json(inviteData[group.id]);
   }),
-  http.get("/api/invites/:inviteId", ({ params }) => {
+  http.get("/api/invites/groups/:groupId/accept/:token", ({ params }) => {
+    // Update this to work with a token
     return HttpResponse.json(
-      inviteDataById[parseInt(params["inviteId"] as string)],
+      inviteDataById[parseInt(params["groupId"] as string)],
     );
   }),
-  http.post("/api/invites/:inviteId/accept", ({ params }) => {
-    const id = parseInt(params["inviteId"] as string);
+  http.post("/api/invites/groups/:groupId/accept", ({ params }) => {
+    const id = parseInt(params["groupId"] as string);
     if (id == 4) {
       return HttpResponse.json(
         {
@@ -116,7 +115,7 @@ export const inviteHandlers = [
 
     return new HttpResponse(undefined, { status: 204 });
   }),
-  http.delete("/api/invites/:inviteId", ({}) => {
+  http.delete("/api/invites/groups/:groupId", ({}) => {
     return new HttpResponse();
   }),
 ];

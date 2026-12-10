@@ -6,7 +6,7 @@ import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import { ModalState } from "../../js/hooks/useModalState.ts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { InviteResponse } from "../../js/models/invites.tsx";
+import { GroupInviteResponse } from "../../js/models/invites.tsx";
 import {
   CopyFeedback,
   CreateInviteForm,
@@ -27,12 +27,12 @@ export default function InviteComponentModal({
   onCreated,
 }: InviteComponentModalProps) {
   const { t } = useTranslation();
-  const [createdInvite, setCreatedInvite] = useState<InviteResponse | null>(
+  const [createdInvite, setCreatedInvite] = useState<GroupInviteResponse | null>(
     null,
   );
   const FORM_ID = `group-${groupId}-invite`;
 
-  const handleCreated = (invite: InviteResponse) => {
+  const handleCreated = (invite: GroupInviteResponse) => {
     setCreatedInvite(invite);
     onCreated();
   };

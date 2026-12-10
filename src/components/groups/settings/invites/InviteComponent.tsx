@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { faCopy } from "@fortawesome/free-regular-svg-icons";
 import { useApi } from "../../../../js/hooks/api/useApi.ts";
-import { InviteResponse } from "../../../../js/models/invites.tsx";
+import { GroupInviteResponse } from "../../../../js/models/invites.tsx";
 import useTempState from "../../../../js/hooks/useTempState.ts";
 import { useTranslation } from "react-i18next";
 import InviteComponentModal from "../../../modals/InviteComponentModal.tsx";
@@ -18,13 +18,13 @@ export default function Invites({ groupId }: InvitesProps) {
   const { t } = useTranslation();
   const modal = useModalState();
   const [modalKey, setModalKey] = useState(0);
-  const getGroupInvites = useApi(ScrumdappApi.GetGroupInvites());
+  const getGroupInvites = useApi(ScrumdappApi.getGroupInvites());
   const [copiedId, setCopiedId] = useTempState<number>(null);
 
   const invites = getGroupInvites.data ?? [];
 
-  const handleCopyInvite = (invite: InviteResponse) => {
-    const link = `${window.location.origin}/invites/${invite.id}?token=${invite.token}`;
+  const handleCopyInvite = (invite: GroupInviteResponse) => {
+    const link = `${window.location.origin}/invites/groups/${invite.group_id}/accept/${invite.token}`;
     navigator.clipboard.writeText(link);
     setCopiedId(invite.id);
   };
@@ -77,11 +77,11 @@ export default function Invites({ groupId }: InvitesProps) {
               </thead>
               <tbody>
                 {invites.map((invite) => {
-                  const expired = new Date(invite.expiresAt) < new Date();
+                  const expired = new Date(invite.expires_at) < new Date();
                   return (
                     <tr key={invite.id}>
                       <th scope="row" className="p-2 text-left">
-                        {new Date(invite.expiresAt).toLocaleString()}
+                        {new Date(invite.expires_at).toLocaleString()}
                       </th>
                       <td>
                         <button

@@ -21,7 +21,10 @@ export default function AppRouter() {
       <Route path="/tribes/:tribeId/*" element={<TribeLayout />} />
       <Route path="/about" element={<About />} />
       <Route path="/privacy" element={<Privacy />} />
-      <Route path="/invites/:inviteId" element={<InviteRouter />} />
+      <Route
+        path="/invites/groups/:groupId/accept/:token"
+        element={<InviteRouter />}
+      />
       <Route path="*" element={<ErrorPage />} />
     </Routes>
   );

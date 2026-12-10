@@ -7,14 +7,14 @@ import { FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "../../../../js/hooks/api/useApi.ts";
 import { ScrumdappApi } from "../../../../js/hooks/api/scrumdappApi.ts";
-import { InviteResponse } from "../../../../js/models/invites.tsx";
+import { GroupInviteResponse } from "../../../../js/models/invites.tsx";
 import { inviteLink } from "../../../../js/utils/invite.ts";
 import { Input } from "../../../generic/Input.tsx";
 
 type CreateInviteProps = {
   groupId: number;
   formId: string;
-  onCreated: (invite: InviteResponse) => void;
+  onCreated: (invite: GroupInviteResponse) => void;
 };
 
 export const CreateInviteForm = ({
@@ -26,7 +26,7 @@ export const CreateInviteForm = ({
   const [password, setPassword] = useState("");
   const [expireHours, setExpireHours] = useState(12);
   const [showWarning, setShowWarning] = useState(false);
-  const createInvite = useApi(ScrumdappApi.CreateInvite());
+  const createInvite = useApi(ScrumdappApi.createGroupInvite());
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -82,7 +82,7 @@ export const CreateInviteForm = ({
   );
 };
 
-export function InviteLinkResult({ invite }: { invite: InviteResponse }) {
+export function InviteLinkResult({ invite }: { invite: GroupInviteResponse }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3 my-3 sm:my-3">
@@ -92,7 +92,7 @@ export function InviteLinkResult({ invite }: { invite: InviteResponse }) {
       </span>
       <p className="text-xs text-fg4">
         {t("settings.invite.modal.expires", {
-          date: new Date(invite.expiresAt).toLocaleString(),
+          date: new Date(invite.expires_at).toLocaleString(),
         })}
       </p>
     </div>

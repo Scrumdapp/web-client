@@ -1,7 +1,10 @@
+export interface GroupInviteResponse extends InviteResponse {
+  group_id: number;
+}
+
 export interface InviteResponse {
   id: number;
-  groupId: number;
   token: string;
-  expiresAt: string;
-  isActive: boolean;
+  expires_at: string;
+  is_active: boolean;
 }

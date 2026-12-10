@@ -4,21 +4,25 @@ import { useTranslation } from "react-i18next";
 import { useApi } from "../../js/hooks/api/useApi.ts";
 import { LoadScreen } from "../../components/generic/LoadScreen.tsx";
 import { useState } from "react";
-import { InviteResponse } from "../../js/models/invites.tsx";
+import { GroupInviteResponse } from "../../js/models/invites.tsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons";
 
-export default function AcceptInvite({ invite }: { invite: InviteResponse }) {
+export default function AcceptInvite({
+  invite,
+}: {
+  invite: GroupInviteResponse;
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
 
-  const acceptInviteRequest = useApi(ScrumdappApi.AcceptInvite());
+  const acceptInviteRequest = useApi(ScrumdappApi.acceptGroupInvite());
 
   const handleAcceptInvite = () => {
     acceptInviteRequest
-      .runCommand(invite.id, invite.token, password)
-      .then(() => navigate(`/groups/${invite.groupId}`))
+      .runCommand(invite.group_id, invite.token, password)
+      .then(() => navigate(`/groups/${invite.group_id}`))
       .catch((e) => console.error(e));
   };
 
@@ -35,7 +39,7 @@ export default function AcceptInvite({ invite }: { invite: InviteResponse }) {
       <title>{t("title.acceptInvite")}</title>
       <div className="card flex flex-col">
         <h1>
-          {t("settings.invite.accept.header")} {invite.groupId}!
+          {t("settings.invite.accept.header")} {invite.group_id}!
         </h1>
         <p>{t("settings.invite.accept.text")}</p>
         <form
