@@ -22,6 +22,9 @@ export default {
       },
       accountMenu: "Account menu",
       currentLanguage: "current language",
+      snow: {
+        toggle: "Toggle snow",
+      },
       social: {
         linkedin: "Scrumdapp on LinkedIn",
         x: "Scrumdapp on X",
@@ -110,6 +113,9 @@ export default {
       },
       accountMenu: "Accountmenu",
       currentLanguage: "huidige taal",
+      snow: {
+        toggle: "Sneeuw aan/uit",
+      },
       social: {
         linkedin: "Scrumdapp op LinkedIn",
         x: "Scrumdapp op X",
