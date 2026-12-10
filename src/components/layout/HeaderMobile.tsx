@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { LogoutButton } from "../generic/LogoutButton.tsx";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { LogoutButton } from "../generic/buttons/LogoutButton.tsx";
 import { useUser } from "../../js/context/user/useUser.ts";
 import LanguageSwitch from "../translation/LanguageSwitch.tsx";
 import { useTranslation } from "react-i18next";
@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useModalState } from "../../js/hooks/useModalState.ts";
 import HeaderMobileModal from "../modals/HeaderMobileModal.tsx";
+import { hasRole, Role } from "../../js/utils/userPermissions.ts";
 
 export default function HeaderMobile() {
   const { t } = useTranslation();
@@ -18,7 +19,13 @@ export default function HeaderMobile() {
   const links = [
     { to: "/", label: t("actions.navigation.home"), target: "_self" },
     { to: "/groups", label: t("actions.navigation.groups"), target: "_self" },
-  ];
+    {
+      to: "/tribes",
+      coachOnly: true,
+      label: t("actions.navigation.tribes"),
+      target: "_self",
+    },
+  ].filter((link) => !link.coachOnly || hasRole(user, Role.Coach));
 
   useEffect(() => {
     modal.close();
@@ -47,15 +54,19 @@ export default function HeaderMobile() {
           </div>
 
           <h2 className="hidden md:flex gap-4">
-            {links.map((link, i) => (
-              <Link
-                key={i}
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
                 to={link.to}
                 aria-label={link.label}
-                className="btn py-1!"
+                end
+                target={link.target}
+                className={({ isActive }) =>
+                  `btn py-1! ${isActive ? "bg-bg2" : ""}`
+                }
               >
                 {link.label}
-              </Link>
+              </NavLink>
             ))}
           </h2>
 

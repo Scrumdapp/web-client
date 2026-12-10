@@ -23,7 +23,7 @@ export const Calendar = memo(({ yearMonth }: CalendarProps) => {
   const { t, i18n } = useTranslation();
   const group = useGroup();
   const GetCalendarDatesComponent = useApiComponent(
-    ScrumdappApi.getCheckpointDatesInMonth(),
+    ScrumdappApi.getGroupCheckpointDatesInMonth(),
   );
 
   const yearMonthDate = parseYearMonth(yearMonth);

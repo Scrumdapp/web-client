@@ -22,7 +22,10 @@ export function UsersTableUserRow({
 
   return (
     <tr>
-      <th scope="row" className="p-2 border-r border-t border-dotted text-left">
+      <th
+        scope="row"
+        className="p-2 border-r border-t border-dotted text-left border-bg4"
+      >
         {groupUser.first_name} {groupUser.last_name}
       </th>
       <td className="p-2 border-t border-dotted">
@@ -32,7 +35,7 @@ export function UsersTableUserRow({
             : "settings.users.ghost.visible",
         )}
       </td>
-      <td className="flex justify-end gap-1 p-2 border-t border-dotted">
+      <td className="flex justify-end gap-1 p-2 border-t border-dotted border-bg4">
         <button
           type="button"
           className="btn border btn-secondary min-w-6 min-h-6"

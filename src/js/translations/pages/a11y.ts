@@ -18,6 +18,7 @@ export default {
         footer: "Footer",
         social: "Social media",
         group: "Group",
+        tribe: "Tribe",
         recentDates: "Recent checkpoint dates",
       },
       accountMenu: "Account menu",
@@ -50,6 +51,7 @@ export default {
       users: {
         edit: "Edit {{name}}",
         delete: "Remove {{name}} from group",
+        move: "Move {{name}} to a different group",
       },
       checkpointNames: {
         field: "Checkpoint name {{index}}",
@@ -77,6 +79,7 @@ export default {
         duration: "Duration",
         actions: "Actions",
         copied: "Invite link copied to clipboard",
+        copy: "Copy invite link, valid until {{date}}",
       },
       checkpointModal: {
         name: "Checkpoint name",
@@ -84,6 +87,10 @@ export default {
       },
       group: {
         name: "Group name",
+      },
+      groupManagement: {
+        addMembers: "Add members to {{groupName}}",
+        removeGroup: "Remove {{groupName}} from tribe",
       },
       changelogEntries: "Changelog entries",
       changelogLegend: "Legend",
@@ -109,6 +116,7 @@ export default {
         footer: "Voettekst",
         social: "Sociale media",
         group: "Groep",
+        tribe: "Tribe",
         recentDates: "Recente checkpointdatums",
       },
       accountMenu: "Accountmenu",
@@ -141,6 +149,7 @@ export default {
       users: {
         edit: "Bewerk {{name}}",
         delete: "Verwijder {{name}} uit de groep",
+        move: "Verplaats {{name}} naar een andere groep",
       },
       checkpointNames: {
         field: "Checkpoint naam {{index}}",
@@ -168,6 +177,7 @@ export default {
         duration: "Duur",
         actions: "Acties",
         copied: "Uitnodigingslink gekopieerd naar klembord",
+        copy: "Kopieer uitnodigingslink, geldig tot {{date}}",
       },
       checkpointModal: {
         name: "Checkpoint naam",
@@ -175,6 +185,10 @@ export default {
       },
       group: {
         name: "Groepsnaam",
+      },
+      groupManagement: {
+        addMembers: "Leden toevoegen aan {{groupName}}",
+        removeGroup: "Verwijder {{groupName}} uit de tribe",
       },
       changelogEntries: "Wijzigingen",
       changelogLegend: "Legenda",

@@ -21,15 +21,21 @@ html {
 }
 
 @variant sm {
-  html { font-size: 87.5%; }
+  html {
+    font-size: 87.5%;
+  }
 }
 
 @variant md {
-  html { font-size: 93.75%; }
+  html {
+    font-size: 93.75%;
+  }
 }
 
 @variant lg {
-  html { font-size: 100%; }
+  html {
+    font-size: 100%;
+  }
 }
 
 ::placeholder {

@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
-import { useApi } from "../../js/hooks/api/useApi";
+import { useEffect, useState } from "react";
 import { ModalState } from "../../js/hooks/useModalState";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
@@ -14,13 +12,28 @@ import {
 } from "../generic/FieldApiErrorMessage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { CreateGroup } from "../../js/models/group";
+import { ApiError } from "../../js/hooks/api/apiError";
 
-export function CreateGroupModal({ state }: { state: ModalState }) {
+export function CreateGroupModalShell({
+  state,
+  onSubmit,
+  loading,
+  error,
+}: {
+  state: ModalState;
+  onSubmit: (group: CreateGroup) => Promise<unknown>;
+  loading: boolean;
+  error: ApiError | null;
+}) {
   const { t } = useTranslation();
   const [name, setName] = useState("");
-  const createGroupCommand = useApi(ScrumdappApi.createGroup());
+
+  useEffect(() => {
+    if (!state.isOpen) setName("");
+  }, [state.isOpen]);
   const nameError = "create-group-name-error";
-  const hasNameError = hasFieldError(createGroupCommand.error?.errors, "name");
+  const hasNameError = hasFieldError(error?.errors, "name");
 
   return (
     <Modal state={state}>
@@ -29,12 +42,10 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
         id="create-group-form"
         onSubmit={(e) => {
           e.preventDefault();
-
-          if (createGroupCommand.loading) return;
-
-          createGroupCommand.runCommand({ name }).then(() => {
-            state.close();
-          });
+          if (loading) return;
+          onSubmit({ name })
+            .then(() => state.accept())
+            .catch(() => {});
         }}
       >
         <label className="sr-only" htmlFor="create-group-name">
@@ -54,7 +65,7 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
           aria-describedby={hasNameError ? nameError : undefined}
         />
         <FieldApiErrorMessage
-          errors={createGroupCommand.error?.errors ?? null}
+          errors={error?.errors ?? null}
           field="name"
           id={nameError}
         />
@@ -68,11 +79,11 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
           disabled={!name}
           className="btn border btn-secondary"
         >
-          {createGroupCommand.loading ? (
+          {loading ? (
             <LoadScreen />
           ) : (
             <>
-              <FontAwesomeIcon icon={faCheck} /> {t("actions.submit")}
+              <FontAwesomeIcon icon={faCheck} /> {t("actions.create")}
             </>
           )}
         </button>

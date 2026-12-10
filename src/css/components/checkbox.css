@@ -1,31 +1,40 @@
-.checkbox-container {
-  @apply relative cursor-pointer pr-8;
+.checkbox {
+  @apply relative inline-flex shrink-0;
 }
 
-.checkbox-container input {
-  @apply absolute w-0 h-0 opacity-0 cursor-pointer;
+.checkbox input {
+  @apply sr-only;
 }
 
-.checkmark {
-  @apply transition duration-150 absolute top-0 bottom-0 right-0 w-6 h-6 bg-red-deep border rounded-md flex;
+.checkbox-mark {
+  @apply transition duration-150 w-5 h-5 flex border border-fg4 rounded bg-bg text-xs text-transparent;
 }
 
-.checkbox-container input:checked ~ .checkmark {
-  @apply bg-green-deep;
-}
-
-.checkbox-container:hover input ~ .checkmark {
-  @apply bg-red-deep/75;
-}
-
-.checkbox-container:hover input:checked ~ .checkmark {
-  @apply bg-green-deep/75;
-}
-
-.checkbox-container input:focus-visible ~ .checkmark {
-  @apply outline-fg outline-dotted outline-2 outline-offset-2;
-}
-
-.checkmark > * {
+.checkbox-mark > * {
   @apply m-auto;
+}
+
+.checkbox:hover .checkbox-mark,
+label:hover .checkbox-mark {
+  @apply border-fg;
+}
+
+.checkbox input:checked + .checkbox-mark {
+  @apply bg-blue border-blue text-bg;
+}
+
+.checkbox input:focus-visible + .checkbox-mark {
+  @apply outline-dotted outline-2 outline-offset-2 outline-fg;
+}
+
+label:has(.checkbox) {
+  @apply cursor-pointer;
+}
+
+.checkbox input:disabled + .checkbox-mark {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.checkbox input[type="radio"] + .checkbox-mark {
+  @apply rounded-full;
 }

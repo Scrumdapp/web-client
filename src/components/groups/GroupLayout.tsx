@@ -1,17 +1,17 @@
 import { useParams } from "react-router-dom";
 import { GroupProvider } from "../../js/context/group/GroupProvider.tsx";
-import { GroupSidebar } from "./GroupSidebar.tsx";
 import { groupContext } from "../../js/context/group/groupContext.ts";
 import { GroupRouter } from "../../router/GroupRouter.tsx";
-import { GroupSidebarDates } from "./GroupSidebarDates.tsx";
 import { BackgroundOverride } from "../../js/context/background/BackgroundOverride.tsx";
 import ErrorPage from "../../pages/ErrorPage.tsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import { useModalState } from "../../js/hooks/useModalState.ts";
-import GroupSidebarModal from "../modals/GroupSidebarModal.tsx";
+import { NavigationSidebar } from "../generic/NavigationSidebar.tsx";
+import NavigationSidebarModal from "../modals/NavigationSidebarModal.tsx";
 import { GroupUsersProvider } from "../../utility/groupUsers/GroupUsersProvider.tsx";
 import { useTranslation } from "react-i18next";
+import { GroupSidebarDates } from "../generic/navigation/SidebarDates.tsx";
 
 export function GroupLayout() {
   const { t } = useTranslation();
@@ -22,6 +22,8 @@ export function GroupLayout() {
   if (isNaN(groupId)) return <ErrorPage />;
 
   const GroupConsumer = groupContext.Consumer;
+
+  const navigationBasePath = `/groups/${groupId}`;
 
   return (
     <GroupProvider groupId={groupId}>
@@ -56,17 +58,28 @@ export function GroupLayout() {
                     {t("a11y.skipToContentCheckpoint")}
                   </a>
                 </div>
-                <GroupSidebarModal
+                <NavigationSidebarModal
                   modal={modal}
-                  groupName={ctx!!.group!!.name}
-                />
+                  ariaLabel={`${t("a11y.nav.group")}: ${ctx?.group?.name}`}
+                  title={ctx!!.group!!.name}
+                >
+                  <NavigationSidebar
+                    scope="group"
+                    basePath={navigationBasePath}
+                    onNavigate={modal.close}
+                  />
+                </NavigationSidebarModal>
               </>
             )}
           </GroupConsumer>
           <div className="flex gap-4">
             <div className="hidden md:flex flex-col gap-4">
-              <GroupSidebar />
-              <GroupSidebarDates />
+              <NavigationSidebar
+                scope="group"
+                basePath={navigationBasePath}
+                className="card"
+              />
+              <GroupSidebarDates groupId={groupId} />
             </div>
             <div className="flex-1 flex flex-col">
               <GroupRouter />

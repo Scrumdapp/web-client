@@ -26,19 +26,16 @@ for (const group of groupData) {
 function createInviteData(group: Group, count = -1) {
   const invites: InviteResponseDB[] = [];
   const now = parseScrumdappDate(toScrumdappDate(new Date()));
-
+  const DAY = 24 * 60 * 60 * 1000;
   if (count == -1) {
-    count = Math.floor(Math.random() * 5);
+    count = 5; //Math.floor(Math.random() * 5);
   }
 
   for (let i = count; i-- > 0;) {
     const expires = parseScrumdappDate(
-      toScrumdappDate(
-        new Date(
-          Math.random() * (7 * 24 * 60 * 60 * 1000) - 2 * 24 * 60 * 60 * 1000,
-        ),
-      ),
+      toScrumdappDate(new Date(Date.now() + Math.random() * 7 * DAY - 2 * DAY)),
     );
+
     const expired = now >= expires;
 
     const invite = {
@@ -47,7 +44,7 @@ function createInviteData(group: Group, count = -1) {
       token: generateInsecureTestToken(),
       expiresAt: toScrumdappDate(expires),
       password: "123",
-      isActive: expired,
+      isActive: !expired,
     };
     const id = inviteDataById.push(invite);
     invite.id = id;
