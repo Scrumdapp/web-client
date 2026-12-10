@@ -19,10 +19,16 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "../../js/utils/tw";
 import { ExportFormat } from "../../js/models/trends";
-import { toScrumdappDate } from "../../js/utils/scrumdappDate";
 import { saveBlob } from "../../js/utils/download";
 import { useState } from "react";
 import { Input } from "../generic/Input";
+
+const exportDateFormatter = new Intl.DateTimeFormat("en", {
+  timeZone: "Europe/Amsterdam",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
 type ExportOptionProps = {
   icon: IconDefinition;
@@ -111,7 +117,12 @@ export function ExportAnalyticsModal({
   const startingDate = exportDates.data?.starting_date ?? undefined;
   const hasNoData = exportDates.data?.starting_date === null;
 
-  const today = toScrumdappDate(new Date());
+  const { year, month, day } = Object.fromEntries(
+    exportDateFormatter
+      .formatToParts(new Date())
+      .map(({ type, value }) => [type, value]),
+  );
+  const today = `${year}-${month}-${day}`;
 
   const invalidRange = fromDate !== "" && toDate !== "" && fromDate > toDate;
 
@@ -145,7 +156,10 @@ export function ExportAnalyticsModal({
   const toDateApiError = hasFieldError(fieldErrors, "toDate");
 
   const apiError = exportCommand.error ?? exportDates.error;
-  const showGeneralError = apiError && !apiError?.errors?.length;
+  const generalErrorKey =
+    apiError && !apiError.errors?.length
+      ? apiError.descriptionTranslationKey
+      : null;
 
   const describedBy = (...ids: (string | false | undefined)[]) =>
     ids.filter(Boolean).join(" ") || undefined;
@@ -247,15 +261,13 @@ export function ExportAnalyticsModal({
         aria-live="polite"
         className={cn(
           "mt-2 text-sm min-h-5",
-          showGeneralError ? "text-red" : "text-fg3",
+          generalErrorKey ? "text-red" : "text-fg3",
         )}
       >
         {exportCommand.loading && t("analytics.export.downloading")}
+        {!exportCommand.loading && generalErrorKey && t(generalErrorKey)}
         {!exportCommand.loading &&
-          showGeneralError &&
-          t("analytics.export.error")}
-        {!exportCommand.loading &&
-          !showGeneralError &&
+          !generalErrorKey &&
           hasNoData &&
           t("analytics.export.noData")}
       </p>
