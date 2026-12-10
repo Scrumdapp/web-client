@@ -16,7 +16,7 @@ export default {
       analytics: {
         export: {
           pdf: "Download a summary of the data as PDF",
-          csv: "Download your detailed checkpoints as CSV",
+          csv: "Download the detailed checkpoints as CSV",
         },
       },
       nav: {
