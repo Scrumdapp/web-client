@@ -6,12 +6,11 @@ import { faSnowflake } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "../../../js/utils/tw";
 
 const STORAGE_KEY = "snow";
-const SNOW_START_DAY = 8;
 
 const isSnowSeason = () => {
-  const now = new Date();
+  const month = new Date().getMonth();
 
-  return now.getMonth() === 11 && now.getDate() >= SNOW_START_DAY;
+  return month === 11 || month === 0;
 };
 
 const SnowToggle = () => {
