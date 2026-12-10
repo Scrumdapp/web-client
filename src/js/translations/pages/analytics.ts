@@ -5,12 +5,12 @@ export default {
       calendarTitlePrefix: "Attendance:",
       calendarCheckpointAriaLabel: "Choose which checkpoint to show",
       export: {
-        header: "Export your data",
+        header: "Export data",
         summary: "Summary",
         summaryDescription: "Overview of the entire period",
         dump: "Raw data",
         dumpDescription: "Detailed checkpoints per day",
-        downloading: "Preparing your download…",
+        downloading: "Preparing the download…",
         error: "Something went wrong while exporting. Please try again.",
         fromDate: "From",
         toDate: "To",
@@ -54,7 +54,7 @@ export default {
       calendarTitlePrefix: "Aanwezigheid:",
       calendarCheckpointAriaLabel: "Kies welk checkpoint je wilt zien",
       export: {
-        header: "Exporteer jouw data",
+        header: "Exporteer data",
         summary: "Samenvatting",
         summaryDescription: "Overzicht van de hele periode",
         dump: "Ruwe data",

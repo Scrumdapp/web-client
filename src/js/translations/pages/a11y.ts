@@ -15,8 +15,8 @@ export default {
       opensInNewTab: "(opens in a new tab)",
       analytics: {
         export: {
-          pdf: "Download a summary of your data as PDF",
-          csv: "Download your detailed checkpoints as CSV",
+          pdf: "Download a summary of the data as PDF",
+          csv: "Download the detailed checkpoints as CSV",
         },
       },
       nav: {
@@ -28,6 +28,9 @@ export default {
       },
       accountMenu: "Account menu",
       currentLanguage: "current language",
+      snow: {
+        toggle: "Toggle snow on/off",
+      },
       social: {
         linkedin: "Scrumdapp on LinkedIn",
         x: "Scrumdapp on X",
@@ -109,8 +112,8 @@ export default {
       opensInNewTab: "(opent in een nieuw tabblad)",
       analytics: {
         export: {
-          pdf: "Download een samenvatting van jouw data als PDF",
-          csv: "Download jouw gedetailleerde checkpoints als CSV",
+          pdf: "Download een samenvatting van de data als PDF",
+          csv: "Download de gedetailleerde checkpoints als CSV",
         },
       },
       nav: {
@@ -122,6 +125,9 @@ export default {
       },
       accountMenu: "Accountmenu",
       currentLanguage: "huidige taal",
+      snow: {
+        toggle: "Zet sneeuw aan/uit",
+      },
       social: {
         linkedin: "Scrumdapp op LinkedIn",
         x: "Scrumdapp op X",

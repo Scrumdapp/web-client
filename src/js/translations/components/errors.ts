@@ -171,7 +171,7 @@ export default {
           failed: {
             title: "Export failed",
             description:
-              "Your data could not be exported. Please try again later",
+              "The data could not be exported. Please try again later",
           },
         },
       },
@@ -352,7 +352,7 @@ export default {
           failed: {
             title: "Exporteren mislukt",
             description:
-              "Je data kon niet worden geëxporteerd. Probeer het later opnieuw.",
+              "De data kon niet worden geëxporteerd. Probeer het later opnieuw.",
           },
         },
       },
