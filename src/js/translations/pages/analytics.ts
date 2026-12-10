@@ -10,7 +10,7 @@ export default {
         summaryDescription: "Overview of the entire period",
         dump: "Raw data",
         dumpDescription: "Detailed checkpoints per day",
-        downloading: "Preparing your download…",
+        downloading: "Preparing the download…",
         error: "Something went wrong while exporting. Please try again.",
         fromDate: "From",
         toDate: "To",
