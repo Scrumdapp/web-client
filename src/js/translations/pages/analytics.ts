@@ -15,7 +15,7 @@ export default {
         fromDate: "From",
         toDate: "To",
         period: "Period",
-        periodHint: "Leave empty to export all your data",
+        periodHint: "Leave empty to export all data",
         invalidRange: "The start date must be before the end date",
         noData: "There is no data to export yet",
         options: "Download options",
