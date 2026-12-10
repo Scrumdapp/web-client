@@ -5,7 +5,7 @@ export default {
       calendarTitlePrefix: "Attendance:",
       calendarCheckpointAriaLabel: "Choose which checkpoint to show",
       export: {
-        header: "Export your data",
+        header: "Export data",
         summary: "Summary",
         summaryDescription: "Overview of the entire period",
         dump: "Raw data",
