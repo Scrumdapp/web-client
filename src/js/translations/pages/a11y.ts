@@ -23,7 +23,7 @@ export default {
       accountMenu: "Account menu",
       currentLanguage: "current language",
       snow: {
-        toggle: "Toggle snow",
+        toggle: "Toggle snow on/off",
       },
       social: {
         linkedin: "Scrumdapp on LinkedIn",
