@@ -15,7 +15,7 @@ export default {
       opensInNewTab: "(opens in a new tab)",
       analytics: {
         export: {
-          pdf: "Download a summary of your data as PDF",
+          pdf: "Download a summary of the data as PDF",
           csv: "Download your detailed checkpoints as CSV",
         },
       },
