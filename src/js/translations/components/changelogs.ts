@@ -44,7 +44,8 @@ export default {
       },
       v1_3: {
         personalTrends: "Implemented personal trends",
-        WCAG: "Improved whole website to meet WCAG AA compliance (web-accessibility)",
+        WCAG: "Improved whole website to meet <a>WCAG AA compliance</a> (web-accessibility)",
+        exportTrends: "Ability to export trends implemented",
         betterTranslations: "Improved translations(-logic)",
         reworkInvites: "Reworked and improved invites",
         uiChanges: uiChangesEn,
@@ -92,7 +93,8 @@ export default {
       },
       v1_3: {
         personalTrends: "Personal trends geïntroduceerd",
-        WCAG: "Gehele website verbeterd volgens WCAG AA richtlijnen (web-toegankelijkheid)",
+        WCAG: "Gehele website verbeterd volgens <a>WCAG AA richtlijnen</a>",
+        exportTrends: "Mogelijkheid om trends te exporteren toegevoegd",
         betterTranslations: "Verbeterde vertalingen(-logica)",
         reworkInvites: "Uitnodigingen verbeterd",
         uiChanges: uiChangesNl,
