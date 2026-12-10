@@ -54,7 +54,7 @@ export default {
       calendarTitlePrefix: "Aanwezigheid:",
       calendarCheckpointAriaLabel: "Kies welk checkpoint je wilt zien",
       export: {
-        header: "Exporteer jouw data",
+        header: "Exporteer data",
         summary: "Samenvatting",
         summaryDescription: "Overzicht van de hele periode",
         dump: "Ruwe data",
