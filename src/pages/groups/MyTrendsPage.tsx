@@ -197,7 +197,9 @@ export function MyTrendsPage() {
       >
         {(data) => <YearlyAttendanceBlock {...data} />}
       </AnalyticsCard>
-      <ExportAnalyticsModal state={exportModalState} />
+      {exportModalState.isOpen && (
+        <ExportAnalyticsModal state={exportModalState} groupId={group.id} />
+      )}
     </div>
   );
 }

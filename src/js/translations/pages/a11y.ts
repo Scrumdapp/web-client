@@ -13,6 +13,12 @@ export default {
       skipToContentBackgrounds: "Skip to backgrounds",
       loading: "Loading…",
       opensInNewTab: "(opens in a new tab)",
+      analytics: {
+        export: {
+          pdf: "Download a summary of your data as PDF",
+          csv: "Download your detailed checkpoints as CSV",
+        },
+      },
       nav: {
         main: "Main",
         footer: "Footer",
@@ -101,6 +107,12 @@ export default {
       skipToContentBackgrounds: "Ga naar de achtergronden",
       loading: "Laden…",
       opensInNewTab: "(opent in een nieuw tabblad)",
+      analytics: {
+        export: {
+          pdf: "Download een samenvatting van jouw data als PDF",
+          csv: "Download jouw gedetailleerde checkpoints als CSV",
+        },
+      },
       nav: {
         main: "Hoofdmenu",
         footer: "Voettekst",
