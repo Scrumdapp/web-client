@@ -64,7 +64,7 @@ export default {
         fromDate: "Van",
         toDate: "Tot en met",
         period: "Periode",
-        periodHint: "Laat leeg om al je data te exporteren",
+        periodHint: "Laat leeg om alle data te exporteren",
         invalidRange: "De begindatum moet voor de einddatum liggen",
         noData: "Er is nog geen data om te exporteren",
         options: "Download opties",
