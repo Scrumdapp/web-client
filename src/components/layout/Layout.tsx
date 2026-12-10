@@ -9,6 +9,7 @@ import HeaderMobile from "./HeaderMobile.tsx";
 import { useAutoOpenChangelog } from "../../js/context/changelogLogic.ts";
 import { useModalState } from "../../js/hooks/useModalState.ts";
 import ChangeLogModal from "../modals/ChangeLogModal.tsx";
+import SnowToggle from "../generic/snowfall/SnowToggle.tsx";
 
 export default function Layout({ children }: PropsWithChildren) {
   const { t } = useTranslation();
@@ -45,6 +46,7 @@ export default function Layout({ children }: PropsWithChildren) {
         <ChangeLogModal modal={changelogModal} />
         <BackgroundDisplayer />
       </div>
+      <SnowToggle />
     </BackgroundProvider>
   );
 }
