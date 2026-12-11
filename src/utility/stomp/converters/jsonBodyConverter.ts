@@ -11,7 +11,6 @@ export function jsonBodyConverter<T>(
     if (frame.headers["content-type"].toLowerCase() != "application/json")
       throw new Error("Body is not of type application/json");
     const json = JSON.parse(frame.body);
-    console.log(json)
     listener(json as T);
   };
 }
