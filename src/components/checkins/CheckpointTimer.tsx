@@ -21,7 +21,7 @@ export const CheckpointTimer = memo(
     );
 
     return (
-      <p className="pt-1 md:pt-0">
+      <p className="text-fg3 pt-1 md:pt-0">
         {timer.completed ? (
           t("checkpoint.closed")
         ) : (
