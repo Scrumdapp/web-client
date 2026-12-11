@@ -36,6 +36,18 @@ export function CheckpointTable({
     },
   );
 
+  useStompdappSubscription(StompdappApi.checkpointUpdated(session.groupId), msg => {
+    setCheckpoints(it => {
+      const cp = it.find(it => it.id == msg.id)
+      if (!cp) return it
+      cp.stars = msg.stars
+      cp.comment = msg.comment
+      cp.presence = msg.presence
+      cp.impediment = msg.impediment
+      return it
+    })
+  })
+  
   const isSessionmaster = user.id === session.ownerId;
 
   return (
