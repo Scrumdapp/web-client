@@ -25,7 +25,7 @@ export function CheckpointTable({
     StompdappApi.checkpointUpdated(session.groupId),
     (msg) => {
       setCheckpoints((it) => {
-        const cp = it.find((it) => it.groupUser == msg.groupUser);
+        const cp = it.find((it) => it.id == msg.id);
         if (!cp) return it;
         cp.stars = msg.stars;
         cp.comment = msg.comment;
