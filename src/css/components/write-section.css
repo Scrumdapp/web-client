@@ -2,10 +2,6 @@
   @apply p-3 text-fg2 border max-h-10.5 border-bg4 rounded-lg focus:border-dashed w-auto;
 }
 
-.write-section-attendance {
-  @apply p-1 pl-3 text-fg2 border h-10 border-bg4 rounded-lg focus:border-dashed w-full;
-}
-
 .write-section::-webkit-scrollbar {
   @apply w-0;
 }

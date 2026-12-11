@@ -1,5 +1,5 @@
 {
-  description = "Flake for the scrumdapp web client";
+  description = "Flake for the Scrumdapp web client";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";

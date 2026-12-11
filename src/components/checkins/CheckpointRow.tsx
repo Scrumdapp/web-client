@@ -91,7 +91,7 @@ export function CheckpointRow({
           )}
         </div>
 
-        {/* Putting inside of here to avoid the browser moving the elements around */}
+        {/* Putting inside here to avoid the browser moving the elements around */}
         <EditCheckpointModal
           state={editModal}
           checkpoint={checkpoint}

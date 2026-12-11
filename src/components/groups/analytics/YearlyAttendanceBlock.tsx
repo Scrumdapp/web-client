@@ -48,7 +48,7 @@ export function YearlyAttendanceBlock({
 
   const data = {
     labels: bars.map((bar) => shortDate.formatRange(bar.start, bar.end)),
-    // The border in the card color keeps stacked segments apart without relying on color
+    // The border in the card colour keeps stacked segments apart without relying on colour
     datasets: series.map(({ key, color }) => ({
       label: t(`generic.attendance.${key}`),
       data: bars.map((bar) => bar[key]),

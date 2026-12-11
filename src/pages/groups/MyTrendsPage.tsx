@@ -52,7 +52,7 @@ export function MyTrendsPage() {
     month: "long",
     year: "numeric",
   }).format(parseLocalYearMonth(month.yearMonth));
-  // Dutch month names are lowercase by default; capitalize the first letter for the title
+  // Dutch month names are lowercase by default; capitalise the first letter for the title
   const monthLabel =
     rawMonthLabel.charAt(0).toUpperCase() + rawMonthLabel.slice(1);
 
@@ -112,7 +112,7 @@ export function MyTrendsPage() {
         />
       </div>
 
-      {/* Donut charts */}
+      {/* Doughnut charts */}
       <AnalyticsCard
         title={t("generic.attendance.onTime")}
         subtitle={t("analytics.onTimeSubtitle")}

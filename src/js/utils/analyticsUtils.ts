@@ -99,7 +99,7 @@ const calStatuses: readonly string[] = [
   "absent",
 ] satisfies CalStatus[];
 
-/** Status values the calendar has no color for (e.g. no data) become null. */
+/** Status values the calendar has no colour for (e.g. no data) become null. */
 export function toCalStatus(
   status: string | null | undefined,
 ): CalStatus | null {

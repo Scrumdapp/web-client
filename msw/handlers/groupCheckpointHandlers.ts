@@ -68,7 +68,7 @@ const RANDOM_IMPEDIMENT = [
   "Mijn pc is gebluescreened",
 ];
 
-export const RANDOM_CHECKPOINTNAMES = [
+export const RANDOM_CHECKPOINT_NAMES = [
   "Check-in",
   "Check-out",
   "Check-up",
@@ -485,7 +485,7 @@ const namesByGroup = new Map<number, string[]>();
 
 function getNames(gid: number): CheckpointNames {
   if (!namesByGroup.has(gid)) {
-    namesByGroup.set(gid, [...RANDOM_CHECKPOINTNAMES]);
+    namesByGroup.set(gid, [...RANDOM_CHECKPOINT_NAMES]);
   }
   return { checkpointNames: namesByGroup.get(gid)! };
 }

@@ -63,7 +63,7 @@ function CardBody<T>({
   return children(data);
 }
 
-// Color legend of a chart, e.g. "yes/no/unknown"
+// Colour legend of a chart, e.g. "yes/no/unknown"
 export function Legend({
   items,
   className = "",
