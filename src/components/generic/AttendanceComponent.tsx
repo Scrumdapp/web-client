@@ -1,6 +1,4 @@
-import {
-  getAttendanceOption,
-} from "../../js/utils/colorUtils";
+import { getAttendanceOption } from "../../js/utils/colorUtils";
 import { cn } from "../../js/utils/tw";
 
 export const AttendanceCircle = ({

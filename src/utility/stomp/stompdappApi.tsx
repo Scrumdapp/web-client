@@ -3,5 +3,5 @@ import { createGroupSubscriptions } from "./subscriptions/groupSubscriptions";
 
 export const StompdappApi = {
   ...createCheckpointSubscriptions(),
-  ...createGroupSubscriptions()
+  ...createGroupSubscriptions(),
 };
