@@ -72,6 +72,16 @@ export default {
           invalid: "Please provide a valid session ID.",
         },
 
+        trends: {
+          fromDate: { invalid: "Please enter a valid start date" },
+          toDate: {
+            invalid: "Please enter a valid end date",
+            beforeFromDate: "The end date must be after the start date",
+          },
+        },
+        lang: {
+          invalid: "This language is not supported",
+        },
         presence: {
           invalid: "Please select a valid presence status.",
         },
@@ -157,6 +167,13 @@ export default {
           title: "Trends not found",
           description: "The requested trends could not be found.",
         },
+        export: {
+          failed: {
+            title: "Export failed",
+            description:
+              "The data could not be exported. Please try again later",
+          },
+        },
       },
     },
   },
@@ -234,6 +251,14 @@ export default {
           required: "Sessie-ID is verplicht.",
           invalid: "Vul een geldige sessie-ID in.",
         },
+        trends: {
+          fromDate: { invalid: "Vul een geldige begindatum in." },
+          toDate: {
+            invalid: "Vul een geldige einddatum in.",
+            beforeFromDate: "De einddatum moet na de begindatum liggen.",
+          },
+        },
+        lang: { invalid: "Deze taal wordt niet ondersteund." },
 
         presence: {
           invalid: "Selecteer een geldige aanwezigheidsstatus.",
@@ -322,6 +347,13 @@ export default {
         notFound: {
           title: "Trends niet gevonden",
           description: "De gevraagde trends zijn niet gevonden.",
+        },
+        export: {
+          failed: {
+            title: "Exporteren mislukt",
+            description:
+              "De data kon niet worden geëxporteerd. Probeer het later opnieuw.",
+          },
         },
       },
     },
