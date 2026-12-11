@@ -13,6 +13,7 @@ import { useEditableApiData } from "../../utility/hooks/useEditableApiData.ts";
 import { GroupCheckpoint } from "../../js/models/checkpoint.ts";
 import IconButton from "../generic/buttons/IconButton.tsx";
 import { AttendanceCircle } from "../generic/AttendanceComponent.tsx";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export function CheckpointRow({
   checkpoint: propsCheckpoint,
