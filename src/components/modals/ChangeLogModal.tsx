@@ -7,10 +7,10 @@ import {
   faBug,
   faHandSparkles,
   faPlus,
-  faRotateLeft,
 } from "@fortawesome/free-solid-svg-icons";
 import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
 import { CHANGELOGS } from "../../js/context/changelogLogic.ts";
+import ModalCloseButton from "../generic/modal/components/ModalCloseButton.tsx";
 
 export default function ChangeLogModal({ modal }: { modal: ModalState }) {
   const { t } = useTranslation();
@@ -43,10 +43,7 @@ export default function ChangeLogModal({ modal }: { modal: ModalState }) {
             {t("changelogs.bugfix")}
           </div>
         </div>
-
-        <button onClick={modal.close} className="btn border">
-          <FontAwesomeIcon icon={faRotateLeft} /> {t("actions.close")}
-        </button>
+        <ModalCloseButton />
       </ModalActionRow>
     </Modal>
   );

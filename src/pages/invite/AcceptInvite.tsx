@@ -5,8 +5,8 @@ import { useApi } from "../../js/hooks/api/useApi.ts";
 import { LoadScreen } from "../../components/generic/LoadScreen.tsx";
 import { useState } from "react";
 import { InviteResponse } from "../../js/models/invites.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUserPlus } from "@fortawesome/free-solid-svg-icons";
+import ActionButton from "../../components/generic/buttons/ActionButton.tsx";
 
 export default function AcceptInvite({ invite }: { invite: InviteResponse }) {
   const { t } = useTranslation();
@@ -67,14 +67,14 @@ export default function AcceptInvite({ invite }: { invite: InviteResponse }) {
             />
           </div>
           <div>
-            <button
+            <ActionButton
               type="submit"
-              className="btn btn-secondary border flex float-right"
+              loading={acceptInviteRequest.loading}
               disabled={acceptInviteRequest.loading}
-            >
-              <FontAwesomeIcon icon={faUserPlus} />
-              {t("actions.join")}
-            </button>
+              className="float-right"
+              labelTranslationKey="actions.join"
+              icon={faUserPlus}
+            />
             {acceptInviteRequest.error != null && (
               <p id="invite-password-error" role="alert" className="text-red">
                 {acceptInviteRequest.error.message}

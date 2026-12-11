@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPencil } from "@fortawesome/free-solid-svg-icons";
 import { ReactNode, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -10,6 +9,7 @@ import { ScrumdappApi } from "../../../../js/hooks/api/scrumdappApi.ts";
 import { useGroup } from "../../../../js/context/group/useGroup.ts";
 import { ErrorScreen } from "../../../generic/ErrorScreen.tsx";
 import { LoadScreen } from "../../../generic/LoadScreen.tsx";
+import ActionButton from "../../../generic/buttons/ActionButton.tsx";
 
 export default function CheckpointNames() {
   const { t } = useTranslation();
@@ -101,13 +101,11 @@ export function CheckpointNamesLayout({
       <div className="flex flex-row w-full justify-between items-center">
         <h3>{t("settings.checkpointNames.header")}</h3>
         {showButton && (
-          <button
+          <ActionButton
             onClick={onButtonPressed}
-            className="btn btn-secondary border"
-          >
-            <FontAwesomeIcon icon={faPencil} />
-            {t("actions.edit")}
-          </button>
+            icon={faPencil}
+            labelTranslationKey="actions.edit"
+          />
         )}
       </div>
       {children}

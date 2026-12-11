@@ -9,6 +9,7 @@ import { InviteResponse } from "../../../../js/models/invites.tsx";
 import useTempState from "../../../../js/hooks/useTempState.ts";
 import { useTranslation } from "react-i18next";
 import InviteComponentModal from "../../../modals/InviteComponentModal.tsx";
+import ActionButton from "../../../generic/buttons/ActionButton.tsx";
 
 interface InvitesProps {
   groupId: number;
@@ -51,13 +52,11 @@ export default function Invites({ groupId }: InvitesProps) {
       >
         <div className="flex flex-row w-full justify-between items-center py-3">
           <h3>{t("settings.invite.header")}</h3>
-          <button
+          <ActionButton
             onClick={handleOpenModal}
-            className="btn btn-secondary border"
-          >
-            <FontAwesomeIcon icon={faPlus} />
-            {t("actions.newInvite")}
-          </button>
+            labelTranslationKey="actions.newInvite"
+            icon={faPlus}
+          />
         </div>
         <div className="w-full">
           {invites.length === 0 ? (
