@@ -39,15 +39,15 @@ export function CheckpointRow({
 
   return (
     <tr className="align-top">
-      <td className="p-2 text-left name-field border-r border-t border-dotted border-current! max-h-14">
+      <td className="p-2 text-left name-field border-r border-t border-dotted max-h-14">
         {checkpoint.first_name} {checkpoint.last_name}
       </td>
-      <td className="text-left p-2 border-t border-dotted border-current">
+      <td className="text-left p-2 border-t border-dotted">
         <div className={getAttendanceColor(checkpoint.presence)}>
           {t(getAttendanceLabelKey(checkpoint.presence))}
         </div>
       </td>
-      <td className="p-2 border-t border-dotted border-current">
+      <td className="p-2 border-t border-dotted">
         <div
           className={`flex justify-center checkpoints-center ${getStarsColor(checkpoint.stars)}`}
         >

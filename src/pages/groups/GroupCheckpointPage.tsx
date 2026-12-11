@@ -17,6 +17,9 @@ import { useModalState } from "../../js/hooks/useModalState.ts";
 import { useTranslation } from "react-i18next";
 import { useGroup } from "../../js/context/group/useGroup.ts";
 import ActionButton from "../../components/generic/buttons/ActionButton.tsx";
+import { useEditableApiData } from "../../utility/hooks/useEditableApiData.ts";
+import { useStompdappSubscription } from "../../utility/stomp/useStompdappSubscription.ts";
+import { StompdappApi } from "../../utility/stomp/stompdappApi.tsx";
 
 export function GroupCheckpointPage({
   date,
@@ -41,15 +44,32 @@ export function GroupCheckpointPage({
     fetchOnCreated: [group.id, { date }],
   });
 
-  if (getCheckpointSessions.loading) {
-    return <LoadScreen />;
-  }
+  const [checkpointSessions, setCheckpointSessions] = useEditableApiData(
+    getCheckpointSessions.data,
+  );
+
+  useStompdappSubscription(
+    StompdappApi.checkpointSessionCreated(group.id),
+    (msg) => {
+      if (toScrumdappDate(new Date(msg.startTime)) !== date) {
+        return;
+      }
+      setCheckpointSessions((it) => {
+        if (it == null) return null;
+        if (it.find((s) => s.id == msg.id)) return it; // already in list
+        it.push(msg);
+        return it;
+      });
+    },
+  );
 
   if (getCheckpointSessions.error != null) {
     return <ErrorScreen error={getCheckpointSessions.error} />;
   }
 
-  const checkpointSessions = getCheckpointSessions.data!;
+  if (getCheckpointSessions.loading || checkpointSessions == null) {
+    return <LoadScreen />;
+  }
 
   const groupCreated = () => {
     getCheckpointSessions.runCommand(group.id, { date });
@@ -109,8 +129,8 @@ export function GroupCheckpointPage({
           />
         </ShowIf>
       </div>
-      {checkpointSessions?.length > 0 ? (
-        [...checkpointSessions].reverse().map((session, index) => (
+      {checkpointSessions!.length > 0 ? (
+        [...checkpointSessions!].reverse().map((session, index) => (
           <div key={session.id} className="w-full">
             <CheckpointSession
               key={session.id}

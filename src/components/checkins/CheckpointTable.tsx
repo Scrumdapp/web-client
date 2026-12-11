@@ -3,11 +3,14 @@ import { SessionCheckpointRow } from "./checkpointUserMapper";
 import { CheckpointRow } from "./CheckpointRow";
 import { useUser } from "../../js/context/user/useUser";
 import { GroupCheckpointSession } from "../../js/models/checkpoint";
+import { useEditableApiData } from "../../utility/hooks/useEditableApiData";
+import { StompdappApi } from "../../utility/stomp/stompdappApi";
+import { useStompdappSubscription } from "../../utility/stomp/useStompdappSubscription";
 
 export function CheckpointTable({
   session,
   locked,
-  checkpoints,
+  checkpoints: apiCheckpoints,
 }: {
   session: GroupCheckpointSession;
   locked: boolean;
@@ -16,6 +19,20 @@ export function CheckpointTable({
   const { t } = useTranslation();
   const user = useUser();
 
+  const [ checkpoints, setCheckpoints ] = useEditableApiData(apiCheckpoints)
+
+  useStompdappSubscription(StompdappApi.checkpointUpdated(session.id), msg => {
+    setCheckpoints(it => {
+      const cp = it.find(it => it.groupUser == msg.groupUser)
+      if (!cp) return it
+      cp.stars = msg.stars
+      cp.comment = msg.comment
+      cp.presence = msg.presence
+      cp.impediment = msg.impediment
+      return it
+    })
+  })
+  
   const isSessionmaster = user.id === session.ownerId;
 
   return (
