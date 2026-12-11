@@ -19,9 +19,9 @@ export const createCheckpointSubscriptions = () => ({
       ),
   ),
   checkpointUpdated: stompdappSubscriberFactoryBuilder(
-    (sessionId: number, cb: StompdappListener<GroupCheckpoint>) =>
+    (groupId: number, cb: StompdappListener<GroupCheckpoint>) =>
       new StompdappSubscriber(
-        `/sessions/${sessionId}/checkpoint.updated`,
+        `/groups/${groupId}/checkpoint.updated`,
         {},
         jsonBodyConverter(cb),
       ),

@@ -454,7 +454,7 @@ export const groupCheckpointHandlers = [
         );
       }
 
-      updated.forEach(stompTopics.checkpointUpdated);
+      updated.forEach((it) => stompTopics.checkpointUpdated(gid, it));
       return HttpResponse.json(updated);
     },
   ),
@@ -476,7 +476,7 @@ export const groupCheckpointHandlers = [
       );
     }
 
-    stompTopics.checkpointUpdated(updated[0]);
+    stompTopics.checkpointUpdated(gid, updated[0]);
     return HttpResponse.json(updated[0]);
   }),
 ];

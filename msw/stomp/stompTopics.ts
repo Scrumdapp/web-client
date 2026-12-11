@@ -10,11 +10,8 @@ export const stompTopics = {
   checkpointSessionCreated(session: GroupCheckpointSession) {
     stompBroker.publish(`/groups/${session.groupId}/session.created`, session);
   },
-  checkpointUpdated(checkpoint: GroupCheckpoint) {
-    stompBroker.publish(
-      `/sessions/${checkpoint.sessionId}/checkpoint.updated`,
-      checkpoint,
-    );
+  checkpointUpdated(groupId: number, checkpoint: GroupCheckpoint) {
+    stompBroker.publish(`/groups/${groupId}/checkpoint.updated`, checkpoint);
   },
   groupUserAdded(user: GroupUser) {
     stompBroker.publish(`/groups/${user.group_id}/users.added`, user);
