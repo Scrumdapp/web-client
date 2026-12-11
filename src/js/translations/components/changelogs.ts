@@ -3,8 +3,7 @@ const uiChangesEn =
 const uiChangesNl =
   "Meerdere lokalisatie, toegankelijkheid en UI aanpassingen/verbeteringen";
 const minorBugsEn = "Various minor bugs fixed behind the scenes";
-const minorBugsNl =
-  "Diverse kleine bugs opgelost achter de schermen";
+const minorBugsNl = "Diverse kleine bugs opgelost achter de schermen";
 
 export default {
   en: {
@@ -97,7 +96,8 @@ export default {
       v1_3: {
         personalTrends: "Persoonlijke trends geïntroduceerd",
         WCAG: "Gehele website verbeterd volgens <a>WCAG AA richtlijnen</a>",
-        exportTrends: "Mogelijkheid om persoonlijke trends te exporteren toegevoegd",
+        exportTrends:
+          "Mogelijkheid om persoonlijke trends te exporteren toegevoegd",
         realtimeCheckpoints: "Automatische updatende checkpoints toegevoegd",
         snow: "Sneeuw effect toegevoegd",
         betterCheckpoints: "Indeling van checkpoints aangepast",
