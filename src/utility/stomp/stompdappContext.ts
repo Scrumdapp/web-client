@@ -19,13 +19,13 @@ export class StompdappClient {
   }
 
   subscribe(subscription: StompdappSubscriber) {
-    if (!this.subscriptions.has(subscription)) return;
+    if (this.subscriptions.has(subscription)) return;
     this.subscriptions.add(subscription);
     this.subscribeToTopic(subscription);
   }
 
   unsubscribe(subscription: StompdappSubscriber) {
-    if (this.subscriptions.has(subscription)) return;
+    if (!this.subscriptions.has(subscription)) return;
     this.unsubscribeFromTopic(subscription);
     this.subscriptions.delete(subscription);
   }
@@ -40,6 +40,8 @@ export class StompdappClient {
     client.onDisconnect = (frame) => this.onDisconnected.emit(frame);
 
     client.activate();
+
+    this.client = client;
   }
 
   cleanup() {
