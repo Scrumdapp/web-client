@@ -21,17 +21,32 @@ html {
 }
 
 @variant sm {
-  html { font-size: 87.5%; }
+  html {
+    font-size: 87.5%;
+  }
 }
 
 @variant md {
-  html { font-size: 93.75%; }
+  html {
+    font-size: 93.75%;
+  }
 }
 
 @variant lg {
-  html { font-size: 100%; }
+  html {
+    font-size: 100%;
+  }
 }
 
 ::placeholder {
   @apply text-fg4 opacity-100;
+}
+
+td,
+th {
+  border-color: var(--color-bg4);
+}
+
+hr {
+  color: var(--color-fg4);
 }
