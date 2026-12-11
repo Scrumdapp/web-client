@@ -22,6 +22,7 @@ import {
   lastDayOfMonth,
   parseYearMonth,
 } from "../../src/js/utils/timeUtils";
+import { stompTopics } from "../stomp/stompTopics";
 
 export const PRESENCE_FIELDS = [
   "ON_TIME",
@@ -319,6 +320,7 @@ export const groupCheckpointHandlers = [
     };
 
     groupCheckpoints.push(genCheckpoints);
+    stompTopics.checkpointSessionCreated(newSession);
 
     return HttpResponse.json(newSession, { status: 201 });
   }),
@@ -452,6 +454,7 @@ export const groupCheckpointHandlers = [
         );
       }
 
+      updated.forEach((it) => stompTopics.checkpointUpdated(gid, it));
       return HttpResponse.json(updated);
     },
   ),
@@ -473,6 +476,7 @@ export const groupCheckpointHandlers = [
       );
     }
 
+    stompTopics.checkpointUpdated(gid, updated[0]);
     return HttpResponse.json(updated[0]);
   }),
 ];
