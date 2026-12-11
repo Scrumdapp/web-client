@@ -1,18 +1,15 @@
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faArrowsRotate,
-  faChevronDown,
-} from "@fortawesome/free-solid-svg-icons";
+import { faChevronDown, faRefresh } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
 import { GroupCheckpointSession } from "../../js/models/checkpoint.ts";
-import { useTranslation } from "react-i18next";
 import { CheckpointTimer } from "./CheckpointTimer.tsx";
 import { useCreateCheckpointUserMapper } from "./checkpointUserMapper.ts";
 import { useApi } from "../../js/hooks/api/useApi.ts";
 import { CheckpointTable } from "./CheckpointTable.tsx";
 import { RequestStateHandler } from "../generic/RequestStateHandler.tsx";
 import { cn } from "../../js/utils/tw.ts";
+import IconButton from "../generic/buttons/IconButton.tsx";
 
 export function CheckpointSession({
   session,
@@ -21,8 +18,6 @@ export function CheckpointSession({
   session: GroupCheckpointSession;
   isMostRecent?: boolean;
 }) {
-  const { t } = useTranslation();
-
   const [locked, setLocked] = useState(
     () =>
       Date.now() >
@@ -63,18 +58,18 @@ export function CheckpointSession({
         </button>
         <div className="flex items-center gap-3">
           {!locked && (
-            <button
-              className="btn border"
+            <IconButton
+              icon={faRefresh}
+              iconClassName="text-blue"
+              labelTranslationKey="actions.refresh"
               onClick={() =>
                 getCheckpointSessions
                   .runCommand(session.groupId, session.id)
                   .catch(console.error)
               }
               disabled={getCheckpointSessions.loading}
-            >
-              <FontAwesomeIcon icon={faArrowsRotate} className="text-blue" />{" "}
-              {t("actions.refresh")}
-            </button>
+              loading={getCheckpointSessions.loading}
+            />
           )}
         </div>
       </div>

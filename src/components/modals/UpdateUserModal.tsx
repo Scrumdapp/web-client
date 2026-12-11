@@ -1,4 +1,3 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { ModalState } from "../../js/hooks/useModalState";
 import { GroupUser, PatchGroupUser } from "../../js/models/group";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
@@ -8,7 +7,6 @@ import Modal from "../generic/modal/Modal";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { useApi } from "../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
-import { LoadScreen } from "../generic/LoadScreen";
 import { useState } from "react";
 import { useGroup } from "../../js/context/group/useGroup";
 import { ShowIf } from "../utility/Conditional";
@@ -16,6 +14,7 @@ import useTempState from "../../js/hooks/useTempState";
 import { ApiError } from "../../js/hooks/api/apiError";
 import { Checkbox } from "../generic/Checkbox";
 import { useTranslation } from "react-i18next";
+import ActionButton from "../generic/buttons/ActionButton";
 
 export function UpdateGroupUserModal({
   user,
@@ -72,19 +71,13 @@ export function UpdateGroupUserModal({
 
       <ModalActionRow>
         <ModalCancelButton />
-        <button
-          className="btn btn-secondary"
+        <ActionButton
           disabled={!updated || updateGroupUser.loading}
           onClick={updateUser}
-        >
-          {updateGroupUser.loading ? (
-            <LoadScreen />
-          ) : (
-            <>
-              <FontAwesomeIcon icon={faCheck} /> {t("actions.save")}
-            </>
-          )}
-        </button>
+          labelTranslationKey="actions.save"
+          icon={faCheck}
+          loading={updateGroupUser.loading}
+        />
       </ModalActionRow>
       <ShowIf condition={errorValue != null}>
         <p role="alert" className="text-red text-right">

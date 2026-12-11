@@ -1,4 +1,3 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { SessionCheckpointRow } from "./checkpointUserMapper";
 import {
   getAttendanceLabelKey,
@@ -12,7 +11,9 @@ import ReadOnlyCheckpointModal from "../modals/ReadOnlyCheckpointModal";
 import { useGroup } from "../../js/context/group/useGroup";
 import { useEditableApiData } from "../../utility/hooks/useEditableApiData.ts";
 import { GroupCheckpoint } from "../../js/models/checkpoint.ts";
+import IconButton from "../generic/buttons/IconButton.tsx";
 import { AttendanceCircle } from "../generic/AttendanceComponent.tsx";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export function CheckpointRow({
   checkpoint: propsCheckpoint,
@@ -74,20 +75,25 @@ export function CheckpointRow({
         <p className="break-words line-clamp-2">{checkpoint.impediment}</p>
       </td>
       <td className="py-2 border-t border-dotted">
-        <div className="horizontal">
-          <button
-            className="btn p-1 md:p-2 border aspect-square ml-auto mr-1 mt-0"
-            onClick={() => viewModal.open()}
-          >
-            <FontAwesomeIcon icon={faEye} className="icon text-blue" />
-          </button>
+        <div className="horizontal gap-2">
+          <IconButton
+            onClick={viewModal.open}
+            ariaLabel={t("a11y.checkpoint.view", {
+              name: `${checkpoint.first_name} ${checkpoint.last_name}`,
+            })}
+            icon={faEye}
+            iconClassName="text-blue"
+            className="ml-auto"
+          />
           {canEdit && (
-            <button
-              className="btn p-1 md:p-2 border aspect-square mr-1 mt-0"
-              onClick={() => editModal.open()}
-            >
-              <FontAwesomeIcon icon={faPencil} className="icon text-blue" />
-            </button>
+            <IconButton
+              onClick={editModal.open}
+              ariaLabel={t("a11y.checkpoint.edit", {
+                name: `${checkpoint.first_name} ${checkpoint.last_name}`,
+              })}
+              icon={faPencil}
+              iconClassName="text-blue"
+            />
           )}
         </div>
 

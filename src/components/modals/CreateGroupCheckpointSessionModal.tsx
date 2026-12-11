@@ -3,7 +3,6 @@ import Modal from "../generic/modal/Modal.tsx";
 import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
 import ModalActionRow from "../generic/modal/components/ModalActionRow.tsx";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
@@ -19,6 +18,7 @@ import {
   FieldApiErrorMessage,
   FieldApiErrorMessageList,
 } from "../generic/FieldApiErrorMessage.tsx";
+import ActionButton from "../generic/buttons/ActionButton.tsx";
 
 export function CreateGroupCheckpointSessionModal({
   groupId,
@@ -106,18 +106,13 @@ export function CreateGroupCheckpointSessionModal({
 
         <ModalActionRow>
           <ModalCancelButton />
-          <button
-            className="btn btn-secondary border"
+          <ActionButton
             disabled={!checkpointName.trim() || createCheckpointSession.loading}
             onClick={handleCreate}
-          >
-            <FontAwesomeIcon icon={faCheck} className="icon" />
-            {createCheckpointSession.loading ? (
-              <LoadScreen />
-            ) : (
-              t("actions.create")
-            )}
-          </button>
+            loading={createCheckpointSession.loading}
+            icon={faCheck}
+            labelTranslationKey="actions.create"
+          />
         </ModalActionRow>
       </div>
     </Modal>

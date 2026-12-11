@@ -23,6 +23,7 @@ import { toScrumdappDate } from "../../js/utils/scrumdappDate";
 import { saveBlob } from "../../js/utils/download";
 import { useState } from "react";
 import { Input } from "../generic/Input";
+import ModalCloseButton from "../generic/modal/components/ModalCloseButton";
 
 type ExportOptionProps = {
   icon: IconDefinition;
@@ -261,9 +262,7 @@ export function ExportAnalyticsModal({
       </p>
 
       <ModalActionRow>
-        <button type="button" onClick={state.close} className="btn border">
-          {t("actions.close")}
-        </button>
+        <ModalCloseButton />
       </ModalActionRow>
     </Modal>
   );

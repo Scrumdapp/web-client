@@ -6,7 +6,6 @@ import {
 } from "../generic/FieldApiErrorMessage.tsx";
 import ModalActionRow from "../generic/modal/components/ModalActionRow.tsx";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { faCopy } from "@fortawesome/free-regular-svg-icons";
 import { ModalState } from "../../js/hooks/useModalState.ts";
@@ -17,6 +16,8 @@ import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
 import useTempState from "../../js/hooks/useTempState.ts";
 import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
 import { Input } from "../generic/Input.tsx";
+import ActionButton from "../generic/buttons/ActionButton.tsx";
+import IconButton from "../generic/buttons/IconButton.tsx";
 
 type InviteComponentModalProps = {
   modal: ModalState;
@@ -103,13 +104,12 @@ export default function InviteComponentModal({
                 </p>
               )}
               <ModalCancelButton />
-              <button
+              <ActionButton
                 onClick={handleCreateInvite}
-                className="btn btn-secondary border"
                 disabled={!password.trim()}
-              >
-                <FontAwesomeIcon icon={faCheck} /> {t("actions.create")}
-              </button>
+                icon={faCheck}
+                labelTranslationKey="actions.create"
+              />
             </div>
           </ModalActionRow>
         </>
@@ -133,12 +133,16 @@ export default function InviteComponentModal({
                 {t("a11y.invite.copied")}
               </p>
             )}
-            <button onClick={handleCopy} className="btn border">
-              <FontAwesomeIcon icon={faCopy} /> {t("actions.copy")}
-            </button>
-            <button onClick={handleDone} className="btn btn-secondary border">
-              <FontAwesomeIcon icon={faCheck} /> {t("actions.done")}
-            </button>
+            <IconButton
+              onClick={handleCopy}
+              labelTranslationKey="actions.copy"
+              icon={faCopy}
+            />
+            <ActionButton
+              icon={faCheck}
+              labelTranslationKey="actions.done"
+              onClick={handleDone}
+            />
           </ModalActionRow>
         </div>
       )}

@@ -16,6 +16,7 @@ import { parseWeekDay, parseWeekDayMobile } from "../../js/utils/timeUtils.ts";
 import { useModalState } from "../../js/hooks/useModalState.ts";
 import { useTranslation } from "react-i18next";
 import { useGroup } from "../../js/context/group/useGroup.ts";
+import ActionButton from "../../components/generic/buttons/ActionButton.tsx";
 import { useEditableApiData } from "../../utility/hooks/useEditableApiData.ts";
 import { useStompdappSubscription } from "../../utility/stomp/useStompdappSubscription.ts";
 import { StompdappApi } from "../../utility/stomp/stompdappApi.tsx";
@@ -121,14 +122,11 @@ export function GroupCheckpointPage({
           </span>
         </div>
         <ShowIf condition={currentDate == date}>
-          <button
-            type="button"
-            className="btn border p-1 md:p-2"
+          <ActionButton
+            icon={faPlus}
+            labelTranslationKey="actions.newCheckpoint"
             onClick={modal.open}
-          >
-            <FontAwesomeIcon icon={faPlus} className="text-blue" />{" "}
-            {t("actions.newCheckpoint")}
-          </button>
+          />
         </ShowIf>
       </div>
       {checkpointSessions!.length > 0 ? (

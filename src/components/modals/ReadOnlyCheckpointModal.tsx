@@ -8,6 +8,7 @@ import ModalActionRow from "../generic/modal/components/ModalActionRow.tsx";
 import { ModalState } from "../../js/hooks/useModalState.ts";
 import { SessionCheckpointRow } from "../../js/models/checkpoint.ts";
 import { useTranslation } from "react-i18next";
+import ModalCloseButton from "../generic/modal/components/ModalCloseButton.tsx";
 
 type ReadOnlyCheckpointModalProps = {
   state: ModalState;
@@ -60,13 +61,7 @@ export default function ReadOnlyCheckpointModal({
           )}
         </div>
         <ModalActionRow>
-          <button
-            className="btn border"
-            onClick={() => state.close()}
-            type="button"
-          >
-            {t("actions.close")}
-          </button>
+          <ModalCloseButton />
         </ModalActionRow>
       </div>
     </Modal>

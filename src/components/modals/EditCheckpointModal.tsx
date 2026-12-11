@@ -18,8 +18,8 @@ import {
   GroupCheckpoint,
   SessionCheckpointRow,
 } from "../../js/models/checkpoint.ts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import ActionButton from "../generic/buttons/ActionButton.tsx";
 
 const updateCheckpointProcessor = ScrumdappApi.updateGroupCheckpoint();
 
@@ -128,18 +128,13 @@ export default function EditCheckpointModal({
         </div>
         <ModalActionRow>
           <ModalCancelButton />
-          <button
-            className="btn border btn-secondary"
+          <ActionButton
             onClick={handleApply}
-            type="button"
             disabled={loading}
-          >
-            <FontAwesomeIcon
-              icon={loading ? faSpinner : faCheck}
-              spin={loading}
-            />
-            {loading ? t("actions.saving") : t("actions.apply")}
-          </button>
+            loading={loading}
+            icon={faCheck}
+            labelTranslationKey="actions.apply"
+          />
         </ModalActionRow>
       </div>
     </Modal>
