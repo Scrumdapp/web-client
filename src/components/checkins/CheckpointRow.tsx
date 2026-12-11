@@ -52,7 +52,7 @@ export function CheckpointRow({
           </div>
         </div>
       </th>
-      <td className="p-2 text-left border-t border-dotted">
+      <td className="p-2 text-center border-t border-dotted">
         {checkpoint.stars ? (
           <div
             className={`flex justify-center items-center gap-1 checkpoints-center `}
