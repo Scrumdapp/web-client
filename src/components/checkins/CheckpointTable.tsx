@@ -22,7 +22,7 @@ export function CheckpointTable({
   const [checkpoints, setCheckpoints] = useEditableApiData(apiCheckpoints);
 
   useStompdappSubscription(
-    StompdappApi.checkpointUpdated(session.id),
+    StompdappApi.checkpointUpdated(session.groupId),
     (msg) => {
       setCheckpoints((it) => {
         const cp = it.find((it) => it.groupUser == msg.groupUser);
