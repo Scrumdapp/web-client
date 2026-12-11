@@ -7,5 +7,5 @@ export interface Test {
 
 export const StompdappApi = {
   ...createCheckpointSubscriptions(),
-  ...createGroupSubscriptions()
+  ...createGroupSubscriptions(),
 };
