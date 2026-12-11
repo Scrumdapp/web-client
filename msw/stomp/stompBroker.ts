@@ -51,7 +51,11 @@ async function decodeData(data: WebSocketData): Promise<string> {
  */
 export function createStompBroker(
   url: string,
-  options: { log?: boolean } = {},
+  options: {
+    log?: boolean;
+    /** Drops every connection on this interval (ms) to simulate network loss */
+    disconnectInterval?: number;
+  } = {},
 ): StompBroker {
   const link = ws.link(url);
   const sessions = new Set<StompSession>();
@@ -203,6 +207,15 @@ export function createStompBroker(
       log("client disconnected", client.id);
     });
   });
+
+  if (options.disconnectInterval) {
+    setInterval(() => {
+      if (sessions.size === 0) return;
+      log(`dropping ${sessions.size} connection(s)`);
+      // Close the socket without a DISCONNECT/ERROR frame, like a network drop
+      for (const session of sessions) session.client.close();
+    }, options.disconnectInterval);
+  }
 
   return {
     handler,

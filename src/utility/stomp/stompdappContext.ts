@@ -1,7 +1,10 @@
 import { Client, IFrame } from "@stomp/stompjs";
 import { createContext, useContext } from "react";
 import { EventChannel } from "../../js/events/eventChannel";
-import { StompdappSubscriber } from "./stompdappSubscription";
+import {
+  StompdappSubscriber,
+  StompdappSubscriberStatus,
+} from "./stompdappSubscription";
 
 export class StompdappClient {
   readonly endpoint: string;
@@ -34,33 +37,55 @@ export class StompdappClient {
     if (this.client) return;
     const client = (this.client = new Client({
       brokerURL: this.endpoint,
+      connectHeaders: this.initialHeaders,
     }));
 
-    client.onConnect = (frame) => this.onConnected.emit(frame);
-    client.onDisconnect = (frame) => this.onDisconnected.emit(frame);
+    client.onConnect = (frame) => {
+      this.subscriptions.forEach((it) => this.subscribeToTopic(it));
+      this.onConnected.emit(frame);
+    };
+    client.onDisconnect = (frame) => {
+      this.markAllDisconnected();
+      this.onDisconnected.emit(frame);
+    };
+    client.onWebSocketClose = () => this.markAllDisconnected();
 
     client.activate();
-
-    this.client = client;
   }
 
   cleanup() {
     if (!this.client) return;
-    this.client?.deactivate();
+    const client = this.client;
     this.client = null;
+    this.markAllDisconnected();
+    client.deactivate();
   }
 
   private subscribeToTopic(subscription: StompdappSubscriber) {
-    const stompSub = this.client!.subscribe(
+    if (!this.client?.connected) return;
+    if (subscription.status === StompdappSubscriberStatus.Subscribed) return;
+
+    subscription.subscription = this.client.subscribe(
       subscription.topic,
       subscription.handeCallback.bind(subscription),
       subscription.headers,
     );
-    subscription.subscription = stompSub;
+    subscription.status = StompdappSubscriberStatus.Subscribed;
   }
 
   private unsubscribeFromTopic(subscription: StompdappSubscriber) {
-    subscription.subscription?.unsubscribe();
+    if (this.client?.connected && subscription.status === StompdappSubscriberStatus.Subscribed) {
+      subscription.subscription?.unsubscribe();
+    }
+    subscription.subscription = null;
+    subscription.status = StompdappSubscriberStatus.Unsubscribed;
+  }
+
+  private markAllDisconnected() {
+    this.subscriptions.forEach((it) => {
+      it.subscription = null;
+      it.status = StompdappSubscriberStatus.ClientDisconnected;
+    });
   }
 }
 
