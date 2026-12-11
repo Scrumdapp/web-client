@@ -43,3 +43,20 @@ export interface GroupUser {
 export interface PatchGroupUser {
   is_ghost?: boolean;
 }
+
+export interface GroupUserCreatedData {
+  user_id: number;
+  group_id: number;
+  is_ghost: boolean;
+}
+
+export interface GroupUserUpdatedData {
+  user_id: number;
+  group_id: number;
+  is_ghost: boolean;
+}
+
+export interface GroupUserRemovedData {
+  user_id: number;
+  group_id: number;
+}
