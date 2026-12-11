@@ -22,7 +22,7 @@ export interface PresenceTrendDayItem {
   name: string;
 }
 
-// A numeric user id, or "@me" for the logged in user
+// A numeric user id, or "@me" for the logged-in user
 export type TrendUserId = number | "@me";
 
 export interface PresenceCounts {

@@ -92,12 +92,6 @@ export function getAttendanceLabelKeyTrends(
   );
 }
 
-export function getAttendanceColor(value: string | null | undefined): string {
-  return (
-    attendanceOptions.find((opt) => opt.value === value)?.color ?? "text-gray"
-  );
-}
-
 export function getAttendanceBackgroundColor(
   value: string | null | undefined,
 ): string {
@@ -131,9 +125,4 @@ export const starsOptions = [
 
 export function getStarsColor(value: number | null | undefined): string {
   return starsOptions.find((opt) => opt.value === value)?.color ?? "text-gray";
-}
-
-export function getAverageStarsColor(average: string | null): string {
-  if (average === null) return "text-gray";
-  return getStarsColor(Math.round(parseFloat(average) * 2));
 }

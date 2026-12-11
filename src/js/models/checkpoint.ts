@@ -12,13 +12,6 @@ export interface GroupCheckpointSessionCreate {
   duration?: number;
 }
 
-export interface PartialGroupCheckpointSession {
-  id: number;
-  startTime: string;
-  duration: number;
-  remainingTime: number;
-}
-
 export interface GroupCheckpoint {
   id: number;
   groupUser: number;
@@ -27,19 +20,6 @@ export interface GroupCheckpoint {
   impediment?: string | null;
   stars?: number | null;
   comment?: string | null;
-}
-
-export interface PartialGroupCheckpoint {
-  id: number;
-  groupUser: number;
-  presence?: string | null;
-  impediment?: string | null;
-  stars?: number | null;
-  comment?: string | null;
-}
-
-export interface CheckpointSessionFlags {
-  date?: string | null;
 }
 
 export interface UpdateGroupCheckpoint {

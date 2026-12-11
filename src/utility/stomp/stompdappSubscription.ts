@@ -1,6 +1,6 @@
 import { IFrame, StompSubscription } from "@stomp/stompjs";
 
-export type StompdappSubscribtionCallback = (data: IFrame) => void;
+export type StompdappSubscriptionCallback = (data: IFrame) => void;
 export enum StompdappSubscriberStatus {
   Subscribed,
   ClientDisconnected,
@@ -10,7 +10,7 @@ export enum StompdappSubscriberStatus {
 export class StompdappSubscriber {
   readonly topic: string;
   readonly headers: Record<string, string>;
-  readonly callback: StompdappSubscribtionCallback;
+  readonly callback: StompdappSubscriptionCallback;
 
   subscription: StompSubscription | null = null;
   status: StompdappSubscriberStatus = StompdappSubscriberStatus.Unsubscribed;
@@ -18,7 +18,7 @@ export class StompdappSubscriber {
   constructor(
     topic: string,
     headers: Record<string, string>,
-    callback: StompdappSubscribtionCallback,
+    callback: StompdappSubscriptionCallback,
   ) {
     this.topic = topic;
     this.headers = headers;

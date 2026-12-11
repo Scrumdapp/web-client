@@ -57,7 +57,7 @@ export default {
       header3: "Welke persoonlijke informatie is zichtbaar voor anderen?",
       header4: "Opslaan van persoonlijke informatie",
       header5: "Gegevens delen met derden",
-      header6: "Cookies en andere technologiën gebruiken",
+      header6: "Cookies en andere technologieën gebruiken",
       header7: "Bekijken, aanpassen en verwijderen van persoonlijke informatie",
       header8: "Hoe beschermen wij persoonlijke informatie?",
       header9: "Vragen & Klachten",
@@ -65,7 +65,7 @@ export default {
       text1:
         "Om er voor te zorgen dat Scrumdapp werkt, wordt de volgende persoonlijke informatie opgeslagen bij het inloggen:",
       text2: {
-        point1: "Emailadres",
+        point1: "E-mailadres",
       },
       text3: "Wij gebruiken deze informatie voor de volgende doeleinden:",
       text4: {

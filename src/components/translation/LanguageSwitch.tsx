@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 
-const lngs = {
+const languages = {
   en: { nativeName: "English", flag: "🇬🇧" },
   nl: { nativeName: "Nederlands", flag: "🇳🇱" },
 } satisfies Record<string, { nativeName: string; flag: string }>;
 
-type LngKey = keyof typeof lngs;
+type LngKey = keyof typeof languages;
 
 function LanguageSwitch() {
   const { i18n, t } = useTranslation();
@@ -16,7 +16,7 @@ function LanguageSwitch() {
       aria-label={t("generic.language")}
       className="flex horizontal gap-4 justify-center items-center mb-2"
     >
-      {(Object.keys(lngs) as LngKey[]).map((lng) => {
+      {(Object.keys(languages) as LngKey[]).map((lng) => {
         const isActive = i18n.resolvedLanguage === lng;
         return (
           <button
@@ -27,11 +27,11 @@ function LanguageSwitch() {
               isActive ? "bg-bg2" : "hover:bg-bg1"
             }`}
             type="button"
-            aria-label={lngs[lng].nativeName}
-            title={lngs[lng].nativeName}
+            aria-label={languages[lng].nativeName}
+            title={languages[lng].nativeName}
             onClick={() => i18n.changeLanguage(lng)}
           >
-            <span aria-hidden="true">{lngs[lng].flag}</span>
+            <span aria-hidden="true">{languages[lng].flag}</span>
           </button>
         );
       })}

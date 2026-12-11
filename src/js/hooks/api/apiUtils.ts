@@ -117,7 +117,7 @@ export async function makeApiRequest<T>(
         const json = await it.json();
 
         if (!isErrorDto(json)) {
-          throw new ApiError(it.status, "Unkown error");
+          throw new ApiError(it.status, "Unknown error");
         }
         throw new ApiError(json.status, json);
       }
@@ -159,7 +159,7 @@ export async function makeApiRequest<T>(
       if (it instanceof Error) {
         throw new ApiError(999, "Unhandled error", it);
       }
-      throw new ApiError(999, "Unkown error", it);
+      throw new ApiError(999, "Unknown error", it);
     });
 
   if (method === "GET" && cache?.enabled) {

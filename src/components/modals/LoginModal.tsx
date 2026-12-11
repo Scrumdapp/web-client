@@ -43,7 +43,7 @@ export function LoginModal({ state }: { state: ModalState }) {
 
   return (
     <Modal state={state} backgroundClickClose={false} className="w-fit">
-      <ModalHeadText>{t("login.modal.headtext")}</ModalHeadText>
+      <ModalHeadText>{t("login.modal.headText")}</ModalHeadText>
       <p className="pb-4">{t("login.modal.expired")}</p>
       <ModalActionRow>
         <button onClick={handleLogin} className="btn border btn-secondary">

@@ -1,7 +1,3 @@
-.checkpoint-table {
-  @apply border-collapse w-full;
-}
-
 .checkpoint-table th {
   @apply pb-3;
 }
@@ -12,8 +8,4 @@
 
 .name-field {
   @apply w-40 max-w-40;
-}
-
-.td {
-  @apply table-cell align-baseline;
 }

@@ -108,7 +108,7 @@ export function AttendanceCalendarBlock({ weeks, checkpoint, empty }: Props) {
               }}
             >
               {/* Icon sized as WCAG "large text" so 3:1 background contrast is sufficient */}
-              {/* At least 16x16 px, still recognizable at 200% zoom */}
+              {/* At least 16x16 px, still recognisable at 200% zoom */}
               {/* Hint only (aria-hidden): the tooltip names each checkpoint with its status */}
               {others.length > 0 && (
                 <span

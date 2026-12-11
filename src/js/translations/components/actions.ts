@@ -1,4 +1,4 @@
-// This file contains translations for the all the actions that an user can perform
+// This file contains translations for the all the actions that a user can perform
 // Think about stuff like buttons etc.
 // These keys are ordered in alphabetical order
 
