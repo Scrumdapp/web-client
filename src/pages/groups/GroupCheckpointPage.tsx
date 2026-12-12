@@ -47,17 +47,14 @@ export function GroupCheckpointPage({
     getCheckpointSessions.data,
   );
 
-  useStompdappSubscription(
-    StompdappApi.checkpointSessionCreated(group.id),
-    (msg) => {
+  useStompdappSubscription(StompdappApi.checkpointSessionCreated(group.id), (msg) => {
       if (toScrumdappDate(new Date(msg.startTime)) !== date) {
         return;
       }
       setCheckpointSessions((it) => {
         if (it == null) return null;
         if (it.find((s) => s.id == msg.id)) return it; // already in list
-        it.push(msg);
-        return it;
+        return [...it, msg];
       });
     },
   );
