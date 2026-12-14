@@ -1,6 +1,6 @@
 import {
   GroupCheckpoint,
-  GroupCheckpointSession,
+  GroupCheckpointCreatedEvent,
 } from "../../../js/models/checkpoint";
 import { jsonBodyConverter } from "../converters/jsonBodyConverter";
 import {
@@ -11,7 +11,7 @@ import { StompdappSubscriber } from "../stompdappSubscription";
 
 export const createCheckpointSubscriptions = () => ({
   checkpointSessionCreated: stompdappSubscriberFactoryBuilder(
-    (groupId: number, cb: StompdappListener<GroupCheckpointSession>) =>
+    (groupId: number, cb: StompdappListener<GroupCheckpointCreatedEvent>) =>
       new StompdappSubscriber(
         `/groups/${groupId}/session.created`,
         {},
