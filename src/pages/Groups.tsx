@@ -72,13 +72,13 @@ export default function Groups() {
             <>
               <p role="status" className="sr-only">
                 {noGroups
-                  ? t("groups.nogroups")
+                  ? t("groups.noGroups")
                   : t("groups.searchResults", {
                       count: filteredGroups.length,
                     })}
               </p>
               {noGroups ? (
-                <p aria-hidden="true">{t("groups.nogroups")}</p>
+                <p aria-hidden="true">{t("groups.noGroups")}</p>
               ) : (
                 <ul className="grid gap-2 md:gap-4 grid-cols-2 md:grid-cols-3 justify-center">
                   {filteredGroups.map((group) => (
