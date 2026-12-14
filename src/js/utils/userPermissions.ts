@@ -1,7 +1,6 @@
 import { User } from "../models/user";
 
 export enum Role {
-  Student = "STUDENT",
   Coach = "COACH",
 }
 
