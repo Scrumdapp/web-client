@@ -6,10 +6,10 @@ import {
 import { GroupUser, PatchGroupUser } from "../../../models/group.ts";
 
 export function getGroupUsers() {
-  return createProcessor("getGoupUsers", (groupId: number) => {
+  return createProcessor("getGoupUsers", (groupId: number, cache: boolean = true) => {
     return makeApiRequest<GroupUser[]>("GET", "/groups/{id}/users", {
       params: { "{id}": groupId.toString() },
-      cache: { enabled: true, staleTime: 1000 * 60 * 5 },
+      cache: { enabled: cache, staleTime: 1000 * 60 * 5 },
     }).then((it) =>
       it.sort((a, b) => {
         const nameSplitA = a.last_name.split(" ");

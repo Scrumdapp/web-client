@@ -32,6 +32,57 @@ function createGroupCollection(
   };
 }
 
+const randomFirstNames = ["Ash", "Avocato", "Little", "Clarence", "Tribore"];
+const randomLastNames = ["Graven", "Cato", "Bow", "Lord", "Menendez"];
+
+function pick<T>(items: T[]): T {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+/**
+ * Adds a random user to the group and publishes the users.added stomp event.
+ * Prefers mock users that aren't in the group yet, otherwise makes one up.
+ */
+export function addRandomGroupUser(groupId: number): GroupUser {
+  let group = groupUserData.find((it) => it.groupId == groupId);
+  if (!group) {
+    group = { groupId, users: [] };
+    groupUserData.push(group);
+  }
+
+  const memberIds = new Set(group.users.map((it) => it.user_id));
+  const candidates = userData.filter((it) => !memberIds.has(it.id));
+
+  let user: GroupUser;
+  if (candidates.length > 0) {
+    const picked = pick(candidates);
+    user = {
+      user_id: picked.id,
+      group_id: groupId,
+      first_name: picked.first_name,
+      last_name: picked.last_name,
+      is_ghost: false,
+    };
+  } else {
+    const maxId = Math.max(
+      0,
+      ...userData.map((it) => it.id),
+      ...groupUserData.flatMap((g) => g.users.map((it) => it.user_id)),
+    );
+    user = {
+      user_id: maxId + 1,
+      group_id: groupId,
+      first_name: pick(randomFirstNames),
+      last_name: pick(randomLastNames),
+      is_ghost: false,
+    };
+  }
+
+  group.users.push(user);
+  stompTopics.groupUserAdded(user);
+  return user;
+}
+
 export const groupUserHandler = [
   http.get("/api/groups/:gid/users", ({ params }) => {
     const group = groupUserData.find(

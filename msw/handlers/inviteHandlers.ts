@@ -2,6 +2,7 @@ import { http, HttpResponse } from "msw";
 import { InviteResponse } from "../../src/js/models/invites.tsx";
 import { groupData } from "./groupHandlers";
 import { Group } from "../../src/js/models/group";
+import { addRandomGroupUser } from "./groupUserHandler";
 import {
   parseScrumdappDate,
   toScrumdappDate,
@@ -87,6 +88,9 @@ export const inviteHandlers = [
     const id = inviteDataById.push(invite);
     invite.id = id;
     inviteData[group.id].push(invite);
+
+    // Simulate someone joining through the invite to trigger realtime user events
+    addRandomGroupUser(group.id);
 
     return HttpResponse.json(invite);
   }),
