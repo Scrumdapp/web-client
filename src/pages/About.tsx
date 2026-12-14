@@ -17,7 +17,7 @@ export default function About() {
               <h2 className="pb-3">{t("about.header")}</h2>
               <h3 className="py-3">{t("about.subheader")}</h3>
               <p className="py-3 wrap-break-word">{t("about.text")}</p>
-              <h3 className="py-3">{t("about.contributors")}</h3>
+              <h3 className="py-3">{t("about.original")}</h3>
               <div>
                 <Link
                   to="https://www.jeroenvdg.com/"
@@ -76,7 +76,7 @@ export default function About() {
                   <FontAwesomeIcon icon={faLinkedin} />
                 </Link>
               </div>
-              <h2 className="py-3">{t("about.contributers")}</h2>
+              <h2 className="py-3">{t("about.contributors")}</h2>
               <div>
                 <Link
                   to="https://www.linkedin.com/in/jisse-brus/"
