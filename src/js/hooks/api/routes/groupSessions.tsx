@@ -64,24 +64,6 @@ export function getCheckpointSessions() {
   );
 }
 
-export function getCheckpointSessionById() {
-  return createProcessor(
-    "GetCheckpointSessionById",
-    (groupId: number, sessionId: number) => {
-      return makeApiRequest<GroupCheckpointSession>(
-        "GET",
-        "/groups/{group.id}/session/{session.id}",
-        {
-          params: {
-            "{group.id}": groupId.toString(),
-            "{session.id}": sessionId.toString(),
-          },
-        },
-      );
-    },
-  );
-}
-
 export function createCheckpointSessions() {
   return createProcessor(
     "createCheckpointSession",
