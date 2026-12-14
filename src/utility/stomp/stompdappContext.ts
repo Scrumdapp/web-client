@@ -74,7 +74,10 @@ export class StompdappClient {
   }
 
   private unsubscribeFromTopic(subscription: StompdappSubscriber) {
-    if (this.client?.connected && subscription.status === StompdappSubscriberStatus.Subscribed) {
+    if (
+      this.client?.connected &&
+      subscription.status === StompdappSubscriberStatus.Subscribed
+    ) {
       subscription.subscription?.unsubscribe();
     }
     subscription.subscription = null;
