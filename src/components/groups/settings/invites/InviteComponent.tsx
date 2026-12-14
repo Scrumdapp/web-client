@@ -63,7 +63,7 @@ export default function Invites({ groupId }: InvitesProps) {
             <p>{t("settings.invite.noInvites")}</p>
           ) : (
             <table className="table">
-              <caption className="sr-only">{t("invite.header")}</caption>
+              <caption className="sr-only">{t("settings.invite.header")}</caption>
               <thead>
                 <tr>
                   <th scope="col" className="p-2 text-left">
