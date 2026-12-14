@@ -65,7 +65,7 @@ export function acceptGroupInvite() {
     "acceptInvite",
     (groupId: number, token: string, password: string) => {
       return makeApiRequest("POST", "/invites/groups/{groupId}/accept", {
-        params: { "{groupId": groupId },
+        params: { "{groupId}": groupId },
         body: { token, password },
       }).then((result) => {
         invalidateCache("/groups");
@@ -87,10 +87,14 @@ export function createTribeInvite() {
   return createProcessor(
     "createTribeInvite",
     (tribeId: number, expiresAt: Date, password: string) => {
-      return makeApiRequest("POST", "/invites/tribes/{tribeId}", {
-        params: { "{tribeId}": tribeId },
-        body: { expiresAt, password },
-      });
+      return makeApiRequest<TribeInviteResponse>(
+        "POST",
+        "/invites/tribes/{tribeId}",
+        {
+          params: { "{tribeId}": tribeId },
+          body: { expiresAt, password },
+        },
+      );
     },
   );
 }
@@ -109,7 +113,7 @@ export function deleteTribeInvite() {
 
 export function getTribeInvite() {
   return createProcessor("getTribeInvite", (tribeId: number, token: string) => {
-    return makeApiRequest("GET", "/invites/tribes/{tribeId}/accept/{token}", {
+    return makeApiRequest<TribeInviteResponse>("GET", "/invites/tribes/{tribeId}/accept/{token}", {
       params: { "{tribeId}": tribeId, "{token}": token },
     });
   });

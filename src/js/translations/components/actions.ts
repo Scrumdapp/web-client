@@ -20,6 +20,8 @@ export default {
       done: "Done",
       edit: "Edit",
       goBack: "Go back",
+      hidePassword: "Hide password",
+      showPassword: "Show password",
       import: "Import",
       importGroups: "Import groups",
       join: "Join",
@@ -55,6 +57,7 @@ export default {
       saving: "Saving...",
       submit: "Submit",
       toGroup: "To Group",
+      toTribe: "To Tribe",
     },
   },
   nl: {
@@ -74,6 +77,8 @@ export default {
       done: "Klaar",
       edit: "Bewerk",
       goBack: "Ga terug",
+      hidePassword: "Verberg wachtwoord",
+      showPassword: "Laat watchwoord zien",
       import: "Importeren",
       importGroups: "Importeer groepen",
       join: "Neem deel",
@@ -109,6 +114,7 @@ export default {
       saving: "Opslaan...",
       submit: "Maak aan",
       toGroup: "Naar Groep",
+      toTribe: "Naar Tribe",
     },
   },
 };

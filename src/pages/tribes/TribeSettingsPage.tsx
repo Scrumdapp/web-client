@@ -2,7 +2,7 @@ import {useEffect} from "react";
 import {useTribe} from "../../js/context/tribe/useTribe.ts";
 import {useApi} from "../../js/hooks/api/useApi.ts";
 import {ScrumdappApi} from "../../js/hooks/api/scrumdappApi.ts";
-import {GroupInviteResponse, TribeInviteResponse} from "../../js/models/invites.tsx";
+import {TribeInviteResponse} from "../../js/models/invites.tsx";
 import IconButton from "../../components/generic/buttons/IconButton.tsx";
 import {faCheck, faCopy} from "@fortawesome/free-solid-svg-icons";
 import {useCopyInvite} from "../../js/hooks/useCopyInvite.ts";
@@ -29,9 +29,9 @@ function TribeInvites() {
     const { t } = useTranslation();
     const tribe = useTribe();
 
-    const { copy, isCopied } = useCopyInvite<GroupInviteResponse>()
+    const { copy, isCopied } = useCopyInvite<TribeInviteResponse>()
 
-    const getTribeInvites = useApi(ScrumdappApi.getGroupInvites())
+    const getTribeInvites = useApi(ScrumdappApi.getTribeInvites())
 
     useEffect(() => {
         getTribeInvites.runCommand(tribe.id)
@@ -41,7 +41,7 @@ function TribeInvites() {
         (i) => new Date(i.expires_at) > new Date()
     ) ?? [];
 
-    const inviteRow = (invite: GroupInviteResponse  ) => (
+    const inviteRow = (invite: TribeInviteResponse  ) => (
         <li key={invite.id}
             className="flex items-center justify-between border-b border-bg2 px-2 py-2"
         >

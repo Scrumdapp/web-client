@@ -14,7 +14,7 @@ export default function InviteCoachModal({ state, tribe }: {
 }) {
     const { t } = useTranslation();
 
-    const [createdInvite, setCreatedInvite] = useState<TribeInviteResponse | null>(null);
+    const [createdInvite] = useState<TribeInviteResponse | null>(null);
 
     return (
         <Modal state={state}>

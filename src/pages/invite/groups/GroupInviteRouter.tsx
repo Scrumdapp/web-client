@@ -1,16 +1,16 @@
 import { useParams } from "react-router-dom";
-import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
-import { LoadScreen } from "../../components/generic/LoadScreen";
-import { ErrorScreen } from "../../components/generic/ErrorScreen";
-import { useApi } from "../../js/hooks/api/useApi";
-import { InGroup } from "./InGroup";
-import AcceptInvite from "./AcceptInvite";
+import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi.ts";
+import { LoadScreen } from "../../../components/generic/LoadScreen.tsx";
+import { ErrorScreen } from "../../../components/generic/ErrorScreen.tsx";
+import { useApi } from "../../../js/hooks/api/useApi.ts";
+import { InGroup } from "./InGroup.tsx";
+import AcceptGroupInvite from "./AcceptGroupInvite.tsx";
 
-export function InviteRouter() {
-  const { groupId: unparsedInviteId, token: rawToken } = useParams();
+export function GroupInviteRouter() {
+  const { groupId: unparsedGroupId, token: rawToken } = useParams();
 
   const token = rawToken ?? "";
-  const inviteId = parseInt(unparsedInviteId!);
+  const inviteId = parseInt(unparsedGroupId!);
 
   const getGroupInvite = useApi(ScrumdappApi.getGroupInvite(), {
     fetchOnCreated: [inviteId, token],
@@ -50,5 +50,5 @@ export function InviteRouter() {
     return <InGroup group={group} />;
   }
 
-  return <AcceptInvite invite={getGroupInvite.data!} />;
+  return <AcceptGroupInvite invite={getGroupInvite.data!} />;
 }
