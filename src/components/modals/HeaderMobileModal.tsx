@@ -1,10 +1,12 @@
-import { LogoutButton } from "../generic/LogoutButton.tsx";
+import { LogoutButton } from "../generic/buttons/LogoutButton.tsx";
 import Modal from "../generic/modal/Modal.tsx";
 import LanguageSwitch from "../translation/LanguageSwitch.tsx";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useUser } from "../../js/context/user/useUser.ts";
 import { ModalState } from "../../js/hooks/useModalState.ts";
+import { ShowIf } from "../utility/Conditional.tsx";
+import { hasRole, Role } from "../../js/utils/userPermissions.ts";
 
 type HeaderMobileModalProps = {
   modal: ModalState;
@@ -45,6 +47,14 @@ export default function HeaderMobileModal({ modal }: HeaderMobileModalProps) {
             translationKey="actions.navigation.groups"
             onClick={modal.close}
           />
+          <ShowIf condition={hasRole(user, Role.Coach)}>
+            <NavbarLink
+              to="/tribes"
+              target="_self"
+              translationKey="header.tribes"
+              onClick={modal.close}
+            />
+          </ShowIf>
           <NavbarLink
             to="/about"
             target="_self"
@@ -91,14 +101,16 @@ function NavbarLink({
   const { t } = useTranslation();
 
   return (
-    <Link
+    <NavLink
       to={to}
-      className="btn justify-start"
       target={target}
       rel={target === "_blank" ? "noopener noreferrer" : undefined}
       onClick={onClick}
+      className={({ isActive }) =>
+        `btn justify-start ${isActive ? "bg-bg2" : ""}`
+      }
     >
       {t(translationKey)}
-    </Link>
+    </NavLink>
   );
 }

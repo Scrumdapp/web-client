@@ -20,7 +20,7 @@ export function UsersTable() {
               {t("settings.users.ghost.labelTable")}
             </th>
             <th scope="col" className="text-right p-2">
-              {t("settings.users.actions")}
+              {t("generic.actions")}
             </th>
           </tr>
         </thead>

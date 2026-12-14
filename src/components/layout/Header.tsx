@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
-import { LogoutButton } from "../generic/LogoutButton.tsx";
+import { Link, NavLink } from "react-router-dom";
+import { LogoutButton } from "../generic/buttons/LogoutButton.tsx";
 import { useUser } from "../../js/context/user/useUser.ts";
 import LanguageSwitch from "../translation/LanguageSwitch.tsx";
 import { useTranslation } from "react-i18next";
 import { useRef, useState } from "react";
+import { hasRole, Role } from "../../js/utils/userPermissions.ts";
 
 export default function Header() {
   const { t } = useTranslation();
@@ -14,7 +15,13 @@ export default function Header() {
   const links = [
     { to: "/", label: t("actions.navigation.home"), target: "_self" },
     { to: "/groups", label: t("actions.navigation.groups"), target: "_self" },
-  ];
+    {
+      to: "/tribes",
+      coachOnly: true,
+      label: t("actions.navigation.tribes"),
+      target: "_self",
+    },
+  ].filter((link) => !link.coachOnly || hasRole(user, Role.Coach));
 
   return (
     <>
@@ -39,16 +46,19 @@ export default function Header() {
           </div>
 
           <div className="horizontal gap-4">
-            {links.map((link, i) => (
-              <Link
-                key={i}
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
                 to={link.to}
+                end
                 target={link.target}
                 aria-label={link.label}
-                className="btn py-1!"
+                className={({ isActive }) =>
+                  `btn py-1! ${isActive ? "bg-bg2" : ""}`
+                }
               >
                 {link.label}
-              </Link>
+              </NavLink>
             ))}
           </div>
 

@@ -1,6 +1,23 @@
 export default {
   en: {
     checkpoint: {
+      create: "Create checkpoint",
+      refresh: "Refresh",
+      tribe: {
+        name: "Groep",
+        status: "Status",
+        presence: "Presence",
+        average: "Avg. stars",
+        session: {
+          open: "Started",
+          closed: "Closed",
+          notStarted: "Not started",
+          unknown: "Unknown",
+        },
+      },
+      group: {
+        name: "Naam",
+      },
       name: "Name",
       actions: "Actions",
       modalHeader: "Edit checkpoint for {{name}}",
@@ -37,6 +54,23 @@ export default {
   },
   nl: {
     checkpoint: {
+      create: "Nieuw checkpoint",
+      refresh: "Herlaad",
+      tribe: {
+        name: "Groep",
+        status: "Status",
+        presence: "Aanwezigheid",
+        average: "Gem. sterren",
+        session: {
+          open: "Gestart",
+          closed: "Gesloten",
+          notStarted: "Nog niet gestart",
+          unknown: "Onbekend",
+        },
+      },
+      group: {
+        name: "Naam",
+      },
       name: "Naam",
       attendance: "Aanwezigheid",
       stars: "Sterren",
@@ -44,7 +78,6 @@ export default {
       noNotes: "Geen opmerkingen beschikbaar",
       obstacle: "Obstakel",
       noObstacles: "Geen obstakels beschikbaar",
-      actions: "Acties",
       modalHeader: "Bewerk checkpoint voor {{name}}",
       modalHeaderReadOnly: "Bekijk checkpoint van {{name}}",
       closed: "Checkpoint gesloten",

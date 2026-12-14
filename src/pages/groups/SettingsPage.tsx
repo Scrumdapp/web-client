@@ -16,7 +16,7 @@ export function SettingsPage() {
   return (
     <div className="vertical gap-4">
       <title>{t("title.settings")}</title>
-      <div className="card horizontal items-center flex-wrap gap-2">
+      <div className="horizontal items-center flex-wrap gap-2">
         <h2>{t("settings.header")}</h2>
         <a className="skip-link-group-settings" href="#members">
           {t("a11y.skipToContentMembers")}
