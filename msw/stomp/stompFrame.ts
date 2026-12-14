@@ -63,7 +63,7 @@ function parseFrame(raw: string): StompFrame | null {
 }
 
 /**
- * Parses a websocket message into zero or more STOMP frames.
+ * Parses a WebSocket message into zero or more STOMP frames.
  * Messages that only consist of EOLs are heart-beats and yield no frames.
  */
 export function parseFrames(data: string): StompFrame[] {

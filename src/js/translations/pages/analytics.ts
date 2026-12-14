@@ -79,7 +79,7 @@ export default {
       yearlySubtitle: "Aanwezigheid: aantal dagen per status, per periode",
       calendarEmpty: "Geen sessies deze maand.",
       noCheckpoints: "Geen checkpoints",
-      moodEmpty: "Nog geen zelfreflectiescores.",
+      moodEmpty: "Nog geen zelfreflectie-scores.",
       moodTooltipScore: "Score: {{score}}",
       moodTooltipAverage: "Gemiddelde: {{score}}",
       yearlyEmpty: "Geen aanwezigheidsgegevens voor dit semester.",
