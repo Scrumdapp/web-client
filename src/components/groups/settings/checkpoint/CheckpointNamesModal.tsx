@@ -14,6 +14,7 @@ import { useApi } from "../../../../js/hooks/api/useApi.ts";
 import { ScrumdappApi } from "../../../../js/hooks/api/scrumdappApi.ts";
 import { useGroup } from "../../../../js/context/group/useGroup.ts";
 import { ErrorScreen } from "../../../generic/ErrorScreen.tsx";
+import ActionButton from "../../../generic/buttons/ActionButton.tsx";
 
 const MAX_CHECKPOINT_NAMES = 10;
 
@@ -88,13 +89,13 @@ export default function CheckpointNamesModal({
       {updateNames.error && <ErrorScreen error={updateNames.error} />}
       <ModalActionRow>
         <ModalCancelButton />
-        <button
+        <ActionButton
           onClick={handleDone}
           disabled={updateNames.loading}
-          className="btn border btn-secondary"
-        >
-          <FontAwesomeIcon icon={faCheck} /> {t("actions.done")}
-        </button>
+          loading={updateNames.loading}
+          icon={faCheck}
+          labelTranslationKey="actions.done"
+        />
       </ModalActionRow>
     </Modal>
   );

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { LoadScreen } from "../../generic/LoadScreen.tsx";
 import { ErrorScreen } from "../../generic/ErrorScreen.tsx";
 import type { ApiError } from "../../../js/hooks/api/apiError.ts";
+import ActionButton from "../../generic/buttons/ActionButton.tsx";
+import { faRefresh } from "@fortawesome/free-solid-svg-icons";
 
 interface AnalyticsCardProps<T> {
   title: ReactNode;
@@ -43,14 +44,15 @@ function CardBody<T>({
   state: { data, error, retry },
   children,
 }: Pick<AnalyticsCardProps<T>, "state" | "children">) {
-  const { t } = useTranslation();
   if (error) {
     return (
       <div className="center min-h-40 gap-3">
         <ErrorScreen error={error} />
-        <button type="button" className="btn btn-secondary" onClick={retry}>
-          {t("actions.retry")}
-        </button>
+        <ActionButton
+          icon={faRefresh}
+          labelTranslationKey="actions.retry"
+          onClick={retry}
+        />
       </div>
     );
   }

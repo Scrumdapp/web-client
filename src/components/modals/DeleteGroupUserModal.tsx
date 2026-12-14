@@ -5,16 +5,13 @@ import { GroupUser } from "../../js/models/group";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faArrowRight,
-  faCheck,
-  faTrashCan,
-} from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton";
 import { useTranslation } from "react-i18next";
 import { useApi } from "../../js/hooks/api/useApi";
 import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi";
 import { FieldApiErrorMessage } from "../generic/FieldApiErrorMessage";
+import ModalCloseButton from "../generic/modal/components/ModalCloseButton";
 
 export function DeleteGroupUserModal({
   state,
@@ -161,10 +158,7 @@ function ModalPage3({ onSucceedCalled, user }: ModalPageProps) {
         {t("settings.users.delete.deleted.desc", { user: fullName })}
       </p>
       <ModalActionRow>
-        <button className="btn btn-secondary border" onClick={onSucceedCalled}>
-          <FontAwesomeIcon icon={faCheck} />
-          {t("actions.close")}
-        </button>
+        <ModalCloseButton onClose={onSucceedCalled} />
       </ModalActionRow>
       <p className="muted text-right">
         {t("settings.users.delete.steps", { index: 3, total: 3 })}

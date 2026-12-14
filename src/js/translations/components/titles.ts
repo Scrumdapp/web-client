@@ -2,10 +2,10 @@ export default {
   en: {
     title: {
       about: "About",
-      acceptInvite: "Accept Invite",
+      acceptInvite: "Accept invite",
       calendar: "Calendar",
       groups: "Groups",
-      myTrends: "My Trends",
+      myTrends: "My trends",
       noPage: "Page not found",
       privacy: "Privacy",
       settings: "Settings",

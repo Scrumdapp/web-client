@@ -1,4 +1,3 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { GroupUser } from "../../../../js/models/group";
 import { faPencil, faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import { useModalState } from "../../../../js/hooks/useModalState";
@@ -7,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { DeleteGroupUserModal } from "../../../modals/DeleteGroupUserModal";
 import { hasRole, Role } from "../../../../js/utils/userPermissions";
 import { useUser } from "../../../../js/context/user/useUser";
+import IconButton from "../../../generic/buttons/IconButton";
 
 export function UsersTableUserRow({
   groupUser,
@@ -33,16 +33,14 @@ export function UsersTableUserRow({
         )}
       </td>
       <td className="flex justify-end gap-1 p-2 border-t border-dotted">
-        <button
-          type="button"
-          className="btn border btn-secondary min-w-6 min-h-6"
+        <IconButton
           onClick={updateState.open}
-          aria-label={t("a11y.users.edit", {
+          ariaLabel={t("a11y.users.edit", {
             name: `${groupUser.first_name} ${groupUser.last_name}`,
           })}
-        >
-          <FontAwesomeIcon icon={faPencil} />
-        </button>
+          icon={faPencil}
+          iconClassName="text-blue"
+        />
         <UpdateGroupUserModal
           user={groupUser}
           state={updateState}
@@ -53,21 +51,18 @@ export function UsersTableUserRow({
         />
         {hasRole(user, Role.Coach) && user.id != groupUser.user_id && (
           <>
-            <button
-              type="button"
-              className="btn border btn-red min-w-6 min-h-6"
+            <IconButton
               onClick={deleteState.open}
-              aria-label={t("a11y.users.delete", {
+              ariaLabel={t("a11y.users.delete", {
                 name: `${groupUser.first_name} ${groupUser.last_name}`,
               })}
-            >
-              <FontAwesomeIcon icon={faTrashCan} />
-            </button>
+              icon={faTrashCan}
+              iconClassName="text-red"
+            />
             <DeleteGroupUserModal
               groupUser={groupUser}
               state={deleteState}
               onUserDeleted={() => {
-                deleteState.close();
                 onUpdated();
               }}
             />
