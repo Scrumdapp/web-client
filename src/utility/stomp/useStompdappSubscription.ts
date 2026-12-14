@@ -6,20 +6,20 @@ import {
 import { useStompdapp } from "./stompdappContext";
 
 export interface UseStompdappSubscriptionFlags {
-  doListen?: boolean
+  doListen?: boolean;
 }
 
 export function useStompdappSubscription<TOutput>(
   producerFactory: StompdappSubscriberProducerFactory<TOutput>,
   callback: StompdappListener<TOutput>,
   flags: UseStompdappSubscriptionFlags = {
-    doListen: true
-  }
+    doListen: true,
+  },
 ) {
   const ctx = useStompdapp();
 
   useEffect(() => {
-    if (!flags.doListen) return
+    if (!flags.doListen) return;
     const subscriber = producerFactory(callback);
     ctx.subscribe(subscriber);
     return () => ctx.unsubscribe(subscriber);
