@@ -7,7 +7,7 @@ export function useRealtimeUserHooks(
   groupId: number,
   ref: RefObject<GroupUsersContextData>,
 ) {
-  useStompdappSubscription(StompdappApi.groupUserAdded(groupId), (msg) => {
+  useStompdappSubscription(StompdappApi.groupUserAdded(groupId), () => {
     ref.current?.refresh(false);
   });
 
