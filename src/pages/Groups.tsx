@@ -1,6 +1,5 @@
 import { useModalState } from "../js/hooks/useModalState.ts";
 import { faPlus, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 import { ScrumdappApi } from "../js/hooks/api/scrumdappApi.ts";
 import { GroupCard } from "../components/groups/GroupCard.tsx";
@@ -11,6 +10,7 @@ import { useUser } from "../js/context/user/useUser.ts";
 import { ShowIf } from "../components/utility/Conditional.tsx";
 import { hasRole, Role } from "../js/utils/userPermissions.ts";
 import { useTranslation } from "react-i18next";
+import ActionButton from "../components/generic/buttons/ActionButton.tsx";
 import { CreateGroupModal } from "../components/modals/CreateGroupModals.tsx";
 
 export default function Groups() {
@@ -55,13 +55,11 @@ export default function Groups() {
           </div>
           <div className="md:col-start-3 md:justify-self-end">
             <ShowIf condition={hasRole(user, Role.Coach)}>
-              <button
-                className="btn btn-red border max-h-fit"
+              <ActionButton
+                labelTranslationKey="actions.newGroup"
+                icon={faPlus}
                 onClick={modal.open}
-              >
-                {t("actions.newGroup")}
-                <FontAwesomeIcon icon={faPlus} />
-              </button>
+              />
             </ShowIf>
           </div>
         </div>

@@ -57,6 +57,7 @@ export const attendanceOptions = [
     value: null,
   },
 ];
+
 export function getAttendanceOption(
   value: string | null | undefined,
 ): AttendanceOption {

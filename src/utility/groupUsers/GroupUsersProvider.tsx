@@ -7,6 +7,7 @@ import ErrorPage from "../../pages/ErrorPage";
 import { ErrorScreen } from "../../components/generic/ErrorScreen";
 import { LoadScreen } from "../../components/generic/LoadScreen";
 import { groupUserContext, GroupUsersContextData } from "./groupUserContext";
+import { useRealtimeUserHooks } from "./useRealtimeUserHooks";
 
 export function GroupUsersProvider({ children }: PropsWithChildren) {
   const group = useGroup();
@@ -23,6 +24,7 @@ export function GroupUsersProvider({ children }: PropsWithChildren) {
   }, [group.id]);
 
   const ref = useRef(new GroupUsersContextData(refresh));
+  useRealtimeUserHooks(group.id, ref);
 
   useEffect(() => {
     ref.current.setRefresh(refresh);

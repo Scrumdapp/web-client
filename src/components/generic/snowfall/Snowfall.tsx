@@ -11,7 +11,7 @@ type Flake = {
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-const FLAKE_COUNT = 50;
+const FLAKE_COUNT = 70;
 
 const Snowfall = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -25,10 +25,24 @@ const Snowfall = () => {
 
     let width = 0;
     let height = 0;
+    let flakes: Flake[] = [];
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const newWidth = window.innerWidth;
+      const newHeight = window.innerHeight;
+
+      if (width > 0 && height > 0) {
+        const scaleX = newWidth / width;
+        const scaleY = newHeight / height;
+
+        for (const f of flakes) {
+          f.x *= scaleX;
+          f.y *= scaleY;
+        }
+      }
+
+      width = canvas.width = newWidth;
+      height = canvas.height = newHeight;
       ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
     };
     resize();
@@ -47,7 +61,7 @@ const Snowfall = () => {
       };
     };
 
-    const flakes = Array.from({ length: FLAKE_COUNT }, createFlake);
+    flakes = Array.from({ length: FLAKE_COUNT }, createFlake);
 
     let last = performance.now();
     let frameId = 0;

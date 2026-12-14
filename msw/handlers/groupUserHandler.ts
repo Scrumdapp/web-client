@@ -1,6 +1,7 @@
 import { GroupUser, PatchGroupUser } from "../../src/js/models/group";
 import { userData } from "./userHandlers";
 import { http, HttpResponse } from "msw";
+import { stompTopics } from "../stomp/stompTopics";
 
 export const groupUserData: GroupUserCollection[] = [
   createGroupCollection(1, [1, 2, 3, 4, 5, 6]),
@@ -118,6 +119,7 @@ export const groupUserHandler = [
 
     if (body.is_ghost != null) {
       user.is_ghost = body.is_ghost!;
+      stompTopics.groupUserUpdated(user);
     }
 
     return new HttpResponse({}, { status: 204 });
@@ -158,7 +160,8 @@ export const groupUserHandler = [
       );
     }
 
-    users.splice(userIndex, 1);
+    const [removed] = users.splice(userIndex, 1);
+    stompTopics.groupUserRemoved(removed);
 
     return HttpResponse.json({}, { status: 204 });
   }),

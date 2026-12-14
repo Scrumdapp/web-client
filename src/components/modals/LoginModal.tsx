@@ -1,7 +1,6 @@
 import { ModalState } from "../../js/hooks/useModalState";
 import Modal from "../generic/modal/Modal";
 import { WebConfig } from "../../config";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRightToBracket } from "@fortawesome/free-solid-svg-icons";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
 import ModalActionRow from "../generic/modal/components/ModalActionRow";
@@ -9,6 +8,7 @@ import { useUserState } from "../../js/context/user/useUser";
 import { useEffect } from "react";
 import { useBrowserFocus } from "../../js/hooks/useBrowserFocus";
 import { useTranslation } from "react-i18next";
+import ActionButton from "../generic/buttons/ActionButton";
 
 export function LoginModal({ state }: { state: ModalState }) {
   const { t } = useTranslation();
@@ -46,10 +46,11 @@ export function LoginModal({ state }: { state: ModalState }) {
       <ModalHeadText>{t("login.modal.headtext")}</ModalHeadText>
       <p className="pb-4">{t("login.modal.expired")}</p>
       <ModalActionRow>
-        <button onClick={handleLogin} className="btn border btn-secondary">
-          <FontAwesomeIcon icon={faArrowRightToBracket} />
-          {t("actions.login")}
-        </button>
+        <ActionButton
+          onClick={handleLogin}
+          icon={faArrowRightToBracket}
+          labelTranslationKey="actions.login"
+        />
       </ModalActionRow>
     </Modal>
   );

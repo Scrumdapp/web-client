@@ -8,6 +8,7 @@ import ModalActionRow from "../generic/modal/components/ModalActionRow.tsx";
 import { ModalState } from "../../js/hooks/useModalState.ts";
 import { SessionCheckpointRow } from "../../js/models/checkpoint.ts";
 import { useTranslation } from "react-i18next";
+import ModalCloseButton from "../generic/modal/components/ModalCloseButton.tsx";
 
 type ReadOnlyCheckpointModalProps = {
   state: ModalState;
@@ -42,7 +43,7 @@ export default function ReadOnlyCheckpointModal({
           </div>
           <h3 className="mt-2">{t("checkpoint.notes")}</h3>
           {notes.length > 0 ? (
-            <p className="max-h-30 overflow-y-auto overflow-x-hidden wrap-anywhere border-fg4 rounded-lg w-full">
+            <p className="max-h-30 overflow-y-auto overflow-x-hidden wrap-anywhere rounded-lg w-full">
               {notes}
             </p>
           ) : (
@@ -50,7 +51,7 @@ export default function ReadOnlyCheckpointModal({
           )}
           <h3 className="mt-2">{t("checkpoint.obstacle")}</h3>
           {obstacle.length > 0 ? (
-            <p className="max-h-30 overflow-y-auto overflow-x-hidden wrap-anywhere border-fg4 rounded-lg w-full">
+            <p className="max-h-30 overflow-y-auto overflow-x-hidden wrap-anywhere rounded-lg w-full">
               {obstacle}
             </p>
           ) : (
@@ -60,13 +61,7 @@ export default function ReadOnlyCheckpointModal({
           )}
         </div>
         <ModalActionRow>
-          <button
-            className="btn border"
-            onClick={() => state.close()}
-            type="button"
-          >
-            {t("actions.close")}
-          </button>
+          <ModalCloseButton />
         </ModalActionRow>
       </div>
     </Modal>

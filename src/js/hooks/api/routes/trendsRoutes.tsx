@@ -1,4 +1,5 @@
 import {
+  ExportFormat,
   GroupPresenceTrends,
   TrendUserId,
   UserTrendCalendar,
@@ -107,5 +108,37 @@ export function getUserTrendPeriod() {
         },
       );
     },
+  );
+}
+
+export function exportMyTrends() {
+  return createProcessor(
+    "exportMyTrends",
+    (
+      groupId: number,
+      format: ExportFormat,
+      lang: string,
+      fromDate?: string,
+      toDate?: string,
+    ) =>
+      makeApiRequest<Blob>(
+        "GET",
+        "/groups/{groupId}/trends/users/@me/export/{format}",
+        {
+          params: { "{groupId}": groupId.toString(), "{format}": format },
+          query: { lang, fromDate, toDate },
+          responseType: "blob",
+        },
+      ),
+  );
+}
+
+export function getExportDates() {
+  return createProcessor("getExportDates", (groupId: number) =>
+    makeApiRequest<{ starting_date: string | null }>(
+      "GET",
+      "/groups/{groupId}/trends/users/@me/export/dates",
+      { params: { "{groupId}": groupId.toString() } },
+    ),
   );
 }

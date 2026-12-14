@@ -1,3 +1,5 @@
+export type ExportFormat = "pdf" | "csv";
+
 export interface GroupPresenceTrends {
   fromDate: string;
   toDate: string;
