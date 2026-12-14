@@ -13,15 +13,18 @@ export function GroupUsersProvider({ children }: PropsWithChildren) {
   const group = useGroup();
   const getGroupUsers = useApi(ScrumdappApi.getGroupUsers());
 
-  const refresh = useCallback(() => {
-    return getGroupUsers.runCommand(group.id).then((d) => {
-      if (JSON.stringify(ref.current.users) != JSON.stringify(d)) {
-        ref.current.users = d;
-        ref.current.usersUpdated.emit(d);
-      }
-      return d;
-    });
-  }, [group.id]);
+  const refresh = useCallback(
+    (cache: boolean = true) => {
+      return getGroupUsers.runCommand(group.id, cache).then((d) => {
+        if (JSON.stringify(ref.current.users) != JSON.stringify(d)) {
+          ref.current.users = d;
+          ref.current.usersUpdated.emit(d);
+        }
+        return d;
+      });
+    },
+    [group.id],
+  );
 
   const ref = useRef(new GroupUsersContextData(refresh));
   useRealtimeUserHooks(group.id, ref);

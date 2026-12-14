@@ -4,15 +4,15 @@ import { EventChannel } from "../../js/events/eventChannel";
 
 export class GroupUsersContextData {
   users: GroupUser[] | null = null;
-  refresh: () => Promise<GroupUser[]>;
+  refresh: (cache?: boolean) => Promise<GroupUser[]>;
 
   readonly usersUpdated = new EventChannel<GroupUser[]>();
 
-  constructor(refresh: () => Promise<GroupUser[]>) {
+  constructor(refresh: (cache?: boolean) => Promise<GroupUser[]>) {
     this.refresh = refresh;
   }
 
-  setRefresh(refresh: () => Promise<GroupUser[]>) {
+  setRefresh(refresh: (cache?: boolean) => Promise<GroupUser[]>) {
     this.refresh = refresh;
   }
 }
