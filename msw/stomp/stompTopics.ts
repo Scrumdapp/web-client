@@ -1,5 +1,6 @@
 import {
   GroupCheckpoint,
+  GroupCheckpointCreatedEvent,
   GroupCheckpointSession,
 } from "../../src/js/models/checkpoint";
 import { GroupUser } from "../../src/js/models/group";
@@ -8,7 +9,15 @@ import { stompBroker } from "../handlers/wsHandler";
 // Mirrors the topics in src/utility/stomp/subscriptions
 export const stompTopics = {
   checkpointSessionCreated(session: GroupCheckpointSession) {
-    stompBroker.publish(`/groups/${session.groupId}/session.created`, session);
+    const event: GroupCheckpointCreatedEvent = {
+      id: session.id,
+      start_time: session.startTime,
+      name: session.name,
+      duration: session.duration,
+      groupId: session.groupId,
+      ownerId: session.ownerId,
+    };
+    stompBroker.publish(`/groups/${session.groupId}/session.created`, event);
   },
   checkpointUpdated(groupId: number, checkpoint: GroupCheckpoint) {
     stompBroker.publish(`/groups/${groupId}/checkpoint.updated`, checkpoint);
