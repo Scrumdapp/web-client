@@ -2,6 +2,10 @@ export interface GroupInviteResponse extends InviteResponse {
   group_id: number;
 }
 
+export interface TribeInviteResponse extends InviteResponse {
+  tribe_id: number;
+}
+
 export interface InviteResponse {
   id: number;
   token: string;

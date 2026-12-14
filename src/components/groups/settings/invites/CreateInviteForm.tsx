@@ -88,7 +88,7 @@ export function InviteLinkResult({ invite }: { invite: GroupInviteResponse }) {
     <div className="space-y-3 my-3 sm:my-3">
       <p>{t("settings.invite.modal.text")}</p>
       <span className="write-section block p-2! truncate">
-        {inviteLink(invite)}
+        {inviteLink("groups", invite.group_id, invite.token)}
       </span>
       <p className="text-xs text-fg4">
         {t("settings.invite.modal.expires", {

@@ -3,6 +3,7 @@ import { ErrorScreen } from "../components/generic/ErrorScreen.tsx";
 import { ApiError } from "../js/hooks/api/apiError.ts";
 import { TribeCheckpointPageWrapper } from "../pages/tribes/TribeCheckpointPageWrapper.tsx";
 import { TribeGroupManagementPage } from "../pages/tribes/TribeGroupManagementPage.tsx";
+import TribeSettingsPage from "../pages/tribes/TribeSettingsPage.tsx";
 
 export function TribeRouter() {
   return (
@@ -10,6 +11,7 @@ export function TribeRouter() {
       <Route index element={<TribeCheckpointPageWrapper />} />
 
       <Route path="groups" element={<TribeGroupManagementPage />} />
+      <Route path="settings" element={<TribeSettingsPage />} />
 
       <Route
         path="*"

@@ -1,4 +1,3 @@
-import { GroupInviteResponse } from "../models/invites";
 
-export const inviteLink = (invite: GroupInviteResponse) =>
-  `${window.location.origin}/invites/groups/${invite.group_id}/accept/${invite.token}`;
+export const inviteLink = (inviteType: string, id: number, token: string, ) =>
+  `${window.location.origin}/invites/${inviteType}/${id}/accept/${token}`;

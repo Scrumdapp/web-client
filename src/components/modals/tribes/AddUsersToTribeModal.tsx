@@ -79,7 +79,7 @@ const AddUsersToTribeModal = ({
             {getGroupInvites.loading ? (
               <LoadScreen />
             ) : invites?.length > 0 ? (
-              <div className="mt-5">
+              <div className="mt-5">I
                 <h3>{t("settings.invite.header")}</h3>
                 <div className="mt-2 text-fg4 px-2">
                   <span>{t("settings.invite.expire")}</span>

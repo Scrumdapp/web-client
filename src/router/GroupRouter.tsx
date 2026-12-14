@@ -4,7 +4,7 @@ import { ApiError } from "../js/hooks/api/apiError.ts";
 import { TrendsPage } from "../pages/groups/TrendsPage.tsx";
 import { GroupCalendarPage } from "../pages/groups/GroupCalendarPage.tsx";
 import { MyTrendsPage } from "../pages/groups/MyTrendsPage.tsx";
-import { SettingsPage } from "../pages/groups/SettingsPage.tsx";
+import { GroupSettingsPage } from "../pages/groups/GroupSettingsPage.tsx";
 import { GroupCheckpointPageWrapper } from "../pages/groups/GroupCheckpointPageWrapper.tsx";
 
 export function GroupRouter() {
@@ -14,7 +14,7 @@ export function GroupRouter() {
       <Route path="trends" element={<TrendsPage />} />
       <Route path="calendar" element={<GroupCalendarPage />} />
       <Route path="my-trends" element={<MyTrendsPage />} />
-      <Route path="settings" element={<SettingsPage />} />
+      <Route path="settings" element={<GroupSettingsPage />} />
       <Route
         path="*"
         element={

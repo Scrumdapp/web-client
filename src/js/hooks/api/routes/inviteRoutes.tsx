@@ -3,7 +3,7 @@ import {
   makeApiRequest,
   invalidateCache,
 } from "../apiUtils.ts";
-import { GroupInviteResponse } from "../../../models/invites.tsx";
+import {GroupInviteResponse, TribeInviteResponse} from "../../../models/invites.tsx";
 
 export function createGroupInvite() {
   return createProcessor(
@@ -77,7 +77,7 @@ export function acceptGroupInvite() {
 
 export function getTribeInvites() {
   return createProcessor("getTribeInvites", (tribeId: number) => {
-    return makeApiRequest("GET", "/invites/tribes/{tribeId}", {
+    return makeApiRequest<TribeInviteResponse[]>("GET", "/invites/tribes/{tribeId}", {
       params: { "{tribeId}": tribeId },
     });
   });

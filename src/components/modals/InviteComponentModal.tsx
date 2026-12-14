@@ -37,7 +37,7 @@ export default function InviteComponentModal({
     onCreated();
   };
 
-  const { copy, isCopied } = useCopyInvite();
+  const { copy, isCopied } = useCopyInvite<GroupInviteResponse>();
 
   return (
     <Modal state={modal} backgroundClickClose={false}>

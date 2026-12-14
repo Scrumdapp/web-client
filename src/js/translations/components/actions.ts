@@ -7,6 +7,7 @@ export default {
     actions: {
       addMembers: "Add members",
       addMembersToGroup: "Add members to {{groupName}}",
+      addCoachToTribe: "Add coach to {{tribeName}}",
       addCheckpointName: "Add a new checkpoint name",
       apply: "Apply",
       cancel: "Cancel",
@@ -60,6 +61,7 @@ export default {
     actions: {
       addMembers: "Voeg leden toe",
       addMembersToGroup: "Voeg leden toe aan {{groupName}}",
+      addCoachToTribe: "Voeg coach toe aan {{tribeName}}",
       addCheckpointName: "Voeg een nieuwe checkpoint naam toe",
       apply: "Opslaan",
       cancel: "Annuleer",
