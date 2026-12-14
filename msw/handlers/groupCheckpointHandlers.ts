@@ -23,6 +23,7 @@ import {
   parseYearMonth,
 } from "../../src/js/utils/timeUtils";
 import { stompTopics } from "../stomp/stompTopics";
+import { stompBroker } from "./wsHandler";
 
 export const PRESENCE_FIELDS = [
   "ON_TIME",
@@ -261,6 +262,84 @@ function patchSessionCheckpoints(
   return updated;
 }
 
+// --- Random realtime updates -------------------------------------------------
+// Simulates other users editing checkpoints: every RANDOM_UPDATE_INTERVAL ms a
+// random checkpoint in an open session of a subscribed group gets one field
+// changed and a checkpoint.updated event is published. Sessions the client
+// recently fetched are preferred, so the changes show up in the table that is
+// on screen.
+
+const RANDOM_UPDATE_INTERVAL = 3_000;
+const MAX_VIEWED_SESSIONS = 10;
+
+/** Most recently fetched sessions, newest last */
+const viewedSessions: { gid: number; sid: number }[] = [];
+
+function markSessionViewed(gid: number, sid: number) {
+  const idx = viewedSessions.findIndex((it) => it.gid == gid && it.sid == sid);
+  if (idx !== -1) viewedSessions.splice(idx, 1);
+  viewedSessions.push({ gid, sid });
+  if (viewedSessions.length > MAX_VIEWED_SESSIONS) viewedSessions.shift();
+}
+
+function randomItem<T>(items: T[]): T | undefined {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function randomizeCheckpoint(checkpoint: GroupCheckpoint) {
+  switch (Math.floor(Math.random() * 4)) {
+    case 0:
+      checkpoint.presence = randomItem(PRESENCE_FIELDS);
+      break;
+    case 1:
+      checkpoint.stars = Math.floor(Math.random() * 11);
+      break;
+    case 2:
+      checkpoint.comment = randomItem(RANDOM_COMMENT) ?? null;
+      break;
+    case 3:
+      checkpoint.impediment = randomItem(RANDOM_IMPEDIMENT) ?? null;
+      break;
+  }
+}
+
+function subscribedGroupIds(): number[] {
+  return stompBroker
+    .activeDestinations()
+    .map((it) => it.match(/^\/groups\/(\d+)\/checkpoint\.updated$/)?.[1])
+    .filter((it): it is string => it !== undefined)
+    .map(Number);
+}
+
+/** Same rule as the client: a session closes `duration` minutes after it starts */
+function isSessionOpen(session: GroupCheckpointSession): boolean {
+  const closesAt =
+    new Date(session.startTime).getTime() + session.duration * 60_000;
+  return Date.now() < closesAt;
+}
+
+setInterval(() => {
+  const gid = randomItem(subscribedGroupIds());
+  if (gid === undefined) return;
+
+  // Closed sessions can no longer be edited, so only touch open ones
+  const openSessions = groupCheckpoints.filter(
+    (it) => it.sessions.groupId == gid && isSessionOpen(it.sessions),
+  );
+  if (openSessions.length === 0) return;
+
+  const viewed = openSessions.filter((it) =>
+    viewedSessions.some((v) => v.gid == gid && v.sid == it.sessions.id),
+  );
+  const session = randomItem(viewed) ?? randomItem(openSessions);
+
+  const checkpoint = randomItem(session?.checkpoints ?? []);
+  if (!checkpoint) return;
+
+  randomizeCheckpoint(checkpoint);
+  stompTopics.checkpointUpdated(gid, checkpoint);
+}, RANDOM_UPDATE_INTERVAL);
+
 export const groupCheckpointHandlers = [
   http.get("/api/groups/:gid/sessions", ({ params, request }) => {
     const url = new URL(request.url);
@@ -399,6 +478,7 @@ export const groupCheckpointHandlers = [
 
     if (sId !== null && !isNaN(sId)) {
       sessionIds.push(sId);
+      markSessionViewed(parseInt(params.gid as string), sId);
     } else {
       sessionIds = groupCheckpoints
         .flatMap((it) => it.sessions)
@@ -428,6 +508,7 @@ export const groupCheckpointHandlers = [
       .map((it) => it.checkpoints)
       .flat()
       .filter((it) => it.sessionId == session.id);
+    markSessionViewed(session.groupId, session.id);
 
     return HttpResponse.json(checkpoints);
   }),

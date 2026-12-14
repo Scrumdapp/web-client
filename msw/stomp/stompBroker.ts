@@ -55,6 +55,8 @@ export function createStompBroker(
     log?: boolean;
     /** Drops every connection on this interval (ms) to simulate network loss */
     disconnectInterval?: number;
+    /** Random delay (ms) before each MESSAGE is delivered, as [min, max] */
+    messageDelay?: [number, number];
   } = {},
 ): StompBroker {
   const link = ws.link(url);
@@ -161,6 +163,11 @@ export function createStompBroker(
     }
   };
 
+  const randomDelay = () => {
+    const [min, max] = options.messageDelay ?? [0, 0];
+    return min + Math.random() * (max - min);
+  };
+
   const publishRaw = (
     destination: string,
     body: string,
@@ -171,7 +178,7 @@ export function createStompBroker(
       if (!session.connected) continue;
       for (const [subscriptionId, subDestination] of session.subscriptions) {
         if (subDestination !== destination) continue;
-        send(session, {
+        const frame: StompFrame = {
           command: "MESSAGE",
           headers: {
             ...headers,
@@ -181,7 +188,13 @@ export function createStompBroker(
             "content-length": byteLength(body).toString(),
           },
           body,
-        });
+        };
+        setTimeout(() => {
+          // Skip if the client dropped or unsubscribed while the message was in flight
+          if (!sessions.has(session) || !session.connected) return;
+          if (session.subscriptions.get(subscriptionId) !== destination) return;
+          send(session, frame);
+        }, randomDelay());
         delivered++;
       }
     }

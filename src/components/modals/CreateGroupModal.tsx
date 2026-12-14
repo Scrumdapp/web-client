@@ -6,14 +6,13 @@ import ModalActionRow from "../generic/modal/components/ModalActionRow";
 import ModalHeadText from "../generic/modal/components/ModalHeadText";
 import Modal from "../generic/modal/Modal";
 import ModalCancelButton from "../generic/modal/components/ModalCancelButton";
-import { LoadScreen } from "../generic/LoadScreen";
 import { useTranslation } from "react-i18next";
 import {
   FieldApiErrorMessage,
   hasFieldError,
 } from "../generic/FieldApiErrorMessage";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import ActionButton from "../generic/buttons/ActionButton";
 
 export function CreateGroupModal({ state }: { state: ModalState }) {
   const { t } = useTranslation();
@@ -62,20 +61,14 @@ export function CreateGroupModal({ state }: { state: ModalState }) {
 
       <ModalActionRow>
         <ModalCancelButton />
-        <button
+        <ActionButton
           type="submit"
-          form="create-group-form"
-          disabled={!name}
-          className="btn border btn-secondary"
-        >
-          {createGroupCommand.loading ? (
-            <LoadScreen />
-          ) : (
-            <>
-              <FontAwesomeIcon icon={faCheck} /> {t("actions.submit")}
-            </>
-          )}
-        </button>
+          formId="create-group-form"
+          disabled={!name || createGroupCommand.loading}
+          loading={createGroupCommand.loading}
+          icon={faCheck}
+          labelTranslationKey="actions.submit"
+        />
       </ModalActionRow>
     </Modal>
   );
