@@ -121,7 +121,7 @@ export default {
         footer: "Voettekst",
         social: "Sociale media",
         group: "Groep",
-        recentDates: "Recente checkpointdatums",
+        recentDates: "Recente checkpoint-datums",
       },
       accountMenu: "Accountmenu",
       currentLanguage: "huidige taal",

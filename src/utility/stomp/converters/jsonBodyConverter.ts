@@ -1,10 +1,10 @@
 import { IFrame } from "@stomp/stompjs";
 import { StompdappListener } from "../stompdappSubscriberFactory";
-import { StompdappSubscribtionCallback } from "../stompdappSubscription";
+import { StompdappSubscriptionCallback } from "../stompdappSubscription";
 
 export function jsonBodyConverter<T>(
   listener: StompdappListener<T>,
-): StompdappSubscribtionCallback {
+): StompdappSubscriptionCallback {
   return (frame: IFrame) => {
     if (!("content-type" in frame.headers))
       throw new Error("Content-type header was not found in the body");
