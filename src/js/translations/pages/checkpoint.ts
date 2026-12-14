@@ -3,8 +3,8 @@ export default {
     checkpoint: {
       name: "Name",
       actions: "Actions",
-      modalHeader: "Edit Checkpoint for {{name}}",
-      modalHeaderReadOnly: "View Checkpoint for {{name}}",
+      modalHeader: "Edit checkpoint for {{name}}",
+      modalHeaderReadOnly: "View checkpoint for {{name}}",
       attendance: "Attendance",
       stars: "Stars",
       notes: "Notes",
@@ -25,7 +25,7 @@ export default {
         newCheckpoint: "New checkpoint",
         error: "No names have been added to the list, add them ",
         errorLink: "here",
-        type: "Chose Checkpoint",
+        type: "Choose checkpoint",
         menuClose: "Close menu",
       },
       invalidDate: {
@@ -61,7 +61,7 @@ export default {
         newCheckpoint: "Nieuwe checkpoint",
         error: "Er zijn geen namen toegevoegd aan de lijst, bewerk deze ",
         errorLink: "hier",
-        type: "Kies Checkpoint",
+        type: "Kies checkpoint",
         menuClose: "Sluit menu",
       },
       invalidDate: {
