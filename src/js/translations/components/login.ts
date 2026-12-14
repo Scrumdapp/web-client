@@ -3,7 +3,7 @@ export default {
     login: {
       modal: {
         expired: "Your session has expired. Please log-in again",
-        headtext: "Log in with your account",
+        headText: "Log in with your account",
       },
     },
   },
@@ -11,7 +11,7 @@ export default {
     login: {
       modal: {
         expired: "Je sessie is verlopen. Log opnieuw in",
-        headtext: "Log in met je account",
+        headText: "Log in met je account",
       },
     },
   },
