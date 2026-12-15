@@ -1,12 +1,16 @@
-import { TribeInviteResponse } from "../../../js/models/invites.tsx";
+import { TribeCoachInviteResponse } from "../../../js/models/invites.tsx";
 import AcceptInvitePage from "../AcceptInvitePage.tsx";
 import { useApi } from "../../../js/hooks/api/useApi.ts";
 import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi.ts";
 import { useNavigate } from "react-router-dom";
 
-export default function AcceptTribeInvite({invite}: {invite: TribeInviteResponse}) {
+export default function AcceptTribeCoachInvite({
+  invite,
+}: {
+  invite: TribeCoachInviteResponse;
+}) {
   const navigate = useNavigate();
-  const acceptTribeInvite = useApi(ScrumdappApi.acceptTribeInvite());
+  const acceptTribeInvite = useApi(ScrumdappApi.acceptTribeCoachInvite());
 
   const handleSubmit = (password: string) => {
     acceptTribeInvite

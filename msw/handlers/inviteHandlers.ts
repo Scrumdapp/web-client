@@ -1,7 +1,7 @@
 import { http, HttpResponse } from "msw";
 import {
   GroupInviteResponse,
-  TribeInviteResponse,
+  TribeCoachInviteResponse,
 } from "../../src/js/models/invites.tsx";
 import { Group } from "../../src/js/models/group";
 import { Tribe } from "../../src/js/models/tribe";
@@ -33,7 +33,7 @@ const GROUP_TOKEN_PAYLOAD_REGEX = /^test-group-(\d+)-invite-(\d+)$/;
 const TRIBE_TOKEN_PAYLOAD_REGEX = /^test-tribe-(\d+)-invite-(\d+)$/;
 
 export const groupInviteData: Record<number, GroupInviteResponse[]> = {};
-export const tribeInviteData: Record<number, TribeInviteResponse[]> = {};
+export const tribeInviteData: Record<number, TribeCoachInviteResponse[]> = {};
 
 const nextGroupInviteSequence: Record<number, number> = {};
 const nextTribeInviteSequence: Record<number, number> = {};
@@ -60,7 +60,7 @@ function seedTribeInvites(tribe: Tribe) {
   nextTribeInviteSequence[tribe.id] = 0;
 
   for (let sequence = 1; sequence <= SEEDED_INVITES_PER_OWNER; sequence++) {
-    appendTribeInvite(tribe.id, sequence, seededExpiresAt(sequence));
+    appendTribeCoachInvite(tribe.id, sequence, seededExpiresAt(sequence));
   }
 }
 
@@ -135,17 +135,17 @@ function appendGroupInvite(
   return invite;
 }
 
-function createTribeInvite(tribeId: number, expiresAt: string) {
+function createTribeCoachInvite(tribeId: number, expiresAt: string) {
   const sequence = (nextTribeInviteSequence[tribeId] ?? 0) + 1;
-  return appendTribeInvite(tribeId, sequence, expiresAt);
+  return appendTribeCoachInvite(tribeId, sequence, expiresAt);
 }
 
-function appendTribeInvite(
+function appendTribeCoachInvite(
   tribeId: number,
   sequence: number,
   expiresAt: string,
 ) {
-  const invite: TribeInviteResponse = {
+  const invite: TribeCoachInviteResponse = {
     id: tribeId * 1000 + sequence,
     tribe_id: tribeId,
     token: encodeInviteToken(`test-tribe-${tribeId}-invite-${sequence}`),
@@ -195,7 +195,7 @@ function resolveTribeInvite(tribeId: number, token: string) {
 
   // The link was generated in another tab/session. Recreate the invite from
   // the token so the link can still be opened here.
-  return appendTribeInvite(tribeId, sequence, defaultExpiresAt());
+  return appendTribeCoachInvite(tribeId, sequence, defaultExpiresAt());
 }
 
 function parseNumber(value: string | readonly string[] | undefined) {
@@ -339,7 +339,7 @@ export const inviteHandlers = [
     const body = await readJsonBody<{ expiresAt?: string; password?: string }>(
       request,
     );
-    const invite = createTribeInvite(
+    const invite = createTribeCoachInvite(
       tribeId,
       normalizeExpiresAt(body.expiresAt),
     );

@@ -6,7 +6,7 @@ import ModalCancelButton from "../../generic/modal/components/ModalCancelButton"
 import { useTranslation } from "react-i18next";
 import {
   CopyFeedback,
-  CreateInviteForm,
+  InviteCreationForm,
   InviteLinkResult,
 } from "../../groups/settings/invites/CreateInviteForm";
 import { useApi } from "../../../js/hooks/api/useApi";
@@ -19,6 +19,7 @@ import IconButton from "../../generic/buttons/IconButton";
 import ActionButton from "../../generic/buttons/ActionButton";
 import { useCopyInvite } from "../../../js/hooks/useCopyInvite";
 import { TribeGroup } from "../../../js/models/tribe";
+import { inviteLink } from "../../../js/utils/invite.ts";
 
 const AddUsersToTribeModal = ({
   state,
@@ -73,13 +74,16 @@ const AddUsersToTribeModal = ({
           {t("actions.addMembersToGroup", { groupName: group.name })}
         </ModalHeadText>
         {createdInvite ? (
-          <InviteLinkResult invite={createdInvite} />
+          <InviteLinkResult
+            inviteLink={inviteLink("groups", group.id, createdInvite.token)}
+            expiresAt={createdInvite.expires_at}
+          />
         ) : (
           <>
             {getGroupInvites.loading ? (
               <LoadScreen />
             ) : invites?.length > 0 ? (
-              <div className="mt-5">I
+              <div className="mt-5">
                 <h3>{t("settings.invite.header")}</h3>
                 <div className="mt-2 text-fg4 px-2">
                   <span>{t("settings.invite.expire")}</span>
@@ -92,9 +96,10 @@ const AddUsersToTribeModal = ({
             ) : null}
             <div className="mt-5">
               <h3>{t("actions.newInvite")}</h3>
-              <CreateInviteForm
+              <InviteCreationForm
+                createInvite={ScrumdappApi.createGroupInvite()}
                 formId={FORM_ID}
-                groupId={group.id}
+                targetId={group.id}
                 onCreated={handleInviteCreated}
               />
             </div>

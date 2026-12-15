@@ -1,4 +1,4 @@
-import AcceptTribeInvite from "./AcceptTribeInvite.tsx";
+import AcceptTribeCoachInvite from "./AcceptTribeCoachInvite.tsx";
 import { useParams } from "react-router-dom";
 import { useApi } from "../../../js/hooks/api/useApi.ts";
 import { ScrumdappApi } from "../../../js/hooks/api/scrumdappApi.ts";
@@ -6,16 +6,16 @@ import { LoadScreen } from "../../../components/generic/LoadScreen.tsx";
 import { ErrorScreen } from "../../../components/generic/ErrorScreen.tsx";
 import { InTribe } from "./InTribe.tsx";
 
-export function TribeInviteRouter() {
-  const { tribeId: unparsedTribeId, token: token} = useParams();
+export function TribeCoachInviteRouter() {
+  const { tribeId: unparsedTribeId, token: token } = useParams();
   const tribeId = parseInt(unparsedTribeId!);
 
-  const getTribeInvite = useApi(ScrumdappApi.getTribeInvite(), {
-    fetchOnCreated: [tribeId, token!]
+  const getTribeInvite = useApi(ScrumdappApi.getTribeCoachInvite(), {
+    fetchOnCreated: [tribeId, token!],
   });
 
   const getUserTribes = useApi(ScrumdappApi.getTribes(), {
-    fetchOnCreated: []
+    fetchOnCreated: [],
   });
 
   if (getTribeInvite.loading || getUserTribes.loading) {
@@ -29,7 +29,7 @@ export function TribeInviteRouter() {
   if (getTribeInvite.error) {
     return (
       <div className="app-container">
-        <ErrorScreen error={getTribeInvite.error}/>
+        <ErrorScreen error={getTribeInvite.error} />
       </div>
     );
   }
@@ -42,14 +42,12 @@ export function TribeInviteRouter() {
     );
   }
 
-  const tribe = getUserTribes.data!.find((it) => it.id == getTribeInvite.data?.tribe_id)
+  const tribe = getUserTribes.data!.find(
+    (it) => it.id == getTribeInvite.data?.tribe_id,
+  );
   if (tribe) {
-    return (
-      <InTribe tribe={tribe} />
-    );
+    return <InTribe tribe={tribe} />;
   }
 
-  return (
-    <AcceptTribeInvite invite={getTribeInvite.data!} />
-  );
+  return <AcceptTribeCoachInvite invite={getTribeInvite.data!} />;
 }

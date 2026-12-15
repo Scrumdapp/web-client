@@ -2,7 +2,7 @@ export interface GroupInviteResponse extends InviteResponse {
   group_id: number;
 }
 
-export interface TribeInviteResponse extends InviteResponse {
+export interface TribeCoachInviteResponse extends InviteResponse {
   tribe_id: number;
 }
 
