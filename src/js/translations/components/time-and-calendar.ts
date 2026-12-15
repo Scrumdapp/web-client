@@ -6,6 +6,10 @@ export default {
       thisWeek: "This week",
       prevMonth: "Previous month",
       nextMonth: "Next month",
+      month: "Month",
+      week: "Week",
+      weekNumber: "Week {{number}}",
+      tableCaption: "Calendar for {{month}}",
       date: {
         mon: "Monday",
         tue: "Tuesday",
@@ -59,6 +63,10 @@ export default {
       thisWeek: "Deze week",
       prevMonth: "Vorige maand",
       nextMonth: "Volgende maand",
+      month: "Maand",
+      week: "Week",
+      weekNumber: "Week {{number}}",
+      tableCaption: "Kalender voor {{month}}",
       date: {
         mon: "Maandag",
         tue: "Dinsdag",

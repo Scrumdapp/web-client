@@ -34,7 +34,7 @@ export function CheckpointSession({
     if (isExpanded && !getCheckpointSessions.data) {
       getCheckpointSessions.runCommand(session.groupId, session.id);
     }
-  }, [isExpanded, getCheckpointSessions.runCommand]);
+  }, [isExpanded]);
 
   const handleToggle = () => {
     setIsExpanded((prev) => !prev);
