@@ -77,22 +77,6 @@ function isExpired(invite: { expires_at: string }) {
   return new Date(invite.expires_at).getTime() <= Date.now();
 }
 
-function encodeInviteToken(payload: string) {
-  return `${TOKEN_PREFIX}${btoa(payload)}`;
-}
-
-function decodeInviteToken(token: string) {
-  if (!token.startsWith(TOKEN_PREFIX)) {
-    return undefined;
-  }
-
-  try {
-    return atob(token.slice(TOKEN_PREFIX.length));
-  } catch {
-    return undefined;
-  }
-}
-
 function createGroupInvite(groupId: number, expiresAt: string) {
   const sequence = (nextGroupInviteSequence[groupId] ?? 0) + 1;
   return appendGroupInvite(groupId, sequence, expiresAt);
@@ -106,7 +90,7 @@ function appendGroupInvite(
   const invite: GroupInviteResponse = {
     id: groupId * 1000 + sequence,
     group_id: groupId,
-    token: encodeInviteToken(`test-group-${groupId}-invite-${sequence}`),
+    token: `${TOKEN_PREFIX}test-group-${groupId}-invite-${sequence}`,
     expires_at: expiresAt,
     is_active: !isExpired({ expires_at: expiresAt }),
   };
@@ -133,7 +117,7 @@ function appendTribeCoachInvite(
   const invite: TribeCoachInviteResponse = {
     id: tribeId * 1000 + sequence,
     tribe_id: tribeId,
-    token: encodeInviteToken(`test-tribe-${tribeId}-invite-${sequence}`),
+    token: `${TOKEN_PREFIX}test-tribe-${tribeId}-invite-${sequence}`,
     expires_at: expiresAt,
     is_active: !isExpired({ expires_at: expiresAt }),
   };
@@ -153,8 +137,7 @@ function resolveGroupInvite(groupId: number, token: string) {
     return invite;
   }
 
-  const payload = decodeInviteToken(token);
-  const match = payload ? GROUP_TOKEN_PAYLOAD_REGEX.exec(payload) : null;
+  const match = token ? GROUP_TOKEN_PAYLOAD_REGEX.exec(token) : null;
   const sequence = match ? parseInt(match[2]) : 0;
   if (!match || parseInt(match[1]) !== groupId || sequence < 1) {
     return undefined;
@@ -171,8 +154,7 @@ function resolveTribeInvite(tribeId: number, token: string) {
     return invite;
   }
 
-  const payload = decodeInviteToken(token);
-  const match = payload ? TRIBE_TOKEN_PAYLOAD_REGEX.exec(payload) : null;
+  const match = token ? TRIBE_TOKEN_PAYLOAD_REGEX.exec(token) : null;
   const sequence = match ? parseInt(match[2]) : 0;
   if (!match || parseInt(match[1]) !== tribeId || sequence < 1) {
     return undefined;
