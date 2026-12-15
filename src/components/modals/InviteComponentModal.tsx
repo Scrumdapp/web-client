@@ -29,9 +29,8 @@ export default function InviteComponentModal({
   onCreated,
 }: InviteComponentModalProps) {
   const { t } = useTranslation();
-  const [createdInvite, setCreatedInvite] = useState<GroupInviteResponse | null>(
-    null,
-  );
+  const [createdInvite, setCreatedInvite] =
+    useState<GroupInviteResponse | null>(null);
   const FORM_ID = `group-${groupId}-invite`;
 
   const handleCreated = (invite: GroupInviteResponse) => {
@@ -70,7 +69,7 @@ export default function InviteComponentModal({
           <InviteCreationForm
             createInvite={ScrumdappApi.createGroupInvite()}
             formId={FORM_ID}
-            targetId={1}
+            targetId={groupId}
             onCreated={handleCreated}
           />
           <ModalActionRow>
