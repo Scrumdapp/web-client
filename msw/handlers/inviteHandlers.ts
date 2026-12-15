@@ -14,20 +14,9 @@ import { tribeData } from "./tribeHandler";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/**
- * Invite passwords are intentionally not stored. All generated invites can be
- * accepted with this password, which keeps development/testing predictable.
- */
 const TEST_INVITE_PASSWORD = "123";
 const SEEDED_INVITES_PER_OWNER = 5;
 
-/**
- * Tokens are deterministic and base64 encoded so an invite link can still be
- * resolved after a full page load. MSW keeps its data in memory per tab, so
- * random tokens would not be found when an invite link is opened in a new tab.
- *
- * Encoded format: TEST-<base64(test-group-<id>-invite-<sequence>)>
- */
 const TOKEN_PREFIX = "TEST-";
 const GROUP_TOKEN_PAYLOAD_REGEX = /^test-group-(\d+)-invite-(\d+)$/;
 const TRIBE_TOKEN_PAYLOAD_REGEX = /^test-tribe-(\d+)-invite-(\d+)$/;
@@ -64,10 +53,6 @@ function seedTribeInvites(tribe: Tribe) {
   }
 }
 
-/**
- * The first seeded invite is expired on purpose so both the active and expired
- * flows can be tested without relying on random data.
- */
 function seededExpiresAt(sequence: number) {
   const offsetDays = sequence === 1 ? -1 : sequence;
   return toScrumdappDate(new Date(Date.now() + offsetDays * DAY));
@@ -192,9 +177,6 @@ function resolveTribeInvite(tribeId: number, token: string) {
   if (!match || parseInt(match[1]) !== tribeId || sequence < 1) {
     return undefined;
   }
-
-  // The link was generated in another tab/session. Recreate the invite from
-  // the token so the link can still be opened here.
   return appendTribeCoachInvite(tribeId, sequence, defaultExpiresAt());
 }
 
