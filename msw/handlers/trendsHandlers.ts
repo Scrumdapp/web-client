@@ -16,7 +16,7 @@ import {
 } from "../../src/js/utils/scrumdappDate";
 import { GroupUserCollection, groupUserData } from "./groupUserHandler";
 import { PRESENCE_FIELDS as groupPresence } from "./groupCheckpointHandlers";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 
 const PRESENCE_FIELDS = [
   ...groupPresence,
@@ -84,14 +84,27 @@ function createFakeTrendsData(group: GroupUserCollection) {
 
 // Simple random data in the shape of the trends-service responses.
 
-const CALENDAR_STATUSES = ["present", "present", "present", "present", "late", "sick", "absent", null];
+const CALENDAR_STATUSES = [
+  "present",
+  "present",
+  "present",
+  "present",
+  "late",
+  "sick",
+  "absent",
+  null,
+];
 
 function randomInt(max: number) {
   return Math.floor(Math.random() * max);
 }
 
 function randomCounts(): PresenceCounts {
-  return { on_time: randomInt(15), delayed: randomInt(5), no_data: randomInt(3) };
+  return {
+    on_time: randomInt(15),
+    delayed: randomInt(5),
+    no_data: randomInt(3),
+  };
 }
 
 // Parses "YYYY-MM-DD" as a local date, so toScrumdappDate gives the same day back
@@ -128,13 +141,18 @@ export const trendsHandlers = [
         this_month: randomCounts(),
         last_month: randomCounts(),
       },
-      stars: { average: 4 + Math.round(Math.random() * 60) / 10, count: 5 + randomInt(30) },
+      stars: {
+        average: 4 + Math.round(Math.random() * 60) / 10,
+        count: 5 + randomInt(30),
+      },
     };
     return HttpResponse.json(summary);
   }),
 
   http.get("/api/groups/:gid/trends/users/:uid/calendar", ({ request }) => {
-    const month = new URL(request.url).searchParams.get("month") ?? toScrumdappDate(new Date()).slice(0, 7);
+    const month =
+      new URL(request.url).searchParams.get("month") ??
+      toScrumdappDate(new Date()).slice(0, 7);
     const first = parseLocalDate(`${month}-01`);
     const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
 
@@ -157,14 +175,25 @@ export const trendsHandlers = [
     const toDate = query.get("toDate") ?? toScrumdappDate(new Date());
 
     // Score on a 0-10 scale (10 = 5 stars), one point per weekday
-    const points: UserTrendMoodPoint[] = weekdaysBetween(parseLocalDate(fromDate), parseLocalDate(toDate)).map((day) => ({
+    const points: UserTrendMoodPoint[] = weekdaysBetween(
+      parseLocalDate(fromDate),
+      parseLocalDate(toDate),
+    ).map((day) => ({
       date: toScrumdappDate(day),
       session_name: name[0],
       score: 2 * (1 + randomInt(5)),
     }));
-    const average = points.length ? points.reduce((sum, p) => sum + p.score, 0) / points.length : null;
+    const average = points.length
+      ? points.reduce((sum, p) => sum + p.score, 0) / points.length
+      : null;
 
-    const mood: UserTrendMood = { from_date: fromDate, to_date: toDate, average, count: points.length, points };
+    const mood: UserTrendMood = {
+      from_date: fromDate,
+      to_date: toDate,
+      average,
+      count: points.length,
+      points,
+    };
     return HttpResponse.json(mood);
   }),
 
@@ -176,8 +205,16 @@ export const trendsHandlers = [
 
     // One data point per two weeks, like the real api
     const dataPoints: UserTrendPeriodDataPoint[] = [];
-    for (let start = parseLocalDate(fromDate); start <= end; start.setDate(start.getDate() + 14)) {
-      const pointEnd = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 13);
+    for (
+      let start = parseLocalDate(fromDate);
+      start <= end;
+      start.setDate(start.getDate() + 14)
+    ) {
+      const pointEnd = new Date(
+        start.getFullYear(),
+        start.getMonth(),
+        start.getDate() + 13,
+      );
       dataPoints.push({
         from_date: toScrumdappDate(start),
         to_date: toScrumdappDate(pointEnd < end ? pointEnd : end),
@@ -189,7 +226,36 @@ export const trendsHandlers = [
       });
     }
 
-    const period: UserTrendPeriod = { from_date: fromDate, to_date: toDate, data_points: dataPoints };
+    const period: UserTrendPeriod = {
+      from_date: fromDate,
+      to_date: toDate,
+      data_points: dataPoints,
+    };
     return HttpResponse.json(period);
   }),
+  http.get("/api/groups/:gid/trends/users/@me/export/dates", () => {
+    return HttpResponse.json({ starting_date: "2026-09-01" });
+  }),
+
+  http.get(
+    "/api/groups/:gid/trends/users/@me/export/:format",
+    async ({ params }) => {
+      await delay(1500);
+      if (params.format === "csv") {
+        const csv =
+          "date,checkpoint,status,stars\n2026-12-01,Ochtend,ON_TIME,4\n2026-12-02,Ochtend,LATE,3\n";
+        return new HttpResponse(csv, {
+          headers: { "Content-Type": "text/csv" },
+        });
+      }
+
+      if (params.format === "pdf") {
+        return new HttpResponse("mock pdf", {
+          headers: { "Content-Type": "application/pdf" },
+        });
+      }
+
+      return new HttpResponse(null, { status: 404 });
+    },
+  ),
 ];

@@ -4,7 +4,7 @@ export default {
       header: "Settings",
 
       users: {
-        title: "Group Members",
+        title: "Group members",
         name: "Member",
         actions: "Actions",
         updateTitle: "Edit settings for {{user}}",
@@ -32,7 +32,7 @@ export default {
       },
 
       checkpointNames: {
-        header: "Checkpoint Names",
+        header: "Checkpoint names",
         editHeader: "Edit checkpoint names",
         description:
           "These are all the checkpoint names that are used in this group:",

@@ -41,3 +41,12 @@ html {
 ::placeholder {
   @apply text-fg4 opacity-100;
 }
+
+td,
+th {
+  border-color: var(--color-bg4);
+}
+
+hr {
+  color: var(--color-fg4);
+}

@@ -69,11 +69,13 @@ export async function makeApiRequest<T>(
     query,
     body,
     cache,
+    responseType = "json",
   }: {
     body?: object;
     params?: RequestParams;
     query?: RequestParams;
     cache?: { enabled: boolean; staleTime: number };
+    responseType?: "json" | "blob";
   } = {},
 ): Promise<T> {
   const actualUrl = buildApiUrl(url, params, query);
@@ -122,6 +124,11 @@ export async function makeApiRequest<T>(
       if (it.status == 204) {
         return null;
       }
+
+      if (responseType === "blob") {
+        return it.blob();
+      }
+
       const json = await it.json();
       if (isErrorDto(json)) {
         throw new ApiError(json.status, json);

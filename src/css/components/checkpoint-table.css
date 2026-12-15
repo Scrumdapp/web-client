@@ -11,7 +11,7 @@
 }
 
 .name-field {
-  @apply w-40 max-w-40 border-r-green;
+  @apply w-40 max-w-40;
 }
 
 .td {
