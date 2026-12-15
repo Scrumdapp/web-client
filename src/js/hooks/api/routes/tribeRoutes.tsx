@@ -64,6 +64,21 @@ export function getRecentTribeCheckpointDates() {
     },
   );
 }
+export function getTribeCheckpointDatesInMonth() {
+  return createProcessor(
+    "getTribeCheckpointDatesInMonth",
+    (tribeId: number, yearMonth: string) => {
+      return makeApiRequest<TribeCheckpointDates>(
+        "GET",
+        "/tribes/{tribeId}/sessions/dates",
+        {
+          params: { "{tribeId}": tribeId },
+          query: { month: yearMonth },
+        },
+      ).then(toSessionDates);
+    },
+  );
+}
 
 export function getTribeCheckpoints() {
   return createProcessor(

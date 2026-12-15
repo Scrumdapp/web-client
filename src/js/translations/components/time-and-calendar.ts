@@ -37,6 +37,7 @@ export default {
         },
         unknown: "",
       },
+      noDates: "No dates are available",
     },
     time: {
       day_one: "{{count}} day",
@@ -90,6 +91,7 @@ export default {
         },
         unknown: "",
       },
+      noDates: "Geen data beschikbaar",
     },
     time: {
       day_one: "{{count}} dag",

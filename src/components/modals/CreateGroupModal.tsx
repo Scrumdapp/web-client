@@ -48,7 +48,7 @@ export function CreateGroupModalShell({
         }}
       >
         <label className="sr-only" htmlFor="create-group-name">
-          {t("groups.creategroup")}
+          {t("groups.createGroup")}
         </label>
         <input
           id="create-group-name"

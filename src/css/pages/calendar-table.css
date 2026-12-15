@@ -13,9 +13,8 @@
 
 .calendar-table td a,
 .calendar-table td .calendar-day {
-  @apply inline-flex items-center justify-center size-7 rounded-full;
+  @apply inline-flex items-center justify-center w-full max-w-7 aspect-square rounded-full text-sm sm:text-base;
 }
-
 .calendar-table td a {
   @apply hover:bg-bg2 transition duration-150;
 }
@@ -34,4 +33,16 @@
 
 .calendar-table .today {
   @apply underline underline-offset-4 decoration-2;
+}
+
+.calendar-table thead th:first-child {
+  @apply w-9 sm:w-12;
+}
+.calendar-table .outside-month a,
+.calendar-table .outside-month .calendar-day {
+  @apply text-gray font-normal;
+}
+
+.calendar-table .outside-month .highlight {
+  @apply bg-green-dim/20;
 }

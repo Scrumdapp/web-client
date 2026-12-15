@@ -1,21 +1,21 @@
 import { Link } from "react-router-dom";
-import { SessionDates } from "../../../js/models/checkpoint";
-import { toScrumdappDate } from "../../../js/utils/scrumdappDate";
-import { DAY, getYearMonth, isDateInFuture } from "../../../js/utils/timeUtils";
+import { SessionDates } from "../../js/models/checkpoint";
+import { toScrumdappDate } from "../../js/utils/scrumdappDate";
+import { DAY, getYearMonth, isDateInFuture } from "../../js/utils/timeUtils";
 import { useTranslation } from "react-i18next";
 
 export function CalendarDate({
   weekStart,
   offsetDays,
   yearMonth,
-  groupId,
   dates,
+  formatUrl,
 }: {
   weekStart: Date;
   offsetDays: number;
   yearMonth: string;
-  groupId: number;
   dates: SessionDates;
+  formatUrl: (url: string) => string;
 }) {
   const { t, i18n } = useTranslation();
   const myDate = new Date(weekStart.getTime() + offsetDays * DAY);
@@ -53,7 +53,7 @@ export function CalendarDate({
           aria-label={dateLabel}
           aria-current={isToday ? "date" : undefined}
           className={`dropdown ${hasCheckpoint ? "highlight" : ""} ${isWeekendDay ? "weekend-day" : ""} ${isToday ? "today" : ""}`}
-          to={`/groups/${groupId}?date=${myScrumdappDate}`}
+          to={formatUrl(myScrumdappDate)}
         >
           <time dateTime={myScrumdappDate}>{myDate.getUTCDate()}</time>
         </Link>
