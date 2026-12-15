@@ -6,13 +6,11 @@ import {
 import { FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "../../../../js/hooks/api/useApi.ts";
-import {
-  InviteResponse,
-} from "../../../../js/models/invites.tsx";
+import { InviteResponse } from "../../../../js/models/invites.tsx";
 import { RequestProcessor } from "../../../../js/hooks/api/apiUtils.ts";
 import { PasswordInput } from "../../../generic/PasswordInput.tsx";
 
-type InviteCreationFormProps<TInvite extends InviteResponse> = {
+interface InviteCreationFormProps<TInvite extends InviteResponse> {
   createInvite: RequestProcessor<[number, Date, string], TInvite>;
   formId: string;
   targetId: number;
@@ -25,7 +23,7 @@ export function InviteCreationForm<TInvite extends InviteResponse>({
   targetId, // Either group_id or tribe_id
   onCreated,
 }: InviteCreationFormProps<TInvite>) {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   const [password, setPassword] = useState("");
   const [expireHours, setExpireHours] = useState(12);
@@ -34,11 +32,9 @@ export function InviteCreationForm<TInvite extends InviteResponse>({
   const inviteRequest = useApi(createInvite);
 
   const handleSubmit = (e: FormEvent) => {
-      e.preventDefault();
-      const expiresAt = new Date(Date.now() + expireHours * 3600 * 1000);
-      inviteRequest
-        .runCommand(targetId, expiresAt, password)
-        .then(onCreated)
+    e.preventDefault();
+    const expiresAt = new Date(Date.now() + expireHours * 3600 * 1000);
+    inviteRequest.runCommand(targetId, expiresAt, password).then(onCreated);
   };
 
   return (
@@ -85,9 +81,12 @@ export function InviteCreationForm<TInvite extends InviteResponse>({
   );
 }
 
-export function InviteLinkResult({ inviteLink, expiresAt }: {
-  inviteLink: string
-  expiresAt: string
+export function InviteLinkResult({
+  inviteLink,
+  expiresAt,
+}: {
+  inviteLink: string;
+  expiresAt: string;
 }) {
   const { t } = useTranslation();
   return (
