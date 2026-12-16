@@ -8,7 +8,7 @@ import { faCheck, faCopy, faPlus } from "@fortawesome/free-solid-svg-icons";
 import InviteTribeCoachModal from "../modals/tribes/InviteTribeCoachModal.tsx";
 import { TribeCoachInviteResponse } from "../../js/models/invites.tsx";
 import { useCopyInvite } from "../../js/hooks/useCopyInvite.ts";
-import IconButton from "../generic/buttons/IconButton.tsx";
+import ActionButton from "../generic/buttons/ActionButton.tsx";
 
 export function TribeCoachInvites() {
   const { t } = useTranslation();
@@ -50,6 +50,7 @@ export function TribeCoachInvites() {
 function CoachInviteRow({ invite }: { invite: TribeCoachInviteResponse }) {
   const { t } = useTranslation();
   const { copy, isCopied } = useCopyInvite<TribeCoachInviteResponse>();
+  const expired = new Date(invite.expires_at) < new Date();
 
   return (
     <li
@@ -57,14 +58,26 @@ function CoachInviteRow({ invite }: { invite: TribeCoachInviteResponse }) {
       className="flex items-center justify-between border-b border-bg2 px-2 py-2"
     >
       <span>{new Date(invite.expires_at).toLocaleString()}</span>
-      <IconButton
-        ariaLabel={t("a11y.invite.copy", {
-          date: new Date(invite.expires_at).toLocaleString(),
-        })}
-        onClick={() => copy(invite)}
-        icon={isCopied(invite) ? faCheck : faCopy}
-        iconClassName={isCopied(invite) ? "text-green" : "text-blue"}
-      />
+      {expired ? (
+        <ActionButton
+          labelTranslationKey={t("settings.invite.expired")}
+          ariaLabel={t("settings.invite.expired")}
+          disabled={true}
+          className="bg-transparent text-fg"
+        />
+      ) : (
+        <ActionButton
+          labelTranslationKey={t(
+            isCopied(invite) ? "settings.invite.modal.copied" : "actions.copy",
+          )}
+          ariaLabel={t("a11y.invite.copy", {
+            date: new Date(invite.expires_at).toLocaleString(),
+          })}
+          onClick={() => copy(invite)}
+          icon={isCopied(invite) ? faCheck : faCopy}
+          className={`${isCopied(invite) ? "text-green" : "text-fg"} bg-transparent`}
+        />
+      )}
     </li>
   );
 }
