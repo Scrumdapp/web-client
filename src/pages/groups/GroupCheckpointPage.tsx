@@ -51,13 +51,20 @@ export function GroupCheckpointPage({
   useStompdappSubscription(
     StompdappApi.checkpointSessionCreated(group.id),
     (msg) => {
-      if (toScrumdappDate(new Date(msg.startTime)) != date) {
+      if (toScrumdappDate(new Date(msg.start_time)) != date) {
         return;
       }
       setCheckpointSessions((it) => {
         if (it == null) return it;
         if (it.find((s) => s.id == msg.id)) return it;
-        return [...it, msg];
+        return [...it, {
+          id: msg.id,
+          groupId: msg.groupId,
+          name: msg.name,
+          startTime: msg.start_time,
+          ownerId: msg.ownerId,
+          duration: msg.duration
+        }];
       });
     },
   );

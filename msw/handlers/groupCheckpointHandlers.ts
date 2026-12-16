@@ -267,8 +267,10 @@ function patchSessionCheckpoints(
 // random checkpoint in an open session of a subscribed group gets one field
 // changed and a checkpoint.updated event is published. Sessions the client
 // recently fetched are preferred, so the changes show up in the table that is
-// on screen.
+// on screen. Off unless VITE_MSW_RANDOM_CHECKPOINTS is "TRUE".
 
+const RANDOM_CHECKPOINTS_ENABLED =
+  import.meta.env.VITE_MSW_RANDOM_CHECKPOINTS === "TRUE";
 const RANDOM_UPDATE_INTERVAL = 3_000;
 const MAX_VIEWED_SESSIONS = 10;
 
@@ -318,7 +320,7 @@ function isSessionOpen(session: GroupCheckpointSession): boolean {
   return Date.now() < closesAt;
 }
 
-setInterval(() => {
+function randomizeOpenCheckpoint() {
   const gid = randomItem(subscribedGroupIds());
   if (gid === undefined) return;
 
@@ -338,7 +340,85 @@ setInterval(() => {
 
   randomizeCheckpoint(checkpoint);
   stompTopics.checkpointUpdated(gid, checkpoint);
-}, RANDOM_UPDATE_INTERVAL);
+}
+
+if (RANDOM_CHECKPOINTS_ENABLED) {
+  setInterval(randomizeOpenCheckpoint, RANDOM_UPDATE_INTERVAL);
+}
+
+/** Creates a session starting now with empty checkpoints and announces it */
+function createSession(
+  gid: number,
+  ownerId: number,
+  name: string,
+  duration?: number,
+): GroupCheckpointSession {
+  const newSession = generateSession(
+    Math.floor(Math.random() * 6969699),
+    gid,
+    ownerId,
+    new Date(),
+    new Date(),
+    name,
+    duration,
+  );
+
+  const groupUsers = groupUserData.find((it) => it.groupId == gid)?.users ?? [];
+
+  groupCheckpoints.push({
+    sessions: newSession,
+    checkpoints: groupUsers
+      .filter((it) => !it.is_ghost)
+      .map((it) => generateEmptyCheckpoint(newSession.id, it.user_id)),
+  });
+  stompTopics.checkpointSessionCreated(newSession);
+
+  return newSession;
+}
+
+// --- Random session creation -------------------------------------------------
+// Simulates other users starting checkpoint sessions in a group the client is
+// subscribed to: always once FIRST_RANDOM_SESSION_DELAY ms after the page
+// opens, then every RANDOM_SESSION_INTERVAL ms with RANDOM_SESSION_CHANCE
+// probability. Off unless VITE_MSW_RANDOM_SESSIONS is "TRUE".
+
+const RANDOM_SESSIONS_ENABLED =
+  import.meta.env.VITE_MSW_RANDOM_SESSIONS === "TRUE";
+const RANDOM_SESSION_INTERVAL = 15_000;
+const RANDOM_SESSION_CHANCE = 0.5;
+const FIRST_RANDOM_SESSION_DELAY = 5_000;
+
+function sessionSubscribedGroupIds(): number[] {
+  return stompBroker
+    .activeDestinations()
+    .map((it) => it.match(/^\/groups\/(\d+)\/session\.created$/)?.[1])
+    .filter((it): it is string => it !== undefined)
+    .map(Number);
+}
+
+function createRandomSession() {
+  const gid = randomItem(sessionSubscribedGroupIds());
+  if (gid === undefined) return;
+
+  const users = (
+    groupUserData.find((it) => it.groupId == gid)?.users ?? []
+  ).filter((it) => !it.is_ghost);
+  const owner = randomItem(users);
+  if (!owner) return;
+
+  const name = randomItem(getNames(gid).checkpointNames) ?? "Checkpoint";
+  createSession(gid, owner.user_id, name, randomItem([5, 10, 15, 30]));
+}
+
+if (RANDOM_SESSIONS_ENABLED) {
+  // Always create one session shortly after the page opens
+  setTimeout(createRandomSession, FIRST_RANDOM_SESSION_DELAY);
+
+  setInterval(() => {
+    if (Math.random() > RANDOM_SESSION_CHANCE) return;
+    createRandomSession();
+  }, RANDOM_SESSION_INTERVAL);
+}
 
 export const groupCheckpointHandlers = [
   http.get("/api/groups/:gid/sessions", ({ params, request }) => {
@@ -378,29 +458,7 @@ export const groupCheckpointHandlers = [
     const gid = parseInt(params.gid as string);
     const body = (await request.json()) as GroupCheckpointSessionCreate;
 
-    const newSession = generateSession(
-      Math.floor(Math.random() * 6969699),
-      gid,
-      1,
-      new Date(),
-      new Date(),
-      body.name,
-      body.duration,
-    );
-
-    const groupUsers =
-      groupUserData.find((it) => it.groupId == gid)?.users ?? [];
-
-    const genCheckpoints: GenCheckpoints = {
-      sessions: newSession,
-      checkpoints: groupUsers
-        .filter((it) => !it.is_ghost)
-        .map((it) => generateEmptyCheckpoint(newSession.id, it.user_id)),
-    };
-
-    groupCheckpoints.push(genCheckpoints);
-    stompTopics.checkpointSessionCreated(newSession);
-
+    const newSession = createSession(gid, 1, body.name, body.duration);
     return HttpResponse.json(newSession, { status: 201 });
   }),
   http.get("/api/groups/:gid/sessions/months", ({ params }) => {

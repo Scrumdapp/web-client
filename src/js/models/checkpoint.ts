@@ -7,6 +7,16 @@ export interface GroupCheckpointSession {
   ownerId: number;
 }
 
+export interface GroupCheckpointCreatedEvent {
+  id: number;
+  start_time: string;
+  name: string;
+  duration: number;
+  groupId: number;
+  ownerId: number;
+}
+
+
 export interface GroupCheckpointSessionCreate {
   name: string;
   duration?: number;
