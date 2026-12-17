@@ -45,16 +45,19 @@ export default {
 
       invite: {
         accept: {
-          header: "You have been invited to join",
+          header: "You have been invited to join a {{type}}",
           text: "Enter your given password underneath.",
         },
         inGroup: {
           header: "Already in group",
           text: "You have already joined the group, {{group}}",
         },
-        createPassword: "Create a password",
-        password: "Password",
-        header: "All invites",
+        inTribe: {
+          header: "Already in tribe",
+          text: "You're already member of tribe {{tribe}}",
+        },
+        createPassword: "Create a Password",
+        header: "All Invites",
         noInvites: "No active invites.",
         expire: "Expires at",
         expired: "Expired",
@@ -135,15 +138,18 @@ export default {
 
       invite: {
         accept: {
-          header: "Jij bent uitgenodigd voor",
+          header: "Jij bent uitgenodigd voor een {{type}}",
           text: "Voer het gegeven wachtwoord in.",
         },
         inGroup: {
           header: "Al in de groep",
           text: "Jij bent al toegevoegd aan de groep {{group}}",
         },
+        inTribe: {
+          header: "Al in de tribe",
+          text: "Je bent al lid van tribe {{tribe}}",
+        },
         createPassword: "Maak een wachtwoord aan",
-        password: "Wachtwoord",
         header: "Alle uitnodigingen",
         noInvites: "Geen actieve uitnodigingen",
         expire: "Verloopt op",

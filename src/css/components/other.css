@@ -11,8 +11,9 @@
 }
 
 .skip-link-group,
-.skip-link-group-settings {
-  @apply sr-only focus:not-sr-only focus:self-center focus:inline-flex focus:items-center focus:h-7 focus:px-2 focus:ml-2 focus:text-sm focus:bg-bg_h focus:border focus:border-bg4 focus:rounded-lg focus:text-fg focus:underline;
+.skip-link-group-settings,
+.skip-link-tribe-settings {
+  @apply sr-only focus:not-sr-only focus:self-center focus:inline-flex focus:items-center focus:h-7 focus:px-2 focus:ml-2 focus:text-sm focus:bg-bg_h focus:border focus:border-fg4 focus:rounded-lg focus:text-fg focus:underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

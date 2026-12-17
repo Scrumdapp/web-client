@@ -6,14 +6,16 @@ import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import { ModalState } from "../../js/hooks/useModalState.ts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { InviteResponse } from "../../js/models/invites.tsx";
+import { GroupInviteResponse } from "../../js/models/invites.tsx";
 import {
   CopyFeedback,
-  CreateInviteForm,
+  InviteCreationForm,
   InviteLinkResult,
 } from "../groups/settings/invites/CreateInviteForm.tsx";
 import { useCopyInvite } from "../../js/hooks/useCopyInvite.ts";
 import ModalHeadText from "../generic/modal/components/ModalHeadText.tsx";
+import { ScrumdappApi } from "../../js/hooks/api/scrumdappApi.ts";
+import { inviteLink } from "../../js/utils/invite.ts";
 
 type InviteComponentModalProps = {
   modal: ModalState;
@@ -27,24 +29,26 @@ export default function InviteComponentModal({
   onCreated,
 }: InviteComponentModalProps) {
   const { t } = useTranslation();
-  const [createdInvite, setCreatedInvite] = useState<InviteResponse | null>(
-    null,
-  );
+  const [createdInvite, setCreatedInvite] =
+    useState<GroupInviteResponse | null>(null);
   const FORM_ID = `group-${groupId}-invite`;
 
-  const handleCreated = (invite: InviteResponse) => {
+  const handleCreated = (invite: GroupInviteResponse) => {
     setCreatedInvite(invite);
     onCreated();
   };
 
-  const { copy, isCopied } = useCopyInvite();
+  const { copy, isCopied } = useCopyInvite<GroupInviteResponse>();
 
   return (
     <Modal state={modal} backgroundClickClose={false}>
       {createdInvite ? (
         <>
           <ModalHeadText>{t("settings.invite.modal.header")}</ModalHeadText>
-          <InviteLinkResult invite={createdInvite} />
+          <InviteLinkResult
+            inviteLink={inviteLink("groups", groupId, createdInvite.token)}
+            expiresAt={createdInvite.token}
+          />
           <ModalActionRow>
             <CopyFeedback copied={isCopied(createdInvite)} />
             <ActionButton
@@ -62,9 +66,10 @@ export default function InviteComponentModal({
       ) : (
         <>
           <ModalHeadText>{t("settings.invite.createPassword")}</ModalHeadText>
-          <CreateInviteForm
+          <InviteCreationForm
+            createInvite={ScrumdappApi.createGroupInvite()}
             formId={FORM_ID}
-            groupId={groupId}
+            targetId={groupId}
             onCreated={handleCreated}
           />
           <ModalActionRow>

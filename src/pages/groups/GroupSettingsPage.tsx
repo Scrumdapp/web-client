@@ -8,7 +8,7 @@ import { hasRole, Role } from "../../js/utils/userPermissions.ts";
 import { UsersTable } from "../../components/groups/settings/users/UsersTable.tsx";
 import CheckpointNames from "../../components/groups/settings/checkpoint/CheckpointNames.tsx";
 
-export function SettingsPage() {
+export function GroupSettingsPage() {
   const { t } = useTranslation();
   const group = useGroup();
   const user = useUser();

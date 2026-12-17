@@ -2,7 +2,7 @@ import { Field, Input as HeadlessInput, Label } from "@headlessui/react";
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "../../js/utils/tw.ts";
 
-type InputProps = Omit<
+export type InputProps = Omit<
   ComponentPropsWithoutRef<"input">,
   "className" | "id"
 > & {

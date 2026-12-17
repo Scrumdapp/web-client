@@ -7,7 +7,8 @@ import Groups from "../pages/Groups.tsx";
 import Tribes from "../pages/Tribes.tsx";
 import { GroupLayout } from "../components/groups/GroupLayout.tsx";
 import { TribeLayout } from "../components/tribes/TribeLayout.tsx";
-import { InviteRouter } from "../pages/invite/InviteRouter.tsx";
+import { GroupInviteRouter } from "../pages/invite/groups/GroupInviteRouter.tsx";
+import { TribeCoachInviteRouter } from "../pages/invite/tribes/TribeCoachInviteRouter.tsx";
 // ^^^ Add new pages here ^^^
 
 export default function AppRouter() {
@@ -21,7 +22,14 @@ export default function AppRouter() {
       <Route path="/tribes/:tribeId/*" element={<TribeLayout />} />
       <Route path="/about" element={<About />} />
       <Route path="/privacy" element={<Privacy />} />
-      <Route path="/invites/:inviteId" element={<InviteRouter />} />
+      <Route
+        path="/invites/groups/:groupId/accept/:token"
+        element={<GroupInviteRouter />}
+      />
+      <Route
+        path="/invites/tribes/:tribeId/accept/:token"
+        element={<TribeCoachInviteRouter />}
+      />
       <Route path="*" element={<ErrorPage />} />
     </Routes>
   );

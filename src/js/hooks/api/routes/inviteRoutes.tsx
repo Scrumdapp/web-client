@@ -3,61 +3,143 @@ import {
   makeApiRequest,
   invalidateCache,
 } from "../apiUtils.ts";
-import { InviteResponse } from "../../../models/invites.tsx";
+import {
+  GroupInviteResponse,
+  TribeCoachInviteResponse,
+} from "../../../models/invites.tsx";
 
-export function CreateInvite() {
+export function createGroupInvite() {
   return createProcessor(
     "createInvite",
     (groupId: number, expiresAt: Date, password: string) => {
-      return makeApiRequest<InviteResponse>("POST", "/invites", {
-        query: { group: groupId },
-        body: {
-          password,
-          expiresAt,
+      return makeApiRequest<GroupInviteResponse>(
+        "POST",
+        "/invites/groups/{groupId}",
+        {
+          params: { "{groupId}": groupId },
+          body: {
+            password,
+            expiresAt,
+          },
         },
-      });
+      );
     },
   );
 }
 
-export function GetGroupInvites() {
+export function getGroupInvites() {
   return createProcessor("getGroupInvites", (groupId: number) => {
-    return makeApiRequest<InviteResponse[]>("GET", "/invites", {
-      query: { group: groupId },
-    });
+    return makeApiRequest<GroupInviteResponse[]>(
+      "GET",
+      "/invites/groups/{groupId}",
+      {
+        params: { "{groupId}": groupId },
+      },
+    );
   });
 }
 
-export function GetGroupInvite() {
+export function deleteGroupInvite() {
   return createProcessor(
-    "getGroupInvite",
-    (inviteId: number, token: string) => {
-      return makeApiRequest<InviteResponse>("GET", "/invites/{inviteId}", {
-        params: { "{inviteId}": inviteId },
-        query: { token },
+    "deleteInvite",
+    (inviteId: number, groupId: number) => {
+      return makeApiRequest("DELETE", "/invites/groups/{groupId}", {
+        params: { "{groupId}": groupId },
+        query: { inviteId: inviteId },
       });
     },
   );
 }
 
-export function DeleteInvite() {
-  return createProcessor("deleteInvite", (inviteId: number) => {
-    return makeApiRequest("DELETE", "/invites/{inviteId}", {
-      params: { "{inviteId}": inviteId },
-    });
+export function getGroupInvite() {
+  return createProcessor("getGroupInvite", (groupId: number, token: string) => {
+    return makeApiRequest<GroupInviteResponse>(
+      "GET",
+      "/invites/groups/{groupId}/accept/{token}",
+      {
+        params: { "{token}": token, "{groupId}": groupId },
+      },
+    );
   });
 }
 
-export function AcceptInvite() {
+export function acceptGroupInvite() {
   return createProcessor(
     "acceptInvite",
-    (inviteId: number, token: string, password: string) => {
-      return makeApiRequest("POST", "/invites/{inviteId}/accept", {
-        params: { "{inviteId}": inviteId },
+    (groupId: number, token: string, password: string) => {
+      return makeApiRequest("POST", "/invites/groups/{groupId}/accept", {
+        params: { "{groupId}": groupId },
         body: { token, password },
       }).then((result) => {
         invalidateCache("/groups");
         return result;
+      });
+    },
+  );
+}
+
+export function getTribeCoachInvites() {
+  return createProcessor("getTribeCoachInvites", (tribeId: number) => {
+    return makeApiRequest<TribeCoachInviteResponse[]>(
+      "GET",
+      "/invites/tribes/{tribeId}",
+      {
+        params: { "{tribeId}": tribeId },
+      },
+    );
+  });
+}
+
+export function createTribeCoachInvite() {
+  return createProcessor(
+    "createTribeCoachInvite",
+    (tribeId: number, expiresAt: Date, password: string) => {
+      return makeApiRequest<TribeCoachInviteResponse>(
+        "POST",
+        "/invites/tribes/{tribeId}",
+        {
+          params: { "{tribeId}": tribeId },
+          body: { expiresAt, password },
+        },
+      );
+    },
+  );
+}
+
+export function deleteTribeCoachInvite() {
+  return createProcessor(
+    "deleteTribeCoachInvite",
+    (tribeId: number, inviteId: number) => {
+      return makeApiRequest("DELETE", "/invites/tribes/{tribeId}", {
+        params: { "{tribeId}": tribeId },
+        query: { inviteId: inviteId },
+      });
+    },
+  );
+}
+
+export function getTribeCoachInvite() {
+  return createProcessor(
+    "getTribeCoachInvite",
+    (tribeId: number, token: string) => {
+      return makeApiRequest<TribeCoachInviteResponse>(
+        "GET",
+        "/invites/tribes/{tribeId}/accept/{token}",
+        {
+          params: { "{tribeId}": tribeId, "{token}": token },
+        },
+      );
+    },
+  );
+}
+
+export function acceptTribeCoachInvite() {
+  return createProcessor(
+    "acceptTribeCoachInvite",
+    (tribeId: number, token: string, password: string) => {
+      return makeApiRequest("POST", "/invites/tribes/{tribeId}/accept", {
+        params: { "{tribeId}": tribeId },
+        body: { token, password },
       });
     },
   );

@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { PartialGroup } from "../../js/models/group";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateLeft } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
+import { PartialGroup } from "../../../js/models/group.ts";
 
 export function InGroup({ group }: { group: PartialGroup }) {
   const { t } = useTranslation();
