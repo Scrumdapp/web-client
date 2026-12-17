@@ -131,13 +131,19 @@ function appendTribeCoachInvite(
   return invite;
 }
 
+function getTokenPayload(token: string) {
+  return token.startsWith(TOKEN_PREFIX)
+    ? token.slice(TOKEN_PREFIX.length)
+    : token;
+}
+
 function resolveGroupInvite(groupId: number, token: string) {
   const invite = groupInviteData[groupId]?.find((it) => it.token === token);
   if (invite) {
     return invite;
   }
 
-  const match = token ? GROUP_TOKEN_PAYLOAD_REGEX.exec(token) : null;
+  const match = GROUP_TOKEN_PAYLOAD_REGEX.exec(getTokenPayload(token));
   const sequence = match ? parseInt(match[2]) : 0;
   if (!match || parseInt(match[1]) !== groupId || sequence < 1) {
     return undefined;
@@ -154,7 +160,7 @@ function resolveTribeInvite(tribeId: number, token: string) {
     return invite;
   }
 
-  const match = token ? TRIBE_TOKEN_PAYLOAD_REGEX.exec(token) : null;
+  const match = TRIBE_TOKEN_PAYLOAD_REGEX.exec(getTokenPayload(token));
   const sequence = match ? parseInt(match[2]) : 0;
   if (!match || parseInt(match[1]) !== tribeId || sequence < 1) {
     return undefined;

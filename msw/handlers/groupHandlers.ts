@@ -1,6 +1,10 @@
 import { http, HttpResponse } from "msw";
 import { Group } from "../../src/js/models/group";
 import { groupUserData } from "./groupUserHandler.ts";
+import {
+  excludeNonMemberTestId,
+  NON_MEMBER_TEST_GROUP_ID,
+} from "./inviteTestConfig.ts";
 
 export const groupData: Group[] = [
   {
@@ -60,7 +64,9 @@ export const groupData: Group[] = [
 
 export const groupHandlers = [
   http.get("/api/groups", async ({}) => {
-    return HttpResponse.json(groupData.filter((it) => it.id < 4));
+    return HttpResponse.json(
+      excludeNonMemberTestId(groupData, NON_MEMBER_TEST_GROUP_ID),
+    );
   }),
   http.post("/api/groups", ({}) => {
     const group = groupUserData[0];

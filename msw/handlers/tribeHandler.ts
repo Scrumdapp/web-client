@@ -2,6 +2,10 @@ import { http, HttpResponse } from "msw";
 import { Tribe, TribeGroup, TribeUserMove } from "../../src/js/models/tribe";
 import { groupData } from "./groupHandlers";
 import { groupUserData } from "./groupUserHandler";
+import {
+  excludeNonMemberTestId,
+  NON_MEMBER_TEST_TRIBE_ID,
+} from "./inviteTestConfig.ts";
 
 export const tribeData: Tribe[] = [
   {
@@ -48,9 +52,9 @@ export const tribeData: Tribe[] = [
 
 export const tribeHandlers = [
   http.get("/api/tribes", async ({}) => {
-    // remove groups
-    // err translations
-    return HttpResponse.json(tribeData.filter((it) => it.id < 5));
+    return HttpResponse.json(
+      excludeNonMemberTestId(tribeData, NON_MEMBER_TEST_TRIBE_ID),
+    );
   }),
   http.post("/api/tribes", ({}) => {
     const tribe = tribeData[0];
